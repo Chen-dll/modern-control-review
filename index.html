@@ -1038,13 +1038,19 @@
           },
           {
             label: '2. 传函 → 能控 / 能观 / 对角型',
-            html: String.raw`<div style="line-height:2.05">
-              <div><strong>前提：</strong>分母首项先除成 \(1\)，分子分母同阶先拆出 \(D\)，缺项补 \(0\)。</div>
-              <div><strong>① 能控型：</strong>\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span></div>
-              <div><strong>② 能观型：</strong><span class="cloze">\(\begin{cases} A_o = A_c^T \\ B_o = C_c^T,\; C_o = B_c^T \end{cases}\)</span></div>
-              <div><strong>③ 对角型</strong>（展开成 \(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span></div>
+            html: String.raw`<div style="line-height:2.1">
+              <div><strong>前提：</strong>分母首项先除成 \(1\)，分子分母同阶先拆出 \(d\)，缺项补 \(0\)：\(G(s) = d + \dfrac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}\)。</div>
+              <div style="margin-top:8px"><strong>① 能控标准型：</strong>
+                <div class="cloze" style="display:block;margin-top:4px">$$A_c = \begin{bmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & -a_2 & \cdots & -a_{n-1} \end{bmatrix},\quad B_c = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix},\quad C_c = \begin{bmatrix} b_0 & b_1 & \cdots & b_{n-1} \end{bmatrix},\quad D = [d]$$</div>
+              </div>
+              <div style="margin-top:8px"><strong>② 能观标准型</strong>（把上面能控型整体翻身，\(B_o, C_o\) 互换）：
+                <div class="cloze" style="display:block;margin-top:4px">$$A_o = \begin{bmatrix} 0 & 0 & \cdots & 0 & -a_0 \\ 1 & 0 & \cdots & 0 & -a_1 \\ 0 & 1 & \cdots & 0 & -a_2 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & 0 & \cdots & 1 & -a_{n-1} \end{bmatrix},\quad B_o = \begin{bmatrix} b_0 \\ b_1 \\ \vdots \\ b_{n-1} \end{bmatrix},\quad C_o = \begin{bmatrix} 0 & 0 & \cdots & 0 & 1 \end{bmatrix},\quad D = [d]$$</div>
+              </div>
+              <div style="margin-top:8px"><strong>③ 对角标准型</strong>（先拆成部分分式 \(G(s) = d + \dfrac{c_1}{s-\lambda_1} + \dfrac{c_2}{s-\lambda_2} + \dots + \dfrac{c_n}{s-\lambda_n}\)）：
+                <div class="cloze" style="display:block;margin-top:4px">$$A = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_n \end{bmatrix},\quad B = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix},\quad C = \begin{bmatrix} c_1 & c_2 & \cdots & c_n \end{bmatrix},\quad D = [d]$$</div>
+              </div>
             </div>`,
-            trick: String.raw`<strong>3 变 1 降维白嫖法（只需背 1 个！）：</strong>① <strong>能控型</strong>背 12 字「倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 原样抄，\(B\) 最底是 \(1\)」；② <strong>能观型</strong>根本别单独背，就是能控型的<strong>对偶系统</strong>（\(A\) 转置，\(B, C\) 互换再转置）；③ <strong>对角型</strong>想象成<strong>「3 根独立平行水管」</strong>——每根管子自己按 \(\lambda_i\) 流（\(A\) 放对角线），每根都接总龙头（\(B\) 全是 \(1\)），出口按比例 \(c_i\) 混进大桶（\(C=[c_1,c_2,c_3]\)）！`,
+            trick: String.raw`<strong>3 变 1 视觉记法（直接看矩阵长相！）：</strong>① <strong>能控型</strong>：\(A_c\) 右上斜排一串 \(1\)、最底横排抄负分母，\(B_c\) 竖排只有最底是 \(1\)，\(C_c\) 横排原样抄分子；② <strong>能观型</strong>：\(A_o\) 左下斜排一串 \(1\)、最右竖排抄负分母，分子系数竖排进 \(B_o\)，\(C_o\) 只有最右是 \(1\)；③ <strong>对角型</strong>想象成<strong>「\(n\) 根独立平行水管」</strong>——对角线放特征值 \(\lambda_i\)，每根管子入口接 \(1\)（\(B\) 全是 \(1\)），出口按比例 \(c_i\) 汇合（\(C\) 横排留数）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>设分离常数项 \(d\) 且分母首项系数已化为 \(1\) 的传递函数为：
                 $$G(s) = \frac{Y(s)}{U(s)} = d + \frac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}$$</div>
@@ -1076,7 +1082,7 @@
           },
           {
             label: '3. 含输入导数建模（2022 A 卷）',
-            html: String.raw`\(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u \;\Longrightarrow\;\) 设 <span class="cloze">\(\begin{cases} x_1 = y \\ x_2 = \dot{y} - b_1 u \end{cases}\)</span> \(\;\Longrightarrow\; B = \) <span class="cloze">\(\begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix}\)</span>`,
+            html: String.raw`对 \(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u\)，设 <span class="cloze">\(\begin{cases} x_1 = y \\ x_2 = \dot{y} - b_1 u \end{cases}\)</span>，立得完整矩阵：<div class="cloze" style="display:block;margin-top:4px">$$A = \begin{bmatrix} 0 & 1 \\ -a_0 & -a_1 \end{bmatrix},\quad B = \begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix},\quad C = \begin{bmatrix} 1 & 0 \end{bmatrix}$$</div>`,
             trick: String.raw`<strong>「藏雷排爆法」：</strong>方程右边多出个讨厌的 \(+b_1\dot{u}\)，那就提前在 \(x_2 = \dot{y} - b_1 u\) 里<strong>埋一个相反数 \(-b_1 u\)</strong>！等会儿对 \(x_2\) 求导时，\(-b_1\dot{u}\) 刚好和右边的 \(+b_1\dot{u}\) 同归于尽！不用死背 \(b_0 - a_1 b_1\)，现场代进去 5 秒就化出来了。`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>已知二阶归一化微分方程：
@@ -1105,7 +1111,8 @@
           },
           {
             label: '4. 相似变换 & 范德蒙对角阵',
-            html: String.raw`设 \(z = Px \Rightarrow \) <span class="cloze">\(\begin{cases} \bar{A} = PAP^{-1},\; \bar{B} = PB \\ \bar{C} = CP^{-1},\; \bar{D} = D \end{cases}\)</span>（若 \(x = T\bar{x}\) 则 <span class="cloze">\(T^{-1}AT,\; T^{-1}B,\; CT\)</span>）；能控型范德蒙第 \(k\) 列：<span class="cloze">\([1,\, \lambda_k,\, \dots,\, \lambda_k^{n-1}]^T\)</span>`,
+            html: String.raw`<div>设 \(z = Px \Rightarrow \) <span class="cloze">\(\begin{cases} \bar{A} = PAP^{-1},\; \bar{B} = PB \\ \bar{C} = CP^{-1},\; \bar{D} = D \end{cases}\)</span>（若设 \(x = T\bar{x}\) 则 <span class="cloze">\(\begin{cases} \bar{A} = T^{-1}AT,\; \bar{B} = T^{-1}B \\ \bar{C} = CT,\; \bar{D} = D \end{cases}\)</span>）</div>
+            <div style="margin-top:6px">能控型互异根对角化<strong>范德蒙变换阵</strong>（满足 \(T^{-1}AT = \text{对角阵}\)）：<div class="cloze" style="display:block;margin-top:4px">$$T = \begin{bmatrix} 1 & 1 & \cdots & 1 \\ \lambda_1 & \lambda_2 & \cdots & \lambda_n \\ \lambda_1^2 & \lambda_2^2 & \cdots & \lambda_n^2 \\ \vdots & \vdots & & \vdots \\ \lambda_1^{n-1} & \lambda_2^{n-1} & \cdots & \lambda_n^{n-1} \end{bmatrix}$$</div></div>`,
             trick: String.raw`<strong>「左紧跟、右求逆」1 秒防反：</strong>永远别死背两套！看你设的等式 <strong>\(z = P x\)</strong>，\(P\) 乘在旧坐标 \(x\) 左边，所以 \(\bar{B}\) 直接左乘 <strong>\(P B\)</strong>，\(\bar{A}\) 也是左 \(P\) 右 \(P^{-1}\)（<strong>\(PAP^{-1}\)</strong>），而 \(\bar{C}\) 在右边就配 \(P^{-1}\)（<strong>\(CP^{-1}\)</strong>）。范德蒙阵记成「每列从 \(0\) 次方一路乘到 \(n-1\) 次方：\(1, \lambda, \lambda^2\)」！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>已知原系统为 \(\begin{cases} \dot{x} = Ax + Bu \\ y = Cx + Du \end{cases}\)。</div>
@@ -1193,7 +1200,12 @@
           },
           {
             label: '2. 状态转移矩阵的 5 种求法',
-            html: String.raw`① <span class="cloze">\(\mathcal{L}^{-1}[(sI-A)^{-1}]\)</span>；② 分块对角 <span class="cloze">\(\mathrm{diag}(e^{A_1 t},\, e^{A_2 t})\)</span>；③ 级数 \(I + At + \frac{1}{2!}A^2 t^2 + \dots\)；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿：<span class="cloze">\(e^{At} = \alpha_0(t)I + \alpha_1(t)A\)</span>`,
+            html: String.raw`<div style="line-height:2.05">
+              <div>① 拉氏变换法：<span class="cloze">\(e^{At} = \mathcal{L}^{-1}\bigl[(sI-A)^{-1}\bigr]\)</span></div>
+              <div>② 分块对角阵：\(A = \begin{bmatrix} A_1 & 0 \\ 0 & A_2 \end{bmatrix} \implies \) <span class="cloze">\(e^{At} = \begin{bmatrix} e^{A_1 t} & 0 \\ 0 & e^{A_2 t} \end{bmatrix}\)</span></div>
+              <div>③ 级数法：\(e^{At} = I + At + \frac{1}{2!}A^2 t^2 + \dots\)；④ 对角法：\(A = P\Lambda P^{-1} \implies e^{At} = P e^{\Lambda t} P^{-1}\)</div>
+              <div>⑤ 凯莱-哈密顿（2 阶）：<span class="cloze">\(e^{At} = \alpha_0(t)I + \alpha_1(t)A\)</span></div>
+            </div>`,
             trick: String.raw`<strong>别贪多，考场只认「1 个主力 + 1 个外挂」：</strong>95% 的题无脑上主力<strong>拉氏变换法</strong>；遇到 3 阶右上/左下全 \(0\) 的分块对角阵（2025 第 2 题），立刻开外挂<strong>「拆开各自算再拼回去」</strong>！凯莱-哈密顿只需记一句“2 阶阵 \(e^{At}\) 必写成 \(\alpha_0 I + \alpha_1 A\)，把矩阵全换成特征值 \(\lambda\) 解标量方程”。`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 拉氏变换法推导】</strong>对无输入齐次方程 \(\dot{x} = Ax\) 取拉氏变换得 \(sX(s) - x(0) = AX(s)\)，解出 \(X(s) = (sI - A)^{-1}x(0)\)。与时域齐次解 \(x(t) = e^{At}x(0)\) 逐项对比，立得：
@@ -1313,7 +1325,10 @@
           },
           {
             label: '3. 化能控标准型（z = Px）',
-            html: String.raw`① 验 \(\det(Q_c)\neq 0\) → ② <span class="cloze">\(q_1^T Q_c = [0,\dots,0,1]\)</span> → ③ <span class="cloze">\(P = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span> → ⑤ \(\bar{A}\) 底行负特征系数`,
+            html: String.raw`<div style="line-height:2.05">
+              <div>① 验 \(\det(Q_c)\neq 0\) → ② 解 \(Q_c^{-1}\) 末行 <span class="cloze">\(q_1^T Q_c = \begin{bmatrix} 0 & \cdots & 0 & 1 \end{bmatrix}\)</span> → ③ 叠出 <span class="cloze">\(P = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span></div>
+              <div style="margin-top:4px">⑤ 化得标准型：<div class="cloze" style="display:block;margin-top:4px">$$\bar{A} = \begin{bmatrix} 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & \cdots & -a_{n-1} \end{bmatrix},\quad \bar{b} = \begin{bmatrix} 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix},\quad \bar{C} = CT$$</div></div>
+            </div>`,
             trick: String.raw`<strong>10 字动作口诀：「末行当队长，乘 \(A\) 往下叠」</strong>！① 从 \(Q_c^{-1}\) 抓<strong>最后一行</strong>当队长 \(q_1^T\)（因为 \([0,\dots,0,1]\) 把 \(1\) 放在最末尾）；② 队长一路右乘 \(A\) 往下叠出 \(P\)（对应 \(z=Px\)）；③ 记住<strong>「算 \(\bar{A}\) 偷懒直接抄负特征多项式，算 \(\bar{C}\) 才需要求 \(T=P^{-1}\) 乘 \(CT\)」</strong>！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么 \(q_1^T\) 必须取 \(Q_c^{-1}\) 的最后一行？）】</strong></div>
@@ -1344,7 +1359,10 @@
           },
           {
             label: '4. 能控 / 能观性分解',
-            html: String.raw`能控分解：\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}] \Rightarrow \) <span class="cloze">\(\bar{A} = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span>；能观分解：\(P=[Q_o\text{前 }r\text{ 无关行};\,\text{补单位行}] \Rightarrow\) 右上全 \(0\)、\(\bar{C}\) 右半全 \(0\)`,
+            html: String.raw`<div style="line-height:2.05">
+              <div><strong>能控分解</strong>（\(x=T\bar{x}\)，\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}]\)）：<span class="cloze">\(\bar{A} = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span></div>
+              <div style="margin-top:6px"><strong>能观分解</strong>（\(\bar{x}=Px\)，\(P = \begin{bmatrix}Q_o\text{前 }r\text{ 无关行} \\ \text{补单位行}\end{bmatrix}\)）：<span class="cloze">\(\bar{A} = \begin{bmatrix}A_o & 0 \\ A_{21} & A_{\bar{o}}\end{bmatrix},\; \bar{C} = \begin{bmatrix}C_o & 0\end{bmatrix}\)</span></div>
+            </div>`,
             trick: String.raw`<strong>「好学生坐前排，坏学生坐后排」：</strong>\(\mathrm{rank}(Q_c)=r\) 说明能控的好学生有 \(r\) 个，把 \(Q_c\) 前 \(r\) 个线性无关列请到变换阵 \(T\) 左边（前排），右边随便抓几个最简单的单位列（如 \([0,0,1]^T\)）凑满可逆阵。算完后，<strong>后排（下面）的 \(\bar{B}\) 和 \(\bar{A}\) 左下角必定全变 \(0\)</strong>——坏学生彻底断联！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么变换后左下块与 \(\bar{B}\) 下半部分必然全为 \(0\)？）】</strong></div>
