@@ -244,6 +244,13 @@
       font-size: 13px; color: var(--muted); line-height: 1.75;
     }
     .derive-box strong { color: var(--text); }
+    .example-box {
+      margin-top: 9px; padding: 12px 14px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      font-size: 13.5px; color: var(--text); line-height: 1.85;
+    }
+    .example-box .ex-step { margin: 5px 0; }
 
     /* 模块网格 */
     .mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -412,6 +419,7 @@
           <div class="text-sm muted">共 <strong>22 条封顶公式</strong>（全站已启用反重力同款 KaTeX 排版）：点「3 行推导」看原理，开「挖空默写」点按核对！</div>
           <div class="btn-group">
             <button id="btn-derive-all" class="btn btn-sm">全部展开推导</button>
+            <button id="btn-example-all" class="btn btn-sm btn-secondary">全部展开例题</button>
             <button id="btn-cloze" class="btn btn-sm btn-primary">开启挖空默写</button>
             <button id="btn-reveal-all" class="btn btn-sm btn-secondary hidden">全部翻开</button>
           </div>
@@ -631,7 +639,7 @@
       const list = [
         () => ({
           module: 'm1', source: '2025 最新真题 · 第 1 题（25 分）',
-          promptHtml: `<p>系统微分方程：\\(\\overset{\\dots}{y} + 6\\ddot{y} + 11\\dot{y} + 6y = 6u\\)</p><p class="text-xs muted">设 \\(x_1=y,\\; x_2=\\dot{y},\\; x_3=\\ddot{y}\\)，填原系统 \\(A\\) 底行、\\(B\\)、\\(C\\) 以及对偶系统 \\(B^*\\)、\\(C^*\\)！</p>`,
+          promptHtml: `<p>系统微分方程：\\(\\overset{\\dots}{y} + 6\\ddot{y} + 11\\dot{y} + 6y = 6u\\)</p><p class="text-xs muted">设 \\(\\begin{cases} x_1 = y \\\\ x_2 = \\dot{y} \\\\ x_3 = \\ddot{y} \\end{cases}\\)，填原系统 \\(A\\) 底行、\\(B\\)、\\(C\\) 以及对偶系统 \\(B^*\\)、\\(C^*\\)！</p>`,
           inputs: [
             { id: 'a0', ans: -6 }, { id: 'a1', ans: -11 }, { id: 'a2', ans: -6 },
             { id: 'b3', ans: 6 }, { id: 'c1', ans: 1 }, { id: 'bd1', ans: 1 }, { id: 'cd3', ans: 6 }
@@ -674,7 +682,7 @@
       const a1 = randInt(2, 6), a0 = randInt(1, 8), b1 = randInt(1, 5), b0 = randInt(1, 9), b2n = b0 - a1 * b1;
       return {
         module: 'm1', source: '随机 · 含输入导数建模（2022 A 卷同款）',
-        promptHtml: `<p>微分方程：\\(\\ddot{y} + ${a1}\\dot{y} + ${a0}y = ${b1}\\dot{u} + ${b0}u\\)</p><p class="text-xs muted">按消去导数法设 \\(x_1 = y,\\; x_2 = \\dot{y} - ${b1}u\\)，填 \\(A\\) 与 \\(B\\)：</p>`,
+        promptHtml: `<p>微分方程：\\(\\ddot{y} + ${a1}\\dot{y} + ${a0}y = ${b1}\\dot{u} + ${b0}u\\)</p><p class="text-xs muted">按消去导数法设 \\(\\begin{cases} x_1 = y \\\\ x_2 = \\dot{y} - ${b1}u \\end{cases}\\)，填 \\(A\\) 与 \\(B\\)：</p>`,
         inputs: [{ id: 'a21', ans: -a0 }, { id: 'a22', ans: -a1 }, { id: 'b1', ans: b1 }, { id: 'b2', ans: b2n }],
         layoutHtml: (inp) => `<div class="work-block work-flex"><span>\\(A =\\) ${editMat([['\\(0\\)', '\\(1\\)'], [inp('a21'), inp('a22')]])}</span><span>\\(B =\\) ${editMat([[inp('b1')], [inp('b2')]])}</span><span>\\(C = [1,\\, 0]\\)</span></div>`,
         hints: [`\\(\\dot{x}_1 = \\dot{y} = x_2 + ${b1}u \\Rightarrow B\\) 第一格为 \\(${b1}\\)。`, `\\(\\dot{x}_2 = -${a0}x_1 - ${a1}(x_2+${b1}u) + ${b0}u \\Rightarrow B\\) 第二格 \\(= b_0 - a_1b_1 = ${b2n}\\)。`],
@@ -891,7 +899,7 @@
         () => makeM5Lyap({ source: '2022 B 卷真题 · 二.3（15 分不稳定）', A: [[0, 1], [-1, 1]] }),
         () => ({
           module: 'm5', type: 'choice', source: '2022 A 卷真题 · 二.3（17 分非线性）',
-          promptHtml: '<p>非线性系统 \\(\\dot{x}_1 = x_2,\\; \\dot{x}_2 = -\\sin x_1 - x_2\\)，全部平衡点 \\((k\\pi, 0)\\) 的第一法结论是？</p>',
+          promptHtml: '<p>非线性系统 \\(\\begin{cases} \\dot{x}_1 = x_2 \\\\ \\dot{x}_2 = -\\sin x_1 - x_2 \\end{cases}\\)，全部平衡点 \\((k\\pi, 0)\\) 的第一法结论是？</p>',
           choices: [
             { label: '所有平衡点均渐近稳定', ok: false },
             { label: '\\(k\\) 为偶数渐近稳定，\\(k\\) 为奇数不稳定', ok: true },
@@ -981,7 +989,7 @@
       m6: { real: buildM6Real, rand: buildM6Random, realCount: 3 }
     };
 
-    // ==================== 全量 22 条公式 + 3 行推导（使用 String.raw 确保 LaTeX 零误转义！） ====================
+    // ==================== 全量 20 条公式 + 3 行推导 + 完整零跳步代入例题 ====================
     const FORMULAS = [
       {
         id: 'f1', badge: '模块一 · 约 25 分', title: '状态空间建模、4 种标准型、坐标变换与对偶',
@@ -989,28 +997,76 @@
         items: [
           {
             label: '1. 状态方程与传递函数',
-            html: String.raw`\(\dot{x} = Ax + Bu,\; y = Cx + Du \;\Longrightarrow\; G(s) = \) <span class="cloze">\(C(sI - A)^{-1}B + D\)</span>`,
-            derive: String.raw`零初值拉氏变换 \(sX(s) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = BU(s)\)，左乘 \((sI-A)^{-1}\) 代入 \(Y(s) = CX(s)+DU(s)\) 立得！`
+            html: String.raw`\(\begin{cases} \dot{x} = Ax + Bu \\ y = Cx + Du \end{cases} \;\Longrightarrow\; G(s) = \) <span class="cloze">\(C(sI - A)^{-1}B + D\)</span>`,
+            derive: String.raw`零初值拉氏变换 \(sX(s) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = BU(s)\)，左乘 \((sI-A)^{-1}\) 代入 \(Y(s) = CX(s)+DU(s)\) 立得！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【完整例题】</strong>已知 \(\begin{cases} \dot{x} = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}1 & 2\end{bmatrix}x \end{cases}\)，求传递函数 \(G(s)\)。</div>
+              <div class="ex-step"><strong>第 1 步（写 \(sI - A\)）：</strong>\(sI - A = \begin{bmatrix}s & 0 \\ 0 & s\end{bmatrix} - \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix} = \begin{bmatrix}s & -1 \\ 2 & s+3\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>第 2 步（算行列式）：</strong>\(\det(sI - A) = s(s+3) - (-1)\times 2 = s^2 + 3s + 2\)。</div>
+              <div class="ex-step"><strong>第 3 步（主对调、副变号求逆）：</strong>\((sI - A)^{-1} = \dfrac{1}{s^2 + 3s + 2}\begin{bmatrix}s+3 & 1 \\ -2 & s\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>第 4 步（代入 \(G(s) = C(sI-A)^{-1}B\)，先乘右边抠列）：</strong>
+                $$G(s) = \frac{1}{s^2+3s+2}\begin{bmatrix}1 & 2\end{bmatrix}\begin{bmatrix}s+3 & 1 \\ -2 & s\end{bmatrix}\begin{bmatrix}0 \\ 1\end{bmatrix} = \frac{1}{s^2+3s+2}\begin{bmatrix}1 & 2\end{bmatrix}\begin{bmatrix}1 \\ s\end{bmatrix} = \frac{2s + 1}{s^2 + 3s + 2}$$
+              </div>`
           },
           {
             label: '2. 传函 → 能控 / 能观 / 对角型',
-            html: String.raw`先除分母首项为 \(1\) 并拆 \(D\)；能控：\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span>；能观：<span class="cloze">\((A_c^T,\; C_c^T,\; B_c^T)\)</span>；对角（\(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span>`,
-            derive: String.raw`拆成 \(\frac{Z(s)}{U(s)} = \frac{1}{s^n+\dots+a_0}\) 与 \(Y(s)=(b_{n-1}s^{n-1}+\dots+b_0)Z(s)\)：前者移项求最高导故 \(A\) 变负号，后者直接读故 \(C\) 不变号；能观型由标量传函 \(G(s)=G^T(s)\) 直接转置！`
+            html: String.raw`先除分母首项为 \(1\) 并拆 \(D\)；能控：\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span>；能观：<span class="cloze">\(\begin{cases} A_o = A_c^T \\ B_o = C_c^T,\; C_o = B_c^T \end{cases}\)</span>；对角（\(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span>`,
+            derive: String.raw`拆成 \(\frac{Z(s)}{U(s)} = \frac{1}{s^n+\dots+a_0}\) 与 \(Y(s)=(b_{n-1}s^{n-1}+\dots+b_0)Z(s)\)：前者移项求最高导故 \(A\) 变负号，后者直接读故 \(C\) 不变号；能观型由标量传函 \(G(s)=G^T(s)\) 直接转置！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【完整例题（含同阶 \(D\) 陷阱）】</strong>已知 \(G(s) = \dfrac{s^3 + 7s^2 + 15s + 11}{s^3 + 6s^2 + 11s + 6}\)，写出能控、能观、对角三种标准型。</div>
+              <div class="ex-step"><strong>第 1 步（同阶拆出常数 \(D\)）：</strong>用分子减 \(1\times(s^3+6s^2+11s+6)\) 得余项 \(s^2 + 4s + 5\)，故：
+                $$G(s) = 1 + \frac{1\cdot s^2 + 4s + 5}{s^3 + 6s^2 + 11s + 6} \implies D = [1]$$</div>
+              <div class="ex-step"><strong>第 2 步（倒着抄得能控标准型）：</strong>分母系数低→高 \(6, 11, 6\) 变负号进 \(A_c\) 底行；分子低→高 \(5, 4, 1\) 原样进 \(C_c\)：
+                $$\begin{cases} \dot{x} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6\end{bmatrix}x + \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}5 & 4 & 1\end{bmatrix}x + u \end{cases}$$</div>
+              <div class="ex-step"><strong>第 3 步（整体转置秒得能观标准型）：</strong>
+                $$\begin{cases} \dot{x} = \begin{bmatrix}0 & 0 & -6 \\ 1 & 0 & -11 \\ 0 & 1 & -6\end{bmatrix}x + \begin{bmatrix}5 \\ 4 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}0 & 0 & 1\end{bmatrix}x + u \end{cases}$$</div>
+              <div class="ex-step"><strong>第 4 步（遮盖法拆部分分式得对角型）：</strong>分母 \(=(s+1)(s+2)(s+3)\)，分别代入 \(s=-1,-2,-3\)：
+                $$c_1 = \frac{1 - 4 + 5}{(1)(2)} = 1,\quad c_2 = \frac{4 - 8 + 5}{(-1)(1)} = -1,\quad c_3 = \frac{9 - 12 + 5}{(-2)(-1)} = 1$$
+                $$\begin{cases} \dot{x} = \begin{bmatrix}-1 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & -3\end{bmatrix}x + \begin{bmatrix}1 \\ 1 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}1 & -1 & 1\end{bmatrix}x + u \end{cases}$$</div>`
           },
           {
             label: '3. 含输入导数建模（2022 A 卷）',
-            html: String.raw`\(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u \;\Longrightarrow\;\) 设 <span class="cloze">\(x_1 = y,\; x_2 = \dot{y} - b_1 u\)</span> \(\;\Longrightarrow\; B = \) <span class="cloze">\(\begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix}\)</span>`,
-            derive: String.raw`① 移项得 \(\dot{x}_1 = x_2 + b_1 u\)；② 求导 \(\dot{x}_2 = \ddot{y} - b_1\dot{u}\) 砍掉右端 \(\dot{u}\)；③ 把 \(\dot{y} = x_2 + b_1 u\) 代回合并 \(u\) 的系数即得 \(b_0 - a_1 b_1\)！`
+            html: String.raw`\(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u \;\Longrightarrow\;\) 设 <span class="cloze">\(\begin{cases} x_1 = y \\ x_2 = \dot{y} - b_1 u \end{cases}\)</span> \(\;\Longrightarrow\; B = \) <span class="cloze">\(\begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix}\)</span>`,
+            derive: String.raw`① 移项得 \(\dot{x}_1 = x_2 + b_1 u\)；② 求导 \(\dot{x}_2 = \ddot{y} - b_1\dot{u}\) 砍掉右端 \(\dot{u}\)；③ 把 \(\dot{y} = x_2 + b_1 u\) 代回合并 \(u\) 的系数即得 \(b_0 - a_1 b_1\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 A 卷一.2 原题（15 分）】</strong>不计质量小车上装弹簧 \(k\)、阻尼器 \(b\) 与质量体 \(m\)，小车位移 \(u\)、质量体位移 \(y\)，建立状态空间模型。</div>
+              <div class="ex-step"><strong>第 1 步（列牛顿第二定律并归一化）：</strong>
+                $$m\ddot{y} = k(u - y) + b(\dot{u} - \dot{y}) \implies \ddot{y} + \frac{b}{m}\dot{y} + \frac{k}{m}y = \frac{b}{m}\dot{u} + \frac{k}{m}u$$</div>
+              <div class="ex-step"><strong>第 2 步（设状态变量消去 \(\dot{u}\)）：</strong>令 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} - \dfrac{b}{m}u \end{cases}\)。</div>
+              <div class="ex-step"><strong>第 3 步（逐行求导代入，严禁留 \(\dot{u}\)）：</strong>
+                $$\dot{x}_1 = \dot{y} = x_2 + \frac{b}{m}u$$
+                $$\dot{x}_2 = \ddot{y} - \frac{b}{m}\dot{u} = \left(-\frac{k}{m}y - \frac{b}{m}\dot{y} + \frac{b}{m}\dot{u} + \frac{k}{m}u\right) - \frac{b}{m}\dot{u} = -\frac{k}{m}x_1 - \frac{b}{m}\left(x_2 + \frac{b}{m}u\right) + \frac{k}{m}u$$
+                合并同类项：\(\dot{x}_2 = -\dfrac{k}{m}x_1 - \dfrac{b}{m}x_2 + \left(\dfrac{k}{m} - \dfrac{b^2}{m^2}\right)u\)。</div>
+              <div class="ex-step"><strong>第 4 步（写成标准花括号矩阵式）：</strong>
+                $$\begin{cases} \begin{bmatrix}\dot{x}_1 \\ \dot{x}_2\end{bmatrix} = \begin{bmatrix}0 & 1 \\ -\dfrac{k}{m} & -\dfrac{b}{m}\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} + \begin{bmatrix}\dfrac{b}{m} \\ \dfrac{k}{m} - \dfrac{b^2}{m^2}\end{bmatrix}u \\ y = \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} \end{cases}$$</div>`
           },
           {
             label: '4. 相似变换 & 范德蒙对角阵',
-            html: String.raw`设 \(z = Px \Rightarrow \) <span class="cloze">\(\bar{A} = PAP^{-1},\; \bar{B} = PB,\; \bar{C} = CP^{-1}\)</span>（若 \(x = T\bar{x}\) 则 <span class="cloze">\(T^{-1}AT,\; T^{-1}B,\; CT\)</span>）；能控型范德蒙第 \(k\) 列：<span class="cloze">\([1,\, \lambda_k,\, \dots,\, \lambda_k^{n-1}]^T\)</span>`,
-            derive: String.raw`由 \(z = Px \Rightarrow x = P^{-1}z\)，两边求导 \(\dot{z} = P\dot{x} = PAx + PBu = (PAP^{-1})z + (PB)u\)，\(y = Cx = (CP^{-1})z\)！相似变换不改变特征值和传递函数！`
+            html: String.raw`设 \(z = Px \Rightarrow \) <span class="cloze">\(\begin{cases} \bar{A} = PAP^{-1},\; \bar{B} = PB \\ \bar{C} = CP^{-1},\; \bar{D} = D \end{cases}\)</span>（若 \(x = T\bar{x}\) 则 <span class="cloze">\(T^{-1}AT,\; T^{-1}B,\; CT\)</span>）；能控型范德蒙第 \(k\) 列：<span class="cloze">\([1,\, \lambda_k,\, \dots,\, \lambda_k^{n-1}]^T\)</span>`,
+            derive: String.raw`由 \(z = Px \Rightarrow x = P^{-1}z\)，两边求导 \(\dot{z} = P\dot{x} = PAx + PBu = (PAP^{-1})z + (PB)u\)，\(y = Cx = (CP^{-1})z\)！相似变换不改变特征值和传递函数！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【完整例题】</strong>将能控标准型 \(\begin{cases} \dot{x} = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}1 & 1\end{bmatrix}x \end{cases}\) 化为对角标准型。</div>
+              <div class="ex-step"><strong>第 1 步（求特征值）：</strong>\(\det(\lambda I - A) = \lambda(\lambda+3) + 2 = (\lambda+1)(\lambda+2) = 0 \implies \lambda_1 = -1,\; \lambda_2 = -2\)。</div>
+              <div class="ex-step"><strong>第 2 步（直接写范德蒙变换阵 \(T\)，声明 \(x = T\bar{x}\)）：</strong>
+                $$T = \begin{bmatrix}1 & 1 \\ \lambda_1 & \lambda_2\end{bmatrix} = \begin{bmatrix}1 & 1 \\ -1 & -2\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（求 \(T^{-1}\)）：</strong>\(\det(T) = 1\times(-2) - 1\times(-1) = -1\)，主对调副变号得：
+                $$T^{-1} = \frac{1}{-1}\begin{bmatrix}-2 & -1 \\ 1 & 1\end{bmatrix} = \begin{bmatrix}2 & 1 \\ -1 & -1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 4 步（代入算 \(\bar{A}, \bar{B}, \bar{C}\)）：</strong>
+                $$\bar{A} = T^{-1}AT = \begin{bmatrix}-1 & 0 \\ 0 & -2\end{bmatrix},\quad \bar{B} = T^{-1}B = \begin{bmatrix}2 & 1 \\ -1 & -1\end{bmatrix}\begin{bmatrix}0 \\ 1\end{bmatrix} = \begin{bmatrix}1 \\ -1\end{bmatrix}$$
+                $$\bar{C} = CT = \begin{bmatrix}1 & 1\end{bmatrix}\begin{bmatrix}1 & 1 \\ -1 & -2\end{bmatrix} = \begin{bmatrix}0 & -1\end{bmatrix}$$
+                最终对角标准型为 \(\begin{cases} \dot{\bar{x}} = \begin{bmatrix}-1 & 0 \\ 0 & -2\end{bmatrix}\bar{x} + \begin{bmatrix}1 \\ -1\end{bmatrix}u \\ y = \begin{bmatrix}0 & -1\end{bmatrix}\bar{x} \end{cases}\)。</div>`
           },
           {
             label: '5. 对偶系统（2025 真题）',
-            html: String.raw`原系统 \((A, B, C) \;\Longrightarrow\;\) 对偶系统 <span class="cloze">\(\dot{z} = A^T z + C^T v,\; w = B^T z\)</span>；原系统能控 \(\Longleftrightarrow\) 对偶系统 <span class="cloze">能观</span>`,
-            derive: String.raw`原 \(B\) 是 \(n\times r\)、\(C\) 是 \(m\times n\)，互换并转置后 \(C^T\) 是 \(n\times m\)（输入）、\(B^T\) 是 \(r\times n\)（输出），维数才合法匹配！`
+            html: String.raw`原系统 \((A, B, C) \;\Longrightarrow\;\) 对偶系统 <span class="cloze">\(\begin{cases} \dot{z} = A^T z + C^T v \\ w = B^T z \end{cases}\)</span>；原系统能控 \(\Longleftrightarrow\) 对偶系统 <span class="cloze">能观</span>`,
+            derive: String.raw`原 \(B\) 是 \(n\times r\)、\(C\) 是 \(m\times n\)，互换并转置后 \(C^T\) 是 \(n\times m\)（输入）、\(B^T\) 是 \(r\times n\)（输出），维数才合法匹配！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2025 最新真题第 1 题（25 分）】</strong>已知 \(\overset{\dots}{y} + 6\ddot{y} + 11\dot{y} + 6y = 6u\)，(1) 列状态空间；(2) 列对偶系统；(3) 判对偶系统能观性。</div>
+              <div class="ex-step"><strong>(1) 原系统：</strong>令 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} \\ x_3 = \ddot{y} \end{cases}\)，移项 \(\dot{x}_3 = -6x_1 - 11x_2 - 6x_3 + 6u\)：
+                $$\begin{cases} \dot{x} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6\end{bmatrix}x + \begin{bmatrix}0 \\ 0 \\ 6\end{bmatrix}u \\ y = \begin{bmatrix}1 & 0 & 0\end{bmatrix}x \end{cases}$$</div>
+              <div class="ex-step"><strong>(2) 对偶系统（\(A^*=A^T,\; B^*=C^T,\; C^*=B^T\)，换新字母 \(z, v, w\)）：</strong>
+                $$\begin{cases} \dot{z} = \begin{bmatrix}0 & 0 & -6 \\ 1 & 0 & -11 \\ 0 & 1 & -6\end{bmatrix}z + \begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix}v \\ w = \begin{bmatrix}0 & 0 & 6\end{bmatrix}z \end{cases}$$</div>
+              <div class="ex-step"><strong>(3) 判能观：</strong>算 \(C^*A^* = [0, 6, -36]\)，\(C^*(A^*)^2 = [6, -36, 150]\)，拼出 \(Q_o^* = \begin{bmatrix}0 & 0 & 6 \\ 0 & 6 & -36 \\ 6 & -36 & 150\end{bmatrix}\)，\(\det(Q_o^*) = -6\times 6\times 6 = -216 \neq 0 \implies\) <strong>对偶系统完全能观测</strong>！（也可由原系统能控 + 对偶原理双保险互验！）</div>`
           }
         ],
         pitfall: String.raw`漏写输出方程 \(y=Cx\) 扣 2–3 分；同阶必拆 \(D\)；物理题必先列物理定律原方程；变换首行必声明 \(z=Px\) 还是 \(x=T\bar{x}\)；画结构图切忌方块与相加点双负变正！`
@@ -1021,23 +1077,53 @@
         items: [
           {
             label: '1. 时域通解 & 拉氏合并解',
-            html: String.raw`时域：<span class="cloze">\(x(t) = e^{At}x(0) + \int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\)</span>；&nbsp; 频域：<span class="cloze">\(X(s) = (sI - A)^{-1}[x(0) + BU(s)]\)</span>`,
-            derive: String.raw`对 \(\dot{x} = Ax + Bu\) 做含初值拉氏变换：\(sX(s) - x(0) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = x(0) + BU(s)\)！`
+            html: String.raw`时域：<span class="cloze">\(\begin{cases} x(t) = e^{At}x(0) + \int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau \\ y(t) = Cx(t) + Du(t) \end{cases}\)</span><br/>频域：<span class="cloze">\(X(s) = (sI - A)^{-1}[x(0) + BU(s)]\)</span>`,
+            derive: String.raw`对 \(\dot{x} = Ax + Bu\) 做含初值拉氏变换：\(sX(s) - x(0) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = x(0) + BU(s)\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 B 卷一.2 原题（20 分）】</strong>已知 \(\begin{cases} \dot{x} = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}x + \begin{bmatrix}1 \\ 2\end{bmatrix}u \\ y = \begin{bmatrix}3 & 2\end{bmatrix}x \end{cases}\)，\(x(0)=\begin{bmatrix}1 \\ 2\end{bmatrix}\)，\(u(t)=e^{-t}\)，求 \(x(t), y(t)\)。</div>
+              <div class="ex-step"><strong>第 1 步（求 \((sI-A)^{-1}\)）：</strong>\(\det(sI-A)=s^2+3s+2=(s+1)(s+2)\)，得 \((sI-A)^{-1}=\dfrac{1}{(s+1)(s+2)}\begin{bmatrix}s+3 & 1 \\ -2 & s\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>第 2 步（合并初值与输入项并约分！）：</strong>\(U(s)=\dfrac{1}{s+1}\)，故：
+                $$x(0) + BU(s) = \begin{bmatrix}1 \\ 2\end{bmatrix} + \begin{bmatrix}1 \\ 2\end{bmatrix}\frac{1}{s+1} = \frac{s+2}{s+1}\begin{bmatrix}1 \\ 2\end{bmatrix}$$
+                相乘并约去分子分母公因式 \((s+2)\)：
+                $$X(s) = \frac{1}{(s+1)^2}\begin{bmatrix}s+3 & 1 \\ -2 & s\end{bmatrix}\begin{bmatrix}1 \\ 2\end{bmatrix} = \frac{1}{(s+1)^2}\begin{bmatrix}s + 5 \\ 2s - 2\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（分子配凑拆项 + 拉氏反变换）：</strong>
+                $$\begin{cases} X_1(s) = \dfrac{(s+1)+4}{(s+1)^2} = \dfrac{1}{s+1} + \dfrac{4}{(s+1)^2} \implies x_1(t) = (1 + 4t)e^{-t} \\[8pt] X_2(s) = \dfrac{2(s+1)-4}{(s+1)^2} = \dfrac{2}{s+1} - \dfrac{4}{(s+1)^2} \implies x_2(t) = (2 - 4t)e^{-t} \end{cases}\quad (t \ge 0)$$</div>
+              <div class="ex-step"><strong>第 4 步（求输出 & 初值验算）：</strong>\(y(t) = 3x_1 + 2x_2 = (7 + 4t)e^{-t}\;(t\ge 0)\)。代 \(t=0\) 得 \(x(0)=[1,2]^T\) ✅！</div>`
           },
           {
             label: '2. 状态转移矩阵的 5 种求法',
             html: String.raw`① <span class="cloze">\(\mathcal{L}^{-1}[(sI-A)^{-1}]\)</span>；② 分块对角 <span class="cloze">\(\mathrm{diag}(e^{A_1 t},\, e^{A_2 t})\)</span>；③ 级数 \(I + At + \frac{1}{2!}A^2 t^2 + \dots\)；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿：<span class="cloze">\(e^{At} = \alpha_0(t)I + \alpha_1(t)A\)</span>`,
-            derive: String.raw`矩阵满足自身特征方程，故 \(A^2\) 及以上全可降次为 \(I\) 与 \(A\) 的线性组合，代入特征值解 \(e^{\lambda_i t} = \alpha_0 + \alpha_1\lambda_i\)（重根对 \(\lambda\) 求导补 \(t e^{\lambda t} = \alpha_1\)）！`
+            derive: String.raw`矩阵满足自身特征方程，故 \(A^2\) 及以上全可降次为 \(I\) 与 \(A\) 的线性组合，代入特征值解 \(e^{\lambda_i t} = \alpha_0 + \alpha_1\lambda_i\)（重根对 \(\lambda\) 求导补 \(t e^{\lambda t} = \alpha_1\)）！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2025 最新真题第 2 题（15 分）】</strong>求 \(A = \begin{bmatrix}1 & -1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 1\end{bmatrix}\) 的状态转移矩阵 \(e^{At}\)。</div>
+              <div class="ex-step"><strong>第 1 步（分块对角拆解）：</strong>令 \(A_1 = \begin{bmatrix}1 & -1 \\ -1 & 1\end{bmatrix},\; A_2 = [1]\)，右下块直接得 \(e^{A_2 t} = e^t\)。</div>
+              <div class="ex-step"><strong>第 2 步（法一：拉氏变换法求 \(e^{A_1 t}\)）：</strong>
+                $$\det(sI - A_1) = (s-1)^2 - 1 = s(s-2),\quad (sI-A_1)^{-1} = \frac{1}{s(s-2)}\begin{bmatrix}s-1 & -1 \\ -1 & s-1\end{bmatrix}$$
+                遮盖法展开：\(\dfrac{s-1}{s(s-2)} = \dfrac{1/2}{s} + \dfrac{1/2}{s-2}\)，\(\dfrac{-1}{s(s-2)} = \dfrac{1/2}{s} - \dfrac{1/2}{s-2}\)，反变换合并回 3 阶得：
+                $$e^{At} = \begin{bmatrix}\frac{1+e^{2t}}{2} & \frac{1-e^{2t}}{2} & 0 \\[4pt] \frac{1-e^{2t}}{2} & \frac{1+e^{2t}}{2} & 0 \\[4pt] 0 & 0 & e^t\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>（法二：凯莱-哈密顿 10 秒验算左上块）：</strong>特征值 \(\lambda_1=0,\; \lambda_2=2\)，列 \(\begin{cases} e^0 = \alpha_0 + 0 \\ e^{2t} = \alpha_0 + 2\alpha_1 \end{cases} \implies \begin{cases} \alpha_0 = 1 \\ \alpha_1 = \dfrac{e^{2t}-1}{2} \end{cases}\)，算 \(I + \dfrac{e^{2t}-1}{2}\begin{bmatrix}1 & -1 \\ -1 & 1\end{bmatrix}\) 结果完全一致 ✅！</div>`
           },
           {
             label: '3. 核心性质 & 2×2 求逆防错',
             html: String.raw`性质：<span class="cloze">\(\Phi(0)=I,\; \dot{\Phi}=A\Phi,\; \Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2),\; \Phi^{-1}(t)=\Phi(-t)\)</span>；&nbsp; \(2\times 2\) 逆阵：<span class="cloze">\((sI-A)^{-1} = \frac{1}{\det}\begin{bmatrix}s-a_{22} & +a_{12}\\ +a_{21} & s-a_{11}\end{bmatrix}\)</span>`,
-            derive: String.raw`\(sI-A\) 变过一次号，伴随阵“副变号”又变回来，负负得正直接照抄原 \(A\) 的 \(a_{12}, a_{21}\)！`
+            derive: String.raw`\(sI-A\) 变过一次号，伴随阵“副变号”又变回来，负负得正直接照抄原 \(A\) 的 \(a_{12}, a_{21}\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 A 卷一.3 防错实操】</strong>对 \(A = \begin{bmatrix}0 & 2 \\ -3 & -5\end{bmatrix}\)，写出 \((sI - A)^{-1}\) 并做 5 秒自检。</div>
+              <div class="ex-step"><strong>第 1 步（写 \(sI - A\) 与行列式）：</strong>\(sI - A = \begin{bmatrix}s & -2 \\ 3 & s+5\end{bmatrix}\)，\(\det = s(s+5) - (-2)\times 3 = s^2 + 5s + 6 = (s+2)(s+3)\)。</div>
+              <div class="ex-step"><strong>第 2 步（主对调、副变号）：</strong>主对角线 \(s\) 与 \(s+5\) 互换，副对角线 \(-2, 3\) 变回原 \(A\) 的 \(+2, -3\)：
+                $$(sI - A)^{-1} = \frac{1}{(s+2)(s+3)}\begin{bmatrix}s+5 & 2 \\ -3 & s\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（5 秒乘回自检）：</strong>用 \((sI-A)\) 第 1 行 \([s, -2]\) 乘伴随阵两列：\(s(s+5)+(-2)(-3)=s^2+5s+6=\det\)，\(s(2)+(-2)s=0\) ✅！</div>`
           },
           {
             label: '4. 7 对封顶拉氏变换表',
             html: String.raw`\(1 \leftrightarrow \frac{1}{s}\)，\(t \leftrightarrow \frac{1}{s^2}\)，\(e^{-at} \leftrightarrow \frac{1}{s+a}\)，\(t e^{-at} \leftrightarrow \frac{1}{(s+a)^2}\)，<span class="cloze">\(e^{-\sigma t}\cos\omega t \leftrightarrow \frac{s+\sigma}{(s+\sigma)^2+\omega^2}\)</span>，<span class="cloze">\(e^{-\sigma t}\sin\omega t \leftrightarrow \frac{\omega}{(s+\sigma)^2+\omega^2}\)</span>`,
-            derive: String.raw`记法：\(\cos\) 分子带变量 \((s+\sigma)\)，\(\sin\) 分子只带频率常数 \(\omega\)；分母统一是配方后的 \((s+\sigma)^2+\omega^2\)！`
+            derive: String.raw`记法：\(\cos\) 分子带变量 \((s+\sigma)\)，\(\sin\) 分子只带频率常数 \(\omega\)；分母统一是配方后的 \((s+\sigma)^2+\omega^2\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【复极点配方法完整例题】</strong>求 \(F(s) = \dfrac{2s + 5}{s^2 + 2s + 5}\) 的拉氏反变换 \(f(t)\)。</div>
+              <div class="ex-step"><strong>第 1 步（分母配方锁定 \(\sigma, \omega\)）：</strong>\(s^2 + 2s + 5 = (s+1)^2 + 4 = (s+1)^2 + 2^2\)，故 \(\sigma = 1,\; \omega = 2\)。</div>
+              <div class="ex-step"><strong>第 2 步（分子向 \(s+1\) 和 \(2\) 配凑）：</strong>\(2s + 5 = 2(s + 1) + 3 = 2(s + 1) + \dfrac{3}{2}\cdot 2\)。</div>
+              <div class="ex-step"><strong>第 3 步（拆开直接查表）：</strong>
+                $$F(s) = 2\cdot\frac{s+1}{(s+1)^2 + 2^2} + \frac{3}{2}\cdot\frac{2}{(s+1)^2 + 2^2} \xrightarrow{\mathcal{L}^{-1}} f(t) = 2e^{-t}\cos 2t + \frac{3}{2}e^{-t}\sin 2t \quad (t \ge 0)$$</div>`
           }
         ],
         pitfall: String.raw`算 \(X(s)\) 前必先看分子分母能否约分（2022 B 卷直接约掉 \(s+2\)）；结果末尾必标 \((t \ge 0)\)；单独求 \(e^{At}\) 时 \(B, C\) 是干扰项；30 秒必做 \(t=0\) 初值与求导回代验算！`
@@ -1048,23 +1134,51 @@
         items: [
           {
             label: '1. 卡尔曼 & PBH 秩判据',
-            html: String.raw`<span class="cloze">\(Q_c = [B,\, AB,\, \dots,\, A^{n-1}B]\)</span>（横拼），<span class="cloze">\(Q_o = [C;\, CA;\, \dots;\, CA^{n-1}]\)</span>（竖拼）；PBH：<span class="cloze">\(\mathrm{rank}[\lambda_i I - A \;\; B] = n\)</span>，能观 <span class="cloze">\(\mathrm{rank}\begin{bmatrix}\lambda_i I - A \\ C\end{bmatrix} = n\)</span>`,
-            derive: String.raw`由凯莱-哈密顿定理，\(e^{At}\) 展开最高只到 \(A^{n-1}\)，故输入能推到的全部状态都在 \(Q_c\) 列空间内，满秩就能推到任意点！`
+            html: String.raw`<span class="cloze">\(Q_c = [B,\, AB,\, \dots,\, A^{n-1}B]\)</span>（横拼），<span class="cloze">\(Q_o = \begin{bmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{bmatrix}\)</span>（竖拼）；PBH：<span class="cloze">\(\mathrm{rank}[\lambda_i I - A \;\; B] = n\)</span>，能观 <span class="cloze">\(\mathrm{rank}\begin{bmatrix}\lambda_i I - A \\ C\end{bmatrix} = n\)</span>`,
+            derive: String.raw`由凯莱-哈密顿定理，\(e^{At}\) 展开最高只到 \(A^{n-1}\)，故输入能推到的全部状态都在 \(Q_c\) 列空间内，满秩就能推到任意点！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 B 卷二.1(3) 原题】</strong>判断 \(\begin{cases} \dot{x} = \begin{bmatrix}2 & -1 \\ -2 & 4\end{bmatrix}x \\ y = \begin{bmatrix}1 & 1\end{bmatrix}x \end{cases}\) 的能观测性。</div>
+              <div class="ex-step"><strong>法一（卡尔曼判据，考场首选）：</strong>
+                先算 \(CA = \begin{bmatrix}1 & 1\end{bmatrix}\begin{bmatrix}2 & -1 \\ -2 & 4\end{bmatrix} = \begin{bmatrix}1\cdot 2 + 1\cdot(-2) & 1\cdot(-1) + 1\cdot 4\end{bmatrix} = \begin{bmatrix}0 & 3\end{bmatrix}\)。<br/>
+                竖着叠出 \(Q_o = \begin{bmatrix}C \\ CA\end{bmatrix} = \begin{bmatrix}1 & 1 \\ 0 & 3\end{bmatrix}\)，计算 \(\det(Q_o) = 1\times 3 - 1\times 0 = 3 \neq 0 \implies \mathrm{rank}(Q_o) = 2\)，<strong>完全能观测</strong>！</div>
+              <div class="ex-step"><strong>法二（PBH 判据验算）：</strong>特征值 \(\lambda_{1,2} = 3\pm\sqrt{3}\)。拼出 \(\begin{bmatrix}\lambda_i - 2 & 1 \\ 2 & \lambda_i - 4 \\ 1 & 1\end{bmatrix}\)，取后两行子式 \(2 - (\lambda_i - 4) = 6 - \lambda_i = 3 \mp \sqrt{3} \neq 0\)，秩恒为 \(2\) ✅！</div>`
           },
           {
             label: '2. 约当型秒判据（2022 B 卷）',
             html: String.raw`能控看每块 <span class="cloze">最后一行</span>（\(B\)），能观看每块 <span class="cloze">第一列</span>（\(C\)）；<span class="cloze">同特征值</span> 多块须线性无关，<span class="cloze">不同特征值</span> 只需各自非零！`,
-            derive: String.raw`写开 2 阶块 \(\dot{x}_1=\lambda x_1+x_2+b_1 u,\; \dot{x}_2=\lambda x_2+b_2 u\)：瀑布从底往上流！\(b_2=0\) 则底层 \(x_2\) 失控（看末行）；\(c_1=0\) 则下游 \(x_1\) 永远看不见（看首列）！`
+            derive: String.raw`写开 2 阶块 \(\begin{cases} \dot{x}_1 = \lambda x_1 + x_2 + b_1 u \\ \dot{x}_2 = \lambda x_2 + b_2 u \end{cases}\)：瀑布从底往上流！\(b_2=0\) 则底层 \(x_2\) 失控（看末行）；\(c_1=0\) 则下游 \(x_1\) 永远看不见（看首列）！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 B 卷二.1(1)(2) 真题双对照（10 分）】</strong></div>
+              <div class="ex-step"><strong>题 (1)：</strong>\(A = \begin{bmatrix}6&1&0&0\\0&6&0&0\\0&0&6&0\\0&0&0&6\end{bmatrix},\; C = \begin{bmatrix}0&3&2&1\end{bmatrix}\)。<br/>
+                <strong>零跳步作答：</strong>先圈约当块：同一特征值 \(\lambda=6\) 共有 <strong>3 个约当块</strong>（第 1–2 列、第 3 列、第 4 列）。对应首列依次为 \(c_1=0,\; c_3=2,\; c_4=1\)。既含零列 \(c_1=0\)，且 3 个 1 维向量必然线性相关 \(\implies\) <strong>不能观测</strong>！</div>
+              <div class="ex-step"><strong>题 (2)：</strong>\(A = \begin{bmatrix}-3&1&0\\0&-3&0\\0&0&-4\end{bmatrix},\; C = \begin{bmatrix}1&0&2\\2&0&4\end{bmatrix}\)。<br/>
+                <strong>零跳步作答：</strong>共 2 个约当块，且特征值互异（\(\lambda_1=-3\) 为第 1–2 列，\(\lambda_2=-4\) 为第 3 列）。首列分别为 \(c_1=\begin{bmatrix}1\\2\end{bmatrix}\neq 0\)、\(c_3=\begin{bmatrix}2\\4\end{bmatrix}\neq 0\)。因特征值互异<strong>不要求首列彼此线性无关</strong>，各自非零即 <strong>完全能观测</strong>！</div>`
           },
           {
             label: '3. 化能控标准型（z = Px）',
-            html: String.raw`① 验 \(\det(Q_c)\neq 0\) → ② <span class="cloze">\(q_1^T Q_c = [0,\dots,0,1]\)</span> → ③ <span class="cloze">\(P = [q_1^T;\, q_1^T A;\, \dots;\, q_1^T A^{n-1}]\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span> → ⑤ \(\bar{A}\) 底行负特征系数`,
-            derive: String.raw`设 \(z_1=q_1^T x\)，要接力棒 \(\dot{z}_1=z_2\) 不出现 \(u\)，必有 \(q_1^T b=0,\dots,q_1^T A^{n-2}b=0\) 且最后一步系数为 \(1\)，合写正是 \(q_1^T Q_c = [0,\dots,0,1]\)！`
+            html: String.raw`① 验 \(\det(Q_c)\neq 0\) → ② <span class="cloze">\(q_1^T Q_c = [0,\dots,0,1]\)</span> → ③ <span class="cloze">\(P = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span> → ⑤ \(\bar{A}\) 底行负特征系数`,
+            derive: String.raw`设 \(z_1=q_1^T x\)，要接力棒 \(\dot{z}_1=z_2\) 不出现 \(u\)，必有 \(q_1^T b=0,\dots,q_1^T A^{n-2}b=0\) 且最后一步系数为 \(1\)，合写正是 \(q_1^T Q_c = [0,\dots,0,1]\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 A 卷二.2 原题（15 分）】</strong>已知 \(A=\begin{bmatrix}1 & -2 \\ 3 & 4\end{bmatrix},\; b=\begin{bmatrix}1 \\ 1\end{bmatrix},\; C=\begin{bmatrix}-1 & 1\end{bmatrix}\)，判能控并化能控标准型。</div>
+              <div class="ex-step"><strong>第 1 步（验能控）：</strong>\(Ab = \begin{bmatrix}1-2 \\ 3+4\end{bmatrix} = \begin{bmatrix}-1 \\ 7\end{bmatrix}\)，\(Q_c = \begin{bmatrix}1 & -1 \\ 1 & 7\end{bmatrix}\)，\(\det(Q_c) = 7 - (-1) = 8 \neq 0 \implies\) 完全能控。</div>
+              <div class="ex-step"><strong>第 2 步（求 \(Q_c^{-1}\) 最后一行 \(q_1^T\)）：</strong>\(Q_c^{-1} = \dfrac{1}{8}\begin{bmatrix}7 & 1 \\ -1 & 1\end{bmatrix}\)，取末行 \(q_1^T = \begin{bmatrix}-\dfrac{1}{8} & \dfrac{1}{8}\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>第 3 步（叠出 \(P\) 并求 \(T = P^{-1}\)）：</strong>算 \(q_1^T A = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8}\end{bmatrix}\begin{bmatrix}1 & -2 \\ 3 & 4\end{bmatrix} = \begin{bmatrix}\frac{1}{4} & \frac{3}{4}\end{bmatrix}\)。声明 \(z = Px\)：
+                $$P = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8} \\[4pt] \frac{1}{4} & \frac{3}{4}\end{bmatrix},\quad \det(P) = -\frac{3}{32} - \frac{1}{32} = -\frac{1}{8} \implies T = P^{-1} = -8\begin{bmatrix}\frac{3}{4} & -\frac{1}{8} \\[4pt] -\frac{1}{4} & -\frac{1}{8}\end{bmatrix} = \begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 4 步（写标准型 + 必算 \(\bar{C} = CT\)）：</strong>特征多项式 \(\det(sI-A) = (s-1)(s-4)+6 = s^2-5s+10\)；\(\bar{C} = \begin{bmatrix}-1 & 1\end{bmatrix}\begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix} = \begin{bmatrix}8 & 0\end{bmatrix}\)：
+                $$\begin{cases} \dot{z} = \begin{bmatrix}0 & 1 \\ -10 & 5\end{bmatrix}z + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}8 & 0\end{bmatrix}z \end{cases}$$</div>`
           },
           {
             label: '4. 能控 / 能观性分解',
-            html: String.raw`能控分解：\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}] \Rightarrow \) <span class="cloze">\(T^{-1}AT\) 左下全 \(0\)，\(T^{-1}B\) 下半全 \(0\)</span>；能观分解：\(P=[Q_o\text{前 }r\text{ 无关行};\,\text{补单位行}] \Rightarrow\) 右上全 \(0\)、\(\bar{C}\) 右半全 \(0\)`,
-            derive: String.raw`能控子空间是 \(A\)-不变子空间：前 \(r\) 个基乘 \(A\) 后仍落在前 \(r\) 个基内，用后 \(n-r\) 个基表示的坐标必然全为 \(0\)！`
+            html: String.raw`能控分解：\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}] \Rightarrow \) <span class="cloze">\(\bar{A} = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span>；能观分解：\(P=[Q_o\text{前 }r\text{ 无关行};\,\text{补单位行}] \Rightarrow\) 右上全 \(0\)、\(\bar{C}\) 右半全 \(0\)`,
+            derive: String.raw`能控子空间是 \(A\)-不变子空间：前 \(r\) 个基乘 \(A\) 后仍落在前 \(r\) 个基内，用后 \(n-r\) 个基表示的坐标必然全为 \(0\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【3 阶不能控系统完整分解例题】</strong>已知 \(A=\begin{bmatrix}1&0&-1\\0&2&1\\0&0&2\end{bmatrix},\; b=\begin{bmatrix}1\\1\\0\end{bmatrix},\; C=\begin{bmatrix}1&0&1\end{bmatrix}\)，进行能控性分解。</div>
+              <div class="ex-step"><strong>第 1 步（求秩 \(r\)）：</strong>\(Ab = \begin{bmatrix}1\\2\\0\end{bmatrix},\; A^2 b = \begin{bmatrix}1\\4\\0\end{bmatrix} \implies Q_c = \begin{bmatrix}1&1&1\\1&2&4\\0&0&0\end{bmatrix}\)，第 3 行全 0，\(\mathrm{rank}(Q_c) = 2 < 3\)（不完全能控）。</div>
+              <div class="ex-step"><strong>第 2 步（拼可逆阵 \(T\) 并求 \(T^{-1}\)）：</strong>取 \(b, Ab\) 再补单位向量 \(e_3=[0,0,1]^T\)（令 \(x = T\bar{x}\)）：
+                $$T = \begin{bmatrix}1&1&0\\1&2&0\\0&0&1\end{bmatrix} \implies T^{-1} = \begin{bmatrix}2&-1&0\\-1&1&0\\0&0&1\end{bmatrix}\quad (\text{左上 }2\times 2\text{ 主对调副变号秒得！})$$</div>
+              <div class="ex-step"><strong>第 3 步（逐步相乘得分解结果）：</strong>先算 \(AT = \begin{bmatrix}1&1&-1\\2&4&1\\0&0&2\end{bmatrix}\)，再左乘 \(T^{-1}\)：
+                $$\bar{A} = T^{-1}AT = \begin{bmatrix}0 & -2 & -3 \\ 1 & 3 & 2 \\ 0 & 0 & 2\end{bmatrix},\quad \bar{b} = T^{-1}b = \begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix},\quad \bar{C} = CT = \begin{bmatrix}1 & 1 & 1\end{bmatrix}$$
+                检验左下块 \([0,0]\) 与 \(\bar{b}\) 第 3 行 \(0\) 全为零 ✅！前 2 维 \(\bar{x}_c\) 为能控子系统，第 3 维 \(\dot{\bar{x}}_{\bar{c}} = 2\bar{x}_{\bar{c}}\) 为不能控子系统。</div>`
           }
         ],
         pitfall: String.raw`约当判别必写文字依据；化标准型必写满秩校验，绝不漏算新输出方程 \(y = \bar{C}z = CTz\)；分解完必须标出哪个是能控/不能控子系统！`
@@ -1076,22 +1190,51 @@
           {
             label: '1. 第一法与非线性线性化',
             html: String.raw`\(f(x_e)=0\) → 平移 <span class="cloze">\(\Delta x = x - x_e\)</span> 得 \(\Delta\dot{x} = J(x_e)\Delta x\) → 全 \(\mathrm{Re}(\lambda)<0\) <span class="cloze">渐近稳定</span>，有 \(>0\) <span class="cloze">不稳定</span>，含 \(0\) <span class="cloze">失效</span>`,
-            derive: String.raw`泰勒展开 \(f(x_e+\Delta x)=J\Delta x + o(\|\Delta x\|)\)：特征值实部为 \(0\) 时一次项推不动，高阶非线性小项接管命运，故第一法失效！`
+            derive: String.raw`泰勒展开 \(f(x_e+\Delta x)=J\Delta x + o(\|\Delta x\|)\)：特征值实部为 \(0\) 时一次项推不动，高阶非线性小项接管命运，故第一法失效！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 A 卷二.3 原题（17 分）】</strong>分析 \(\begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = -\sin x_1 - x_2 \end{cases}\) 的全部平衡点及渐近稳定性。</div>
+              <div class="ex-step"><strong>第 1 步（求全部平衡点）：</strong>令 \(\begin{cases} x_2 = 0 \\ -\sin x_1 - x_2 = 0 \end{cases} \implies \begin{cases} x_1 = k\pi \\ x_2 = 0 \end{cases}\;(k \in \mathbb{Z})\)。</div>
+              <div class="ex-step"><strong>第 2 步（算雅可比矩阵）：</strong>\(J(x) = \begin{bmatrix}\frac{\partial f_1}{\partial x_1} & \frac{\partial f_1}{\partial x_2} \\ \frac{\partial f_2}{\partial x_1} & \frac{\partial f_2}{\partial x_2}\end{bmatrix} = \begin{bmatrix}0 & 1 \\ -\cos x_1 & -1\end{bmatrix}\)。令 \(\Delta x = x - x_e^{(k)}\)：</div>
+              <div class="ex-step"><strong>第 3 步（分 \(k\) 奇偶讨论）：</strong><br/>
+                • <strong>偶点 \(k=2m\)</strong>（\(\cos 2m\pi = 1\)）：\(\Delta\dot{x} = \begin{bmatrix}0 & 1 \\ -1 & -1\end{bmatrix}\Delta x\)，\(\lambda^2 + \lambda + 1 = 0 \implies \lambda_{1,2} = -\dfrac{1}{2} \pm j\dfrac{\sqrt{3}}{2}\)（实部均 \(<0\)）\(\implies\) <strong>渐近稳定</strong>。<br/>
+                • <strong>奇点 \(k=2m+1\)</strong>（\(\cos(2m+1)\pi = -1\)）：\(\Delta\dot{x} = \begin{bmatrix}0 & 1 \\ 1 & -1\end{bmatrix}\Delta x\)，\(\lambda^2 + \lambda - 1 = 0 \implies \lambda_{1,2} = \dfrac{-1\pm\sqrt{5}}{2}\)，因 \(\dfrac{-1+\sqrt{5}}{2} > 0 \implies\) <strong>不稳定</strong>。</div>`
           },
           {
             label: '2. 第二法 4 条核心定理',
             html: String.raw`\(V\) 正 + \(\dot{V}\) <span class="cloze">半负定</span> \(\Rightarrow\) 稳定；\(V\) 正 + \(\dot{V}\) <span class="cloze">负定</span> \(\Rightarrow\) 渐近稳；全空间 + <span class="cloze">径向无界 (\(\|x\|\to\infty \Rightarrow V\to\infty\))</span> \(\Rightarrow\) 大范围渐近稳；邻域 \(V>0\) 且 \(\dot{V}\) <span class="cloze">正定</span> \(\Rightarrow\) 不稳`,
-            derive: String.raw`碗底小球能量耗散图景：\(V>0\) 碗口向上，\(\dot{V}<0\) 摩擦持续耗能，径向无界保证碗壁无限高不会翻出碗外！`
+            derive: String.raw`碗底小球能量耗散图景：\(V>0\) 碗口向上，\(\dot{V}<0\) 摩擦持续耗能，径向无界保证碗壁无限高不会翻出碗外！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2025 最新真题第 3 题（20 分，直接配方法 10 秒满分！）】</strong>用第二法判 \(\begin{cases} \dot{x}_1 = -x_1 + x_2 \\ \dot{x}_2 = 2x_1 - 3x_2 \end{cases}\) 稳定性。</div>
+              <div class="ex-step"><strong>第 1 步（构最简能量函数）：</strong>取 \(V(x) = x_1^2 + x_2^2\)。显然 \(V(0)=0\)，对任意 \(x\neq 0\) 有 \(V(x)>0\)（<strong>正定</strong>），且当 \(\|x\|\to\infty\) 时 \(V(x)\to\infty\)（<strong>径向无界</strong>）。</div>
+              <div class="ex-step"><strong>第 2 步（沿轨线求导并配方）：</strong>
+                $$\dot{V}(x) = 2x_1\dot{x}_1 + 2x_2\dot{x}_2 = 2x_1(-x_1 + x_2) + 2x_2(2x_1 - 3x_2) = -2x_1^2 + 6x_1 x_2 - 6x_2^2$$
+                配方：\(\dot{V}(x) = -2\left(x_1 - \dfrac{3}{2}x_2\right)^2 + \dfrac{9}{2}x_2^2 - 6x_2^2 = -2\left(x_1 - \dfrac{3}{2}x_2\right)^2 - \dfrac{3}{2}x_2^2\)。</div>
+              <div class="ex-step"><strong>第 3 步（下结论）：</strong>对任意 \(x\neq 0\) 恒有 \(\dot{V}(x) < 0\)（<strong>负定</strong>），由李雅普诺夫第二法得系统在原点<strong>大范围渐近稳定</strong>！</div>`
           },
           {
             label: '3. 线性李雅普诺夫方程',
             html: String.raw`取 \(V=x^T P x\) \(\Rightarrow\) <span class="cloze">\(A^T P + PA = -Q\)</span>（常取 \(Q=I\)）。\(P\) 正定 \(\Rightarrow\) 大范围渐近稳；\(P\) 负定 \(\Rightarrow\) 取 <span class="cloze">\(W = x^T(-P)x\)</span> 证不稳定`,
-            derive: String.raw`\(\dot{V} = \dot{x}^T P x + x^T P \dot{x} = (Ax)^T Px + x^T P(Ax) = x^T(A^T P + PA)x\)（牢记转置反序 \((Ax)^T = x^T A^T\)！）。`
+            derive: String.raw`\(\dot{V} = \dot{x}^T P x + x^T P \dot{x} = (Ax)^T Px + x^T P(Ax) = x^T(A^T P + PA)x\)（牢记转置反序 \((Ax)^T = x^T A^T\)！）。`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 B 卷二.3 原题（15 分，不稳定系统第二法规范解法！）】</strong>判 \(\begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = -x_1 + x_2 \end{cases}\) 稳定性。</div>
+              <div class="ex-step"><strong>第 1 步（设对称阵 \(P\) 代入 \(A^T P + PA = -I\)）：</strong>\(A=\begin{bmatrix}0&1\\-1&1\end{bmatrix}\)，设 \(P=\begin{bmatrix}p_{11}&p_{12}\\p_{12}&p_{22}\end{bmatrix}\)：
+                $$\begin{bmatrix}0&-1\\1&1\end{bmatrix}\begin{bmatrix}p_{11}&p_{12}\\p_{12}&p_{22}\end{bmatrix} + \begin{bmatrix}p_{11}&p_{12}\\p_{12}&p_{22}\end{bmatrix}\begin{bmatrix}0&1\\-1&1\end{bmatrix} = \begin{bmatrix}-2p_{12} & p_{11}+p_{12}-p_{22} \\ p_{11}+p_{12}-p_{22} & 2p_{12}+2p_{22}\end{bmatrix} = \begin{bmatrix}-1 & 0 \\ 0 & -1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 2 步（逐个解方程组）：</strong>
+                $$\begin{cases} -2p_{12} = -1 \implies p_{12} = \frac{1}{2} \\ 2p_{12} + 2p_{22} = -1 \implies 1 + 2p_{22} = -1 \implies p_{22} = -1 \\ p_{11} + p_{12} - p_{22} = 0 \implies p_{11} = -1 - \frac{1}{2} = -\frac{3}{2} \end{cases} \implies P = \begin{bmatrix}-\frac{3}{2} & \frac{1}{2} \\[4pt] \frac{1}{2} & -1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（构造 \(W = -V\) 闭环证不稳定）：</strong>取 \(W(x) = x^T(-P)x = \dfrac{3}{2}x_1^2 - x_1 x_2 + x_2^2\)。因 \(-P\) 满足 \(\Delta_1 = \frac{3}{2} > 0,\; \Delta_2 = \frac{3}{2}-\frac{1}{4} = \frac{5}{4} > 0\)，故 \(W(x)\) <strong>正定</strong>；且 \(\dot{W}(x) = -x^T(A^T P + PA)x = x_1^2 + x_2^2\) <strong>正定</strong>。由不稳定定理判定<strong>不稳定</strong>！</div>`
           },
           {
             label: '4. 2 阶 & 3 阶 Sylvester 判据',
             html: String.raw`正定：<span class="cloze">\(\Delta_1>0,\; \Delta_2>0,\; \Delta_3>0\)</span>（全正）；&nbsp; 负定：<span class="cloze">\(\Delta_1<0,\; \Delta_2>0,\; \Delta_3<0\)</span>（奇负偶正！）`,
-            derive: String.raw`负特征值连乘，1 个为负、2 个负负得正、3 个又变负，所以负定矩阵的顺序主子式必然奇负偶正！`
+            derive: String.raw`负特征值连乘，1 个为负、2 个负负得正、3 个又变负，所以负定矩阵的顺序主子式必然奇负偶正！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【完整计算例题】</strong>分别判断 \(P_1 = \begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\) 与 \(P_2 = \begin{bmatrix}-\frac{3}{2}&\frac{1}{2}\\ \frac{1}{2}&-1\end{bmatrix}\) 的定号性。</div>
+              <div class="ex-step"><strong>判 \(P_1\)（3 阶）：</strong><br/>
+                • \(\Delta_1 = 2 > 0\)；<br/>
+                • \(\Delta_2 = \det\begin{bmatrix}2&-1\\-1&2\end{bmatrix} = 4 - 1 = 3 > 0\)；<br/>
+                • \(\Delta_3 = \det(P_1) = 2(4-1) - (-1)(-2-0) + 0 = 6 - 2 = 4 > 0\)。<br/>
+                各阶顺序主子式全正 \(\implies P_1\) <strong>正定</strong>！</div>
+              <div class="ex-step"><strong>判 \(P_2\)（2 阶）：</strong>\(\Delta_1 = -\dfrac{3}{2} < 0\)，\(\Delta_2 = \left(-\dfrac{3}{2}\right)(-1) - \left(\dfrac{1}{2}\right)^2 = \dfrac{5}{4} > 0\)。满足“奇负偶正” \(\implies P_2\) <strong>负定</strong>！</div>`
           }
         ],
         pitfall: String.raw`遇 \(\sin x_1=0\) 必写 \(x_1=k\pi\;(k\in\mathbb{Z})\) 分奇偶讨论；证大范围渐近稳定必写「径向无界」；设 \(P\) 必声明对称阵 \(P=P^T\)；证不稳定必构 \(W=-V\) 闭环！`
@@ -1101,19 +1244,48 @@
         tagline: String.raw`先验能控再圈 \(u\) 的正负号！标准型联动 \(K=(\alpha^*-a)P\) 与阿克曼一脉相承，算完必验迹与行列式！`,
         items: [
           {
-            label: '1. 条件、符号红线与性质',
-            html: String.raw`充要条件：<span class="cloze">\((A,B)\) 完全能控</span>；\(u=-Kx \Rightarrow \) <span class="cloze">\(A-BK\)</span>，\(u=+Kx \Rightarrow \) <span class="cloze">\(A+BK\)</span>；状态反馈 <span class="cloze">不改能控性，可破坏能观性</span>`,
-            derive: String.raw`代入 \(u=\pm Kx\) 进 \(\dot{x}=Ax+Bu\) 立得 \(\dot{x}=(A\pm BK)x\)；共轭极点 \(-\sigma\pm j\omega\) 速展为 \((s+\sigma)^2+\omega^2\)。`
+            label: '1. 条件、符号红线与直接法',
+            html: String.raw`充要条件：<span class="cloze">\((A,B)\) 完全能控</span>；<span class="cloze">\(\begin{cases} u = -Kx \implies A_c = A - BK \\ u = +Kx \implies A_c = A + BK \end{cases}\)</span>；状态反馈 <span class="cloze">不改能控性，可破坏能观性</span>`,
+            derive: String.raw`代入 \(u=\pm Kx\) 进 \(\dot{x}=Ax+Bu\) 立得 \(\dot{x}=(A\pm BK)x\)；共轭极点 \(-\sigma\pm j\omega\) 速展为 \((s+\sigma)^2+\omega^2\)。`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2022 A 卷第三题原题（15 分，⚠️ 正号 \(u = Kx\)！）】</strong>已知 \(\dot{x}=\begin{bmatrix}1&2\\3&1\end{bmatrix}x+\begin{bmatrix}1\\0\end{bmatrix}u\)，利用 \(u=Kx\) 配置极点在 \(-2\pm j\)，求 \(K\)。</div>
+              <div class="ex-step"><strong>第 1 步（验能控）：</strong>\(Q_c = [B,\, AB] = \begin{bmatrix}1&1\\0&3\end{bmatrix}\)，\(\det(Q_c) = 3 \neq 0 \implies\) 完全能控，可任意配置。</div>
+              <div class="ex-step"><strong>第 2 步（算期望多项式）：</strong>\(\alpha^*(s) = (s+2)^2 + 1^2 = s^2 + 4s + 5\)。</div>
+              <div class="ex-step"><strong>第 3 步（算闭环矩阵 \(A + BK\) 并展开行列式）：</strong>设 \(K=[k_1,\; k_2]\)：
+                $$A_c = A + BK = \begin{bmatrix}1+k_1 & 2+k_2 \\ 3 & 1\end{bmatrix}$$
+                $$\det(sI - A_c) = (s - 1 - k_1)(s - 1) - 3(2 + k_2) = s^2 - (2 + k_1)s + (k_1 - 3k_2 - 5)$$</div>
+              <div class="ex-step"><strong>第 4 步（对比系数解出 \(K\) & 验算）：</strong>
+                $$\begin{cases} -(2 + k_1) = 4 \implies k_1 = -6 \\ k_1 - 3k_2 - 5 = 5 \implies -6 - 3k_2 = 10 \implies k_2 = -\frac{16}{3} \end{cases} \implies K = \begin{bmatrix}-6 & -\frac{16}{3}\end{bmatrix}$$
+                代回 \(A_c = \begin{bmatrix}-5 & -10/3 \\ 3 & 1\end{bmatrix}\)，迹 \(-5+1=-4\)、行列式 \(-5-(-10)=5\) ✅！</div>`
           },
           {
             label: '2. 标准型联动（u = -Kx）',
             html: String.raw`\(\bar{K} = \) <span class="cloze">\([\alpha_0^*-a_0,\; \dots,\; \alpha_{n-1}^*-a_{n-1}]\)</span>，原系统 <span class="cloze">\(K = \bar{K}P\)</span>（\(z=Px\)；若 \(u=+Kx\) 取反）`,
-            derive: String.raw`标准型底行 \(-a_0 - \bar{k}_1 = -\alpha_0^* \Rightarrow \bar{k}_1 = \alpha_0^* - a_0\)（期望减原！）；再代回 \(u = -\bar{K}z = -\bar{K}(Px) = -(\bar{K}P)x \Rightarrow K=\bar{K}P\)！`
+            derive: String.raw`标准型底行 \(-a_0 - \bar{k}_1 = -\alpha_0^* \Rightarrow \bar{k}_1 = \alpha_0^* - a_0\)（期望减原！）；再代回 \(u = -\bar{K}z = -\bar{K}(Px) = -(\bar{K}P)x \Rightarrow K=\bar{K}P\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【2025 最新真题第 4 题(2)（20 分联动秒杀！）】</strong>接第 (1) 问：已知原系统特征多项式为 \(s^3 + 6s^2 + 11s + 6\)，化能控标准型变换阵 \(P = \begin{bmatrix}\frac{1}{4}&0&-\frac{1}{4}\\[3pt]\frac{1}{4}&0&\frac{3}{4}\\[3pt]-\frac{3}{4}&1&-\frac{9}{4}\end{bmatrix}\)，配置极点为 \(-2,\; -1\pm j\)。</div>
+              <div class="ex-step"><strong>第 1 步（声明符号 + 算期望多项式）：</strong>显式取标准负反馈 \(u = -Kx\)；
+                $$\alpha^*(s) = (s+2)\bigl[(s+1)^2 + 1^2\bigr] = (s+2)(s^2 + 2s + 2) = s^3 + 4s^2 + 6s + 4$$</div>
+              <div class="ex-step"><strong>第 2 步（期望减原系数，1 秒写 \(\bar{K}\)）：</strong>
+                $$\bar{K} = \begin{bmatrix}4 - 6 & 6 - 11 & 4 - 6\end{bmatrix} = \begin{bmatrix}-2 & -5 & -2\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（右乘 \(P\) 换回原坐标系 \(K = \bar{K}P\)）：</strong>
+                $$k_1 = (-2)\left(\frac{1}{4}\right) + (-5)\left(\frac{1}{4}\right) + (-2)\left(-\frac{3}{4}\right) = -\frac{2}{4} - \frac{5}{4} + \frac{6}{4} = -\frac{1}{4}$$
+                $$k_2 = (-2)(0) + (-5)(0) + (-2)(1) = -2$$
+                $$k_3 = (-2)\left(-\frac{1}{4}\right) + (-5)\left(\frac{3}{4}\right) + (-2)\left(-\frac{9}{4}\right) = \frac{2 - 15 + 18}{4} = \frac{5}{4}$$
+                故 \(K = \begin{bmatrix}-\frac{1}{4} & -2 & \frac{5}{4}\end{bmatrix}\)（验闭环迹 \(0 + (-1) + (-3) = -4\) 严格匹配 ✅）！</div>`
           },
           {
             label: '3. 阿克曼公式（u = -Kx）',
             html: String.raw`<span class="cloze">\(K = [0,\dots,0,1]\,Q_c^{-1}\,\alpha^*(A) = q_1^T\,\alpha^*(A)\)</span>（若 \(u=+Kx\) 整体加负号）`,
-            derive: String.raw`由凯莱-哈密顿 \(\alpha^*(A_c)=0\) 在标准型下导出 \(\bar{K}=[0,\dots,1]\alpha^*(\bar{A})\)，右乘 \(P\) 变回原坐标即得 \(q_1^T\alpha^*(A)\)！`
+            derive: String.raw`由凯莱-哈密顿 \(\alpha^*(A_c)=0\) 在标准型下导出 \(\bar{K}=[0,\dots,1]\alpha^*(\bar{A})\)，右乘 \(P\) 变回原坐标即得 \(q_1^T\alpha^*(A)\)！`,
+            example: String.raw`
+              <div class="ex-step"><strong>【3 阶一般阵阿克曼公式零跳步例题】</strong>已知 \(\dot{x}=\begin{bmatrix}0&1&0\\0&0&1\\-1&-2&-1\end{bmatrix}x+\begin{bmatrix}0\\1\\1\end{bmatrix}u\)，取 \(u=-Kx\) 配置极点为 \(-2,\; -1\pm j\)。</div>
+              <div class="ex-step"><strong>第 1 步（算 \(Q_c\) 并解末行 \(q_1^T\)）：</strong>\(Q_c = \begin{bmatrix}0&1&1\\1&1&-3\\1&-3&0\end{bmatrix}\)，\(\det(Q_c) = -7 \neq 0\)。解 \(q_1^T Q_c = [0,0,1]\) 得：
+                $$\begin{cases} q_2 + q_3 = 0 \\ q_1 + q_2 - 3q_3 = 0 \\ q_1 - 3q_2 = 1 \end{cases} \implies q_1^T = \begin{bmatrix}\frac{4}{7} & -\frac{1}{7} & \frac{1}{7}\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 2 步（行向量递推左乘 \(A\)，免算 \(A^3\)！）：</strong>
+                $$q_1^T A = \frac{1}{7}\begin{bmatrix}-1 & 2 & -2\end{bmatrix},\quad q_1^T A^2 = \frac{1}{7}\begin{bmatrix}2 & 3 & 4\end{bmatrix},\quad q_1^T A^3 = \frac{1}{7}\begin{bmatrix}-4 & -6 & -1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>第 3 步（代入期望多项式 \(\alpha^*(s)=s^3+4s^2+6s+4\)）：</strong>
+                $$K = q_1^T A^3 + 4 q_1^T A^2 + 6 q_1^T A + 4 q_1^T = \frac{1}{7}\Bigl([-4,-6,-1] + [8,12,16] + [-6,12,-12] + [16,-4,4]\Bigr) = \frac{1}{7}\begin{bmatrix}14 & 14 & 7\end{bmatrix} = \begin{bmatrix}2 & 2 & 1\end{bmatrix}$$</div>`
           }
         ],
         pitfall: String.raw`第 1 步必验 \(\det(Q_c)\neq 0\) 拿前提分；题目未给符号必先声明「取 \(u=-Kx\)」；2022 A 卷明写 \(u=Kx\) 切勿算反；15 秒必验 \(\mathrm{tr}(A_{\mathrm{cl}}) = \sum \lambda_i^*\)！`
@@ -1123,7 +1295,7 @@
     // ==================== 12 关排雷 / 16 闪卡 / 10 避坑（全 LaTeX） ====================
     const QUIZ = [
       { tag: '模块一 · 传函标准型', q: String.raw`\(G(s) = \frac{2s^2 + 18s + 40}{s^3 + 6s^2 + 11s + 6}\) 写成能控标准型，\(A\) 底行与 \(C\) 分别是？`, options: [String.raw`\(A\) 底行 \(=[-6,-11,-6]\)，\(C=[40,18,2]\)`, String.raw`\(A\) 底行 \(=[-6,-11,-6]\)，\(C=[2,18,40]\)`, String.raw`\(A\) 底行 \(=[6,11,6]\)，\(C=[-40,-18,-2]\)`], ans: 0, why: String.raw`移项求最高导所以分母进 \(A\) 变负号，输出直接读所以分子进 \(C\) 不变号且从常数项倒着排！` },
-      { tag: '模块一 · 含导数建模', q: String.raw`\(\ddot{y} + 3\dot{y} + 2y = 5\dot{u} + 4u\) 含输入导数 \(\dot{u}\)，怎样设状态变量？`, options: [String.raw`直接设 \(x_1=y,\; x_2=\dot{y}\)`, String.raw`设 \(x_1=y,\; x_2=\dot{y}-5u\)（消去 \(\dot{u}\)）`, String.raw`设 \(x_1=y,\; x_2=\dot{y}+5u\)`], ans: 1, why: String.raw`对 \(x_2=\dot{y}-5u\) 求导得 \(\dot{x}_2=\ddot{y}-5\dot{u}\)，恰好抵消右端 \(+5\dot{u}\)！` },
+      { tag: '模块一 · 含导数建模', q: String.raw`\(\ddot{y} + 3\dot{y} + 2y = 5\dot{u} + 4u\) 含输入导数 \(\dot{u}\)，怎样设状态变量？`, options: [String.raw`直接设 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} \end{cases}\)`, String.raw`设 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} - 5u \end{cases}\)（消去 \(\dot{u}\)）`, String.raw`设 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} + 5u \end{cases}\)`], ans: 1, why: String.raw`对 \(x_2=\dot{y}-5u\) 求导得 \(\dot{x}_2=\ddot{y}-5\dot{u}\)，恰好抵消右端 \(+5\dot{u}\)！` },
       { tag: '模块一 · 对偶系统', q: String.raw`原系统 \((A, B, C)\) 的对偶系统 \((A^*, B^*, C^*)\) 是？`, options: [String.raw`\((A^T,\, B^T,\, C^T)\)`, String.raw`\((A^T,\, C^T,\, B^T)\)`, String.raw`\((-A^T,\, C^T,\, B^T)\)`], ans: 1, why: String.raw`\(A\) 转置，\(B\) 和 \(C\) 必须先互换位置再转置！` },
       { tag: '模块二 · 2×2 伴随阵', q: String.raw`对 \(A = \begin{bmatrix}0 & 2\\ -3 & -5\end{bmatrix}\)，\((sI-A)^*\) 的右上角和左下角是？`, options: [String.raw`右上 \(-2\)，左下 \(+3\)`, String.raw`右上 \(+2\)，左下 \(-3\)（与原 \(A\) 同号！）`, String.raw`右上 \(-3\)，左下 \(+2\)`], ans: 1, why: String.raw`\(sI-A\) 变一次号，伴随“副变号”又变回来，负负得正与原 \(A\) 同号！` },
       { tag: '模块二 · 重极点反变换', q: String.raw`\(X_1(s) = \frac{1}{s+1} + \frac{4}{(s+1)^2}\) 对应的时域函数 \(x_1(t)\) 是？`, options: [String.raw`\(e^{-t} + 4e^{-2t}\)`, String.raw`\(e^{-t} + 4t e^{-t}\)`, String.raw`\(e^{-t} + 2t^2 e^{-t}\)`], ans: 1, why: String.raw`\(\frac{1}{(s+a)^2} \leftrightarrow t e^{-at}\)（一次方 \(t\)，系数直接照抄）。` },
@@ -1139,9 +1311,9 @@
     const FLASHCARDS = [
       { id: 1, mod: '建模', front: String.raw`传函转能控标准型的口诀与 3 个前提？`, back: String.raw`倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 不变号，\(B=[0,\dots,1]^T\)。3 前提：首项除 \(1\)、同阶拆 \(D\)、缺项补 \(0\)！` },
       { id: 2, mod: '建模', front: String.raw`由能控标准型 1 秒写能观标准型？原理是？`, back: String.raw`\(A_o=A_c^T,\; B_o=C_c^T,\; C_o=B_c^T\)；原理：标量传函转置不变 \(G(s)=G^T(s)\)。` },
-      { id: 3, mod: '建模', front: String.raw`含 \(\dot{u}\)（\(\ddot{y}+a_1\dot{y}+a_0y=b_1\dot{u}+b_0u\)）怎么设状态变量？`, back: String.raw`\(x_1=y,\; x_2=\dot{y}-b_1u \Rightarrow B=[b_1,\; b_0-a_1b_1]^T\)，求导砍掉 \(\dot{u}\)！` },
+      { id: 3, mod: '建模', front: String.raw`含 \(\dot{u}\)（\(\ddot{y}+a_1\dot{y}+a_0y=b_1\dot{u}+b_0u\)）怎么设状态变量？`, back: String.raw`\(\begin{cases} x_1=y \\ x_2=\dot{y}-b_1u \end{cases} \Rightarrow B=\begin{bmatrix} b_1 \\ b_0-a_1b_1 \end{bmatrix}\)，求导砍掉 \(\dot{u}\)！` },
       { id: 4, mod: '变换', front: String.raw`范德蒙对角化矩阵什么时候能秒写？`, back: String.raw`\(A\) 为能控标准型且特征值互异时，\(T\) 第 \(k\) 列 \(=[1,\lambda_k,\dots,\lambda_k^{n-1}]^T\)，满足 \(T^{-1}AT=\mathrm{diag}(\lambda_i)\)！` },
-      { id: 5, mod: '对偶', front: String.raw`对偶系统怎么写？书写有什么坑？`, back: String.raw`\(\dot{z}=A^T z+C^T v,\; w=B^T z\)（\(B, C\) 互换再转置）。坑：换新变量字母，别与原 \(x,u,y\) 混用！` },
+      { id: 5, mod: '对偶', front: String.raw`对偶系统怎么写？书写有什么坑？`, back: String.raw`\(\begin{cases} \dot{z}=A^T z+C^T v \\ w=B^T z \end{cases}\)（\(B, C\) 互换再转置）。坑：换新变量字母，别与原 \(x,u,y\) 混用！` },
       { id: 6, mod: '响应', front: String.raw`状态方程时域通解与频域合并解？`, back: String.raw`时域：\(x(t)=e^{At}x(0)+\int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\)；频域：\(X(s)=(sI-A)^{-1}[x(0)+BU(s)]\)。末尾必标 \((t\ge 0)\)！` },
       { id: 7, mod: '响应', front: String.raw`\(e^{At}\) 的 5 种求法？3 阶分块对角怎么算？`, back: String.raw`① 拉氏法 \(\mathcal{L}^{-1}[(sI-A)^{-1}]\)；② 分块拆算 \(\mathrm{diag}(e^{A_1 t}, e^{A_2 t})\)；③ 级数；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿 \(\alpha_0 I+\alpha_1 A\)。` },
       { id: 8, mod: '响应', front: String.raw`20 分响应大题 30 秒满分双验算？`, back: String.raw`① 代入 \(t=0\) 验 \(x(0)=\) 初值（或 \(\Phi(0)=I\)）；② 对 \(x_1(t)\) 求导回代原方程第 1 行！` },
@@ -1183,6 +1355,7 @@
       mistakes: [],
       clozeMode: false,
       allDerived: false,
+      allExamples: false,
       qIdx: 0,
       qAns: {},
       qPool: QUIZ.map((_, i) => i),
@@ -1411,9 +1584,13 @@
                 <div class="formula-head">
                   <div class="formula-label">${it.label}</div>
                   <div class="formula-body scroll-x">${it.html}</div>
-                  <button data-dt="${m.id}-${i}" class="btn btn-sm btn-outline-primary dt-btn">3 行推导 ▼</button>
+                  <div class="btn-group">
+                    <button data-dt="${m.id}-${i}" class="btn btn-sm btn-outline-primary dt-btn">3 行推导 ▼</button>
+                    <button data-ex="${m.id}-${i}" class="btn btn-sm btn-secondary ex-btn">完整例题 ▼</button>
+                  </div>
                 </div>
                 <div id="dt-${m.id}-${i}" class="derive-box hidden"><strong>💡 推导：</strong>${it.derive}</div>
+                <div id="ex-${m.id}-${i}" class="example-box scroll-x hidden">${it.example}</div>
               </div>`).join('')}
           </div>
           <div class="callout callout-warn" style="margin-top:10px"><strong>⚠️ 书写避坑：</strong>${m.pitfall}</div>
@@ -1422,7 +1599,11 @@
       typeset(root);
       root.querySelectorAll('.dt-btn').forEach(b => b.addEventListener('click', () => {
         const h = document.getElementById(`dt-${b.dataset.dt}`).classList.toggle('hidden');
-        b.textContent = h ? '3 行推导 ▼' : '收起 ▲';
+        b.textContent = h ? '3 行推导 ▼' : '收起推导 ▲';
+      }));
+      root.querySelectorAll('.ex-btn').forEach(b => b.addEventListener('click', () => {
+        const h = document.getElementById(`ex-${b.dataset.ex}`).classList.toggle('hidden');
+        b.textContent = h ? '完整例题 ▼' : '收起例题 ▲';
       }));
       applyCloze();
     }
@@ -1448,7 +1629,13 @@
       state.allDerived = !state.allDerived;
       document.getElementById('btn-derive-all').textContent = state.allDerived ? '全部收起推导' : '全部展开推导';
       document.querySelectorAll('.derive-box').forEach(b => b.classList.toggle('hidden', !state.allDerived));
-      document.querySelectorAll('.dt-btn').forEach(b => { b.textContent = state.allDerived ? '收起 ▲' : '3 行推导 ▼'; });
+      document.querySelectorAll('.dt-btn').forEach(b => { b.textContent = state.allDerived ? '收起推导 ▲' : '3 行推导 ▼'; });
+    });
+    document.getElementById('btn-example-all').addEventListener('click', () => {
+      state.allExamples = !state.allExamples;
+      document.getElementById('btn-example-all').textContent = state.allExamples ? '全部收起例题' : '全部展开例题';
+      document.querySelectorAll('.example-box').forEach(b => b.classList.toggle('hidden', !state.allExamples));
+      document.querySelectorAll('.ex-btn').forEach(b => { b.textContent = state.allExamples ? '收起例题 ▲' : '完整例题 ▼'; });
     });
 
     // ==================== 渲染：12 关符号排雷 ====================
