@@ -74,9 +74,10 @@
       body { padding-bottom: 36px; }
     }
 
-    /* KaTeX 尺寸微调：与中文字体视觉齐平、清晰优雅 */
-    .katex { font-size: 1.06em; }
-    .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    /* KaTeX 尺寸微调：与中文字体视觉齐平、禁止单个公式内部断行 */
+    .katex { font-size: 1.06em; white-space: nowrap; }
+    .katex-display { margin: 0.55em 0; overflow-x: auto; overflow-y: hidden; padding: 3px 0; text-align: left; }
+    .katex-display > .katex { white-space: nowrap; }
 
     .container {
       max-width: 1020px;
@@ -230,6 +231,7 @@
     .callout {
       padding: 10px 13px; border-radius: 10px; background: var(--surface-alt);
       border: 1px solid var(--border); font-size: 13.5px; line-height: 1.7;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
     .callout-primary { border-left: 4px solid var(--primary); background: var(--primary-soft); }
     .callout-warn { border-left: 4px solid var(--warning); background: var(--warning-soft); }
@@ -247,6 +249,7 @@
       background: var(--purple-soft); border: 1px solid var(--border);
       border-left: 4px solid var(--purple);
       font-size: 13.5px; color: var(--text); line-height: 1.75;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
     .trick-box .tk-tag {
       font-weight: 800; color: var(--purple); margin-right: 4px;
@@ -1039,14 +1042,14 @@
           {
             label: '2. 传函 → 能控 / 能观 / 对角型',
             html: String.raw`<div style="line-height:2.1">
-              <div><strong>前提：</strong>分母首项先除成 \(1\)，分子分母同阶先拆出 \(d\)，缺项补 \(0\)：\(G(s) = d + \dfrac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}\)。</div>
+              <div><strong>前提：</strong>分母首项先除成 \(1\)，分子分母同阶先拆出 \(d\)，缺项补 \(0\)：$$G(s) = d + \frac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}$$</div>
               <div style="margin-top:8px"><strong>① 能控标准型：</strong>
                 <div class="cloze" style="display:block;margin-top:4px">$$A_c = \begin{bmatrix} 0 & 1 & 0 & \cdots & 0 \\ 0 & 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & -a_2 & \cdots & -a_{n-1} \end{bmatrix},\quad B_c = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix},\quad C_c = \begin{bmatrix} b_0 & b_1 & \cdots & b_{n-1} \end{bmatrix},\quad D = [d]$$</div>
               </div>
               <div style="margin-top:8px"><strong>② 能观标准型</strong>（把上面能控型整体翻身，\(B_o, C_o\) 互换）：
                 <div class="cloze" style="display:block;margin-top:4px">$$A_o = \begin{bmatrix} 0 & 0 & \cdots & 0 & -a_0 \\ 1 & 0 & \cdots & 0 & -a_1 \\ 0 & 1 & \cdots & 0 & -a_2 \\ \vdots & \vdots & \ddots & \vdots & \vdots \\ 0 & 0 & \cdots & 1 & -a_{n-1} \end{bmatrix},\quad B_o = \begin{bmatrix} b_0 \\ b_1 \\ \vdots \\ b_{n-1} \end{bmatrix},\quad C_o = \begin{bmatrix} 0 & 0 & \cdots & 0 & 1 \end{bmatrix},\quad D = [d]$$</div>
               </div>
-              <div style="margin-top:8px"><strong>③ 对角标准型</strong>（先拆成部分分式 \(G(s) = d + \dfrac{c_1}{s-\lambda_1} + \dfrac{c_2}{s-\lambda_2} + \dots + \dfrac{c_n}{s-\lambda_n}\)）：
+              <div style="margin-top:8px"><strong>③ 对角标准型</strong>（先展开为部分分式）：$$G(s) = d + \frac{c_1}{s-\lambda_1} + \frac{c_2}{s-\lambda_2} + \dots + \frac{c_n}{s-\lambda_n}$$
                 <div class="cloze" style="display:block;margin-top:4px">$$A = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_n \end{bmatrix},\quad B = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix},\quad C = \begin{bmatrix} c_1 & c_2 & \cdots & c_n \end{bmatrix},\quad D = [d]$$</div>
               </div>
             </div>`,
