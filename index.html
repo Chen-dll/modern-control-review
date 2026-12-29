@@ -29,6 +29,8 @@
       --warning-soft: #fffbeb;
       --error: #dc2626;
       --error-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       --radius: 14px;
     }
@@ -51,6 +53,8 @@
       --warning-soft: rgba(245, 158, 11, 0.12);
       --error: #f87171;
       --error-soft: rgba(248, 113, 113, 0.12);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.13);
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
 
@@ -238,6 +242,15 @@
     .formula-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .formula-label { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 175px; padding-top: 3px; }
     .formula-body { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.95; }
+    .trick-box {
+      margin-top: 8px; padding: 9px 13px; border-radius: 10px;
+      background: var(--purple-soft); border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      font-size: 13.5px; color: var(--text); line-height: 1.75;
+    }
+    .trick-box .tk-tag {
+      font-weight: 800; color: var(--purple); margin-right: 4px;
+    }
     .derive-box {
       margin-top: 9px; padding: 12px 14px; border-radius: 10px;
       background: var(--surface-alt); border: 1px solid var(--border);
@@ -419,6 +432,7 @@
         <div class="toolbar">
           <div class="text-sm muted">共 <strong>20 条封顶公式</strong>（本地 KaTeX 排版）：每条均配<strong>竖排详细推导</strong>与<strong>零跳步完整真题例题</strong>，支持挖空默写！</div>
           <div class="btn-group">
+            <button id="btn-trick-all" class="btn btn-sm" style="border-color:var(--purple);color:var(--purple)">隐藏记忆技巧</button>
             <button id="btn-derive-all" class="btn btn-sm">全部展开推导</button>
             <button id="btn-example-all" class="btn btn-sm btn-secondary">全部展开例题</button>
             <button id="btn-cloze" class="btn btn-sm btn-primary">开启挖空默写</button>
@@ -999,6 +1013,7 @@
           {
             label: '1. 状态方程与传递函数',
             html: String.raw`\(\begin{cases} \dot{x} = Ax + Bu \\ y = Cx + Du \end{cases} \;\Longrightarrow\; G(s) = \) <span class="cloze">\(C(sI - A)^{-1}B + D\)</span>`,
+            trick: String.raw`<strong>「倒车接人」画面记顺序：</strong>信号从入口 \(B\) 进来 \(\to\) 穿过系统心脏 \((sI - A)^{-1}\) \(\to\) 从出口 \(C\) 出去；矩阵乘法从右往左作用，所以从左到右写出来就是 <strong>\(C \cdot (sI-A)^{-1} \cdot B\)</strong>，直通线 \(+D\) 贴尾巴！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>从标准状态空间方程出发：
                 $$\begin{cases} \dot{x}(t) = Ax(t) + Bu(t) \\ y(t) = Cx(t) + Du(t) \end{cases}$$</div>
@@ -1023,7 +1038,13 @@
           },
           {
             label: '2. 传函 → 能控 / 能观 / 对角型',
-            html: String.raw`先除分母首项为 \(1\) 并拆 \(D\)；能控：\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span>；能观：<span class="cloze">\(\begin{cases} A_o = A_c^T \\ B_o = C_c^T,\; C_o = B_c^T \end{cases}\)</span>；对角（\(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span>`,
+            html: String.raw`<div style="line-height:2.05">
+              <div><strong>前提：</strong>分母首项先除成 \(1\)，分子分母同阶先拆出 \(D\)，缺项补 \(0\)。</div>
+              <div><strong>① 能控型：</strong>\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span></div>
+              <div><strong>② 能观型：</strong><span class="cloze">\(\begin{cases} A_o = A_c^T \\ B_o = C_c^T,\; C_o = B_c^T \end{cases}\)</span></div>
+              <div><strong>③ 对角型</strong>（展开成 \(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span></div>
+            </div>`,
+            trick: String.raw`<strong>3 变 1 降维白嫖法（只需背 1 个！）：</strong>① <strong>能控型</strong>背 12 字「倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 原样抄，\(B\) 最底是 \(1\)」；② <strong>能观型</strong>根本别单独背，就是能控型的<strong>对偶系统</strong>（\(A\) 转置，\(B, C\) 互换再转置）；③ <strong>对角型</strong>想象成<strong>「3 根独立平行水管」</strong>——每根管子自己按 \(\lambda_i\) 流（\(A\) 放对角线），每根都接总龙头（\(B\) 全是 \(1\)），出口按比例 \(c_i\) 混进大桶（\(C=[c_1,c_2,c_3]\)）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>设分离常数项 \(d\) 且分母首项系数已化为 \(1\) 的传递函数为：
                 $$G(s) = \frac{Y(s)}{U(s)} = d + \frac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}$$</div>
@@ -1056,6 +1077,7 @@
           {
             label: '3. 含输入导数建模（2022 A 卷）',
             html: String.raw`\(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u \;\Longrightarrow\;\) 设 <span class="cloze">\(\begin{cases} x_1 = y \\ x_2 = \dot{y} - b_1 u \end{cases}\)</span> \(\;\Longrightarrow\; B = \) <span class="cloze">\(\begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix}\)</span>`,
+            trick: String.raw`<strong>「藏雷排爆法」：</strong>方程右边多出个讨厌的 \(+b_1\dot{u}\)，那就提前在 \(x_2 = \dot{y} - b_1 u\) 里<strong>埋一个相反数 \(-b_1 u\)</strong>！等会儿对 \(x_2\) 求导时，\(-b_1\dot{u}\) 刚好和右边的 \(+b_1\dot{u}\) 同归于尽！不用死背 \(b_0 - a_1 b_1\)，现场代进去 5 秒就化出来了。`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>已知二阶归一化微分方程：
                 $$\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u$$</div>
@@ -1084,6 +1106,7 @@
           {
             label: '4. 相似变换 & 范德蒙对角阵',
             html: String.raw`设 \(z = Px \Rightarrow \) <span class="cloze">\(\begin{cases} \bar{A} = PAP^{-1},\; \bar{B} = PB \\ \bar{C} = CP^{-1},\; \bar{D} = D \end{cases}\)</span>（若 \(x = T\bar{x}\) 则 <span class="cloze">\(T^{-1}AT,\; T^{-1}B,\; CT\)</span>）；能控型范德蒙第 \(k\) 列：<span class="cloze">\([1,\, \lambda_k,\, \dots,\, \lambda_k^{n-1}]^T\)</span>`,
+            trick: String.raw`<strong>「左紧跟、右求逆」1 秒防反：</strong>永远别死背两套！看你设的等式 <strong>\(z = P x\)</strong>，\(P\) 乘在旧坐标 \(x\) 左边，所以 \(\bar{B}\) 直接左乘 <strong>\(P B\)</strong>，\(\bar{A}\) 也是左 \(P\) 右 \(P^{-1}\)（<strong>\(PAP^{-1}\)</strong>），而 \(\bar{C}\) 在右边就配 \(P^{-1}\)（<strong>\(CP^{-1}\)</strong>）。范德蒙阵记成「每列从 \(0\) 次方一路乘到 \(n-1\) 次方：\(1, \lambda, \lambda^2\)」！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>已知原系统为 \(\begin{cases} \dot{x} = Ax + Bu \\ y = Cx + Du \end{cases}\)。</div>
               <div class="dv-step"><strong>第 1 步（明确变换方向并反解 \(x\)）：</strong>设非奇异坐标变换为 \(z = Px\)（其中 \(P\) 可逆），两边同时左乘 \(P^{-1}\) 得：
@@ -1111,6 +1134,7 @@
           {
             label: '5. 对偶系统（2025 真题）',
             html: String.raw`原系统 \((A, B, C) \;\Longrightarrow\;\) 对偶系统 <span class="cloze">\(\begin{cases} \dot{z} = A^T z + C^T v \\ w = B^T z \end{cases}\)</span>；原系统能控 \(\Longleftrightarrow\) 对偶系统 <span class="cloze">能观</span>`,
+            trick: String.raw`<strong>「水龙头和出水口互换」：</strong>写对偶就念 9 个字——<strong>「\(A\) 转置，\(B\)、\(C\) 互换再转置」</strong>！万一忘换了？拿笔比一下尺寸：竖条 \(B\) 转置成横条只能当输出 \(C^*\)，横条 \(C\) 转置成竖条只能当输入 \(B^*\)，想写错都乘不起来！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong></div>
               <div class="dv-step"><strong>第 1 步（从矩阵维度理解为什么 \(B, C\) 必须互换再转置）：</strong>设原系统有 \(n\) 个状态、\(r\) 个输入、\(m\) 个输出，则各矩阵维度为：
@@ -1138,6 +1162,7 @@
           {
             label: '1. 时域通解 & 拉氏合并解',
             html: String.raw`时域：<span class="cloze">\(\begin{cases} x(t) = e^{At}x(0) + \int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau \\ y(t) = Cx(t) + Du(t) \end{cases}\)</span><br/>频域：<span class="cloze">\(X(s) = (sI - A)^{-1}[x(0) + BU(s)]\)</span>`,
+            trick: String.raw`<strong>「惯性滑行 + 踩油门加速」：</strong>时域公式两坨就是<strong>「没踩油门靠惯性滑（\(e^{At}x(0)\)）+ 一路上踩油门攒的推力（卷积积分）」</strong>。考场做计算别硬算积分，直接把“初始惯性 \(x(0)\) + 外力 \(BU(s)\)”装进同一个括号，左乘 \((sI-A)^{-1}\) 一步算完！`,
             derive: String.raw`
               <div class="dv-step"><strong>【一、频域合并解推导（拉普拉斯变换法）】</strong></div>
               <div class="dv-step"><strong>第 1 步：</strong>对状态方程 \(\dot{x}(t) = Ax(t) + Bu(t)\) 两边取拉氏变换（保留初始状态 \(x(0)\)）：
@@ -1169,6 +1194,7 @@
           {
             label: '2. 状态转移矩阵的 5 种求法',
             html: String.raw`① <span class="cloze">\(\mathcal{L}^{-1}[(sI-A)^{-1}]\)</span>；② 分块对角 <span class="cloze">\(\mathrm{diag}(e^{A_1 t},\, e^{A_2 t})\)</span>；③ 级数 \(I + At + \frac{1}{2!}A^2 t^2 + \dots\)；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿：<span class="cloze">\(e^{At} = \alpha_0(t)I + \alpha_1(t)A\)</span>`,
+            trick: String.raw`<strong>别贪多，考场只认「1 个主力 + 1 个外挂」：</strong>95% 的题无脑上主力<strong>拉氏变换法</strong>；遇到 3 阶右上/左下全 \(0\) 的分块对角阵（2025 第 2 题），立刻开外挂<strong>「拆开各自算再拼回去」</strong>！凯莱-哈密顿只需记一句“2 阶阵 \(e^{At}\) 必写成 \(\alpha_0 I + \alpha_1 A\)，把矩阵全换成特征值 \(\lambda\) 解标量方程”。`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 拉氏变换法推导】</strong>对无输入齐次方程 \(\dot{x} = Ax\) 取拉氏变换得 \(sX(s) - x(0) = AX(s)\)，解出 \(X(s) = (sI - A)^{-1}x(0)\)。与时域齐次解 \(x(t) = e^{At}x(0)\) 逐项对比，立得：
                 $$e^{At} = \mathcal{L}^{-1}\bigl[(sI - A)^{-1}\bigr]$$</div>
@@ -1193,6 +1219,7 @@
           {
             label: '3. 核心性质 & 2×2 求逆防错',
             html: String.raw`性质：<span class="cloze">\(\Phi(0)=I,\; \dot{\Phi}=A\Phi,\; \Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2),\; \Phi^{-1}(t)=\Phi(-t)\)</span>；&nbsp; \(2\times 2\) 逆阵：<span class="cloze">\((sI-A)^{-1} = \frac{1}{\det}\begin{bmatrix}s-a_{22} & +a_{12}\\ +a_{21} & s-a_{11}\end{bmatrix}\)</span>`,
+            trick: String.raw`<strong>把 \(\Phi(t)\) 当成高中指数函数 \(e^{at}\)：</strong>高中就知道 \(e^0=1\)（对应 \(\Phi(0)=I\)）、\((e^{at})'=ae^{at}\)（对应 \(\dot{\Phi}=A\Phi\)）、\((e^{at})^{-1}=e^{-at}\)（对应 \(\Phi^{-1}(t)=\Phi(-t)\)），一条都不用新背！而 \(2\times 2\) 伴随阵记住<strong>「非对角元负负得正，直接照抄原 \(A\)」</strong>！`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 为什么 \((sI - A)^*\) 的非对角元与原矩阵 \(A\) 完全同号？】</strong>把三步变化竖着写开一目了然：</div>
               <div class="dv-step">第 1 步，写出原矩阵 \(A\)：
@@ -1215,6 +1242,7 @@
           {
             label: '4. 7 对封顶拉氏变换表',
             html: String.raw`\(1 \leftrightarrow \frac{1}{s}\)，\(t \leftrightarrow \frac{1}{s^2}\)，\(e^{-at} \leftrightarrow \frac{1}{s+a}\)，\(t e^{-at} \leftrightarrow \frac{1}{(s+a)^2}\)，<span class="cloze">\(e^{-\sigma t}\cos\omega t \leftrightarrow \frac{s+\sigma}{(s+\sigma)^2+\omega^2}\)</span>，<span class="cloze">\(e^{-\sigma t}\sin\omega t \leftrightarrow \frac{\omega}{(s+\sigma)^2+\omega^2}\)</span>`,
+            trick: String.raw`<strong>1 秒谐音锚点：</strong>① <strong>\(\cos\) 读音像“靠 \(s\)”（且拼写尾巴就是 \(s\)）</strong>，所以分子带变量 \(s+\sigma\)；\(\sin\) 剩下只带常数 \(\omega\)！② 时域乘一个 \(e^{-at}\) = 频域把所有 \(s\) <strong>平移替换成 \(s+a\)</strong>（比如 \(t \leftrightarrow \frac{1}{s^2}\) 平移一步立刻变成 \(te^{-at} \leftrightarrow \frac{1}{(s+a)^2}\)）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 基本指数项推导】</strong>由拉普拉斯变换定义直接积分：
                 $$\mathcal{L}\bigl[e^{-at}\bigr] = \int_0^{\infty} e^{-at}e^{-st}\,dt = \int_0^{\infty} e^{-(s+a)t}\,dt = \left[-\frac{e^{-(s+a)t}}{s+a}\right]_0^{\infty} = \frac{1}{s + a}$$
@@ -1244,6 +1272,7 @@
           {
             label: '1. 卡尔曼 & PBH 秩判据',
             html: String.raw`<span class="cloze">\(Q_c = [B,\, AB,\, \dots,\, A^{n-1}B]\)</span>（横拼），<span class="cloze">\(Q_o = \begin{bmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{bmatrix}\)</span>（竖拼）；PBH：<span class="cloze">\(\mathrm{rank}[\lambda_i I - A \;\; B] = n\)</span>，能观 <span class="cloze">\(\mathrm{rank}\begin{bmatrix}\lambda_i I - A \\ C\end{bmatrix} = n\)</span>`,
+            trick: String.raw`<strong>「拼积木法」绝不记混横竖：</strong>\(B\) 本身是根竖木条（\(n\times 1\)），凑正方形只能<strong>横着排</strong>（\(Q_c\) 横拼、PBH 也把 \(B\) 贴右边）；\(C\) 是根横木条（\(1\times n\)），凑正方形只能<strong>竖着叠</strong>（\(Q_o\) 竖拼、PBH 也把 \(C\) 垫下面）！永远记住：\(A\) 只乘到 <strong>\(n-1\) 次方</strong>（因为第 1 项是 \(A^0\)，一共正好凑够 \(n\) 项）。`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 卡尔曼能控性秩判据推导（为什么只乘到 \(A^{n-1}\)？）】</strong></div>
               <div class="dv-step">第 1 步：考虑系统从原点 \(x(0) = 0\) 出发，在有限时间 \(T\) 内受输入 \(u(\tau)\) 驱动到达的状态：
@@ -1264,6 +1293,7 @@
           {
             label: '2. 约当型秒判据（2022 B 卷）',
             html: String.raw`能控看每块 <span class="cloze">最后一行</span>（\(B\)），能观看每块 <span class="cloze">第一列</span>（\(C\)）；<span class="cloze">同特征值</span> 多块须线性无关，<span class="cloze">不同特征值</span> 只需各自非零！`,
+            trick: String.raw`<strong>「瀑布 + 收音机」双画面秒记：</strong>① 约当块里水流从底往上流，所以<strong>油门 \(B\) 必推最底（末行）</strong>，<strong>眼睛 \(C\) 必盯出口（首列）</strong>；② <strong>不同特征值 = 不同电台频道</strong>（FM 90 和 FM 100），就算播一样的歌（成比例）也绝不串台，只要各自有声音（非零）就能分清！<strong>相同特征值 = 撞频了</strong>，必须说不同的话（线性无关）才分得清！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>把一个 2 阶约当块系统写成具体矩阵并展开为标量方程组：
                 $$\begin{cases} \begin{bmatrix}\dot{x}_1 \\ \dot{x}_2\end{bmatrix} = \begin{bmatrix}\lambda & 1 \\ 0 & \lambda\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} + \begin{bmatrix}b_1 \\ b_2\end{bmatrix}u \\ y = \begin{bmatrix}c_1 & c_2\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} \end{cases} \;\Longleftrightarrow\; \begin{cases} \dot{x}_1 = \lambda x_1 + x_2 + b_1 u \\ \dot{x}_2 = \lambda x_2 + b_2 u \\ y = c_1 x_1 + c_2 x_2 \end{cases}$$</div>
@@ -1284,6 +1314,7 @@
           {
             label: '3. 化能控标准型（z = Px）',
             html: String.raw`① 验 \(\det(Q_c)\neq 0\) → ② <span class="cloze">\(q_1^T Q_c = [0,\dots,0,1]\)</span> → ③ <span class="cloze">\(P = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span> → ⑤ \(\bar{A}\) 底行负特征系数`,
+            trick: String.raw`<strong>10 字动作口诀：「末行当队长，乘 \(A\) 往下叠」</strong>！① 从 \(Q_c^{-1}\) 抓<strong>最后一行</strong>当队长 \(q_1^T\)（因为 \([0,\dots,0,1]\) 把 \(1\) 放在最末尾）；② 队长一路右乘 \(A\) 往下叠出 \(P\)（对应 \(z=Px\)）；③ 记住<strong>「算 \(\bar{A}\) 偷懒直接抄负特征多项式，算 \(\bar{C}\) 才需要求 \(T=P^{-1}\) 乘 \(CT\)」</strong>！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么 \(q_1^T\) 必须取 \(Q_c^{-1}\) 的最后一行？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（明确目标）：</strong>我们想找一个线性变换 \(z = Px\)，让新状态 \(z_1, z_2, \dots, z_n\) 满足标准的“接力棒”结构：
@@ -1314,6 +1345,7 @@
           {
             label: '4. 能控 / 能观性分解',
             html: String.raw`能控分解：\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}] \Rightarrow \) <span class="cloze">\(\bar{A} = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span>；能观分解：\(P=[Q_o\text{前 }r\text{ 无关行};\,\text{补单位行}] \Rightarrow\) 右上全 \(0\)、\(\bar{C}\) 右半全 \(0\)`,
+            trick: String.raw`<strong>「好学生坐前排，坏学生坐后排」：</strong>\(\mathrm{rank}(Q_c)=r\) 说明能控的好学生有 \(r\) 个，把 \(Q_c\) 前 \(r\) 个线性无关列请到变换阵 \(T\) 左边（前排），右边随便抓几个最简单的单位列（如 \([0,0,1]^T\)）凑满可逆阵。算完后，<strong>后排（下面）的 \(\bar{B}\) 和 \(\bar{A}\) 左下角必定全变 \(0\)</strong>——坏学生彻底断联！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么变换后左下块与 \(\bar{B}\) 下半部分必然全为 \(0\)？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（切分状态空间基底）：</strong>当 \(\mathrm{rank}(Q_c) = r < n\) 时，从 \(Q_c\) 中选出 \(r\) 个线性无关列组成 \(n\times r\) 矩阵 \(T_c\)（它们张成能控子空间 \(\mathcal{R}_c\)），再任意补齐 \(n-r\) 个线性无关列向量组成 \(T_{\bar{c}}\)，拼成可逆变换阵：
@@ -1343,6 +1375,7 @@
           {
             label: '1. 第一法与非线性线性化',
             html: String.raw`\(f(x_e)=0\) → 平移 <span class="cloze">\(\Delta x = x - x_e\)</span> 得 \(\Delta\dot{x} = J(x_e)\Delta x\) → 全 \(\mathrm{Re}(\lambda)<0\) <span class="cloze">渐近稳定</span>，有 \(>0\) <span class="cloze">不稳定</span>，含 \(0\) <span class="cloze">失效</span>`,
+            trick: String.raw`<strong>「放大镜拉直法」：</strong>把弯曲的非线性系统在平衡点用放大镜放大，局部就变成直线（雅可比阵 \(J\)）！特征值实部是银行利息：<strong>全负</strong> = 欠债归零（渐近稳）；<strong>有正</strong> = 滚雪球爆炸（不稳）；<strong>为 0</strong> = 放大镜看不清，非线性小弯说了算（<strong>第一法失效</strong>）！见 \(\sin x_1 = 0\) 条件反射写 <strong>\(x_1 = k\pi\) 分奇偶</strong>！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（泰勒展开与第一法失效的根源）】</strong></div>
               <div class="dv-step"><strong>第 1 步（坐标平移到平衡点）：</strong>设 \(x_e\) 是非线性系统 \(\dot{x} = f(x)\) 的平衡状态，满足 \(f(x_e) = 0\)。引入偏离平衡点的微小扰动增量：
@@ -1364,6 +1397,7 @@
           {
             label: '2. 第二法 4 条核心定理',
             html: String.raw`\(V\) 正 + \(\dot{V}\) <span class="cloze">半负定</span> \(\Rightarrow\) 稳定；\(V\) 正 + \(\dot{V}\) <span class="cloze">负定</span> \(\Rightarrow\) 渐近稳；全空间 + <span class="cloze">径向无界 (\(\|x\|\to\infty \Rightarrow V\to\infty\))</span> \(\Rightarrow\) 大范围渐近稳；邻域 \(V>0\) 且 \(\dot{V}\) <span class="cloze">正定</span> \(\Rightarrow\) 不稳`,
+            trick: String.raw`<strong>「一只碗和一颗小球」8 分简答秒背：</strong>\(V>0\) 是<strong>碗口朝上</strong>；\(\dot{V}\le 0\) = 光滑碗（晃不飞走 \(\to\) 稳定）；\(\dot{V}<0\) = 粗糙摩擦碗（滚回碗底停住 \(\to\) 渐近稳）；<strong>径向无界</strong> = <strong>碗壁无限高</strong>（扔多远都滚回来 \(\to\) 大范围渐近稳）；\(V>0,\dot{V}>0\) = 有人一直踢球加速（飞出去 \(\to\) 不稳）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【物理能量图景与数学推导】</strong>把非线性系统 \(\dot{x} = f(x)\) 的平衡点原点 \(x = 0\) 想象成山谷的最低点，函数 \(V(x)\) 就是系统在状态 \(x\) 处的“广义总能量”。</div>
               <div class="dv-step"><strong>第 1 步（正定性的几何含义）：</strong>要求 \(V(0) = 0\) 且周围 \(V(x) > 0\)，意味着能量曲面是一只开口向上的碗，等能面 \(V(x) = c\) 是一圈一圈嵌套在原点外围的封闭曲线。</div>
@@ -1385,6 +1419,7 @@
           {
             label: '3. 线性李雅普诺夫方程',
             html: String.raw`取 \(V=x^T P x\) \(\Rightarrow\) <span class="cloze">\(A^T P + PA = -Q\)</span>（常取 \(Q=I\)）。\(P\) 正定 \(\Rightarrow\) 大范围渐近稳；\(P\) 负定 \(\Rightarrow\) 取 <span class="cloze">\(W = x^T(-P)x\)</span> 证不稳定`,
+            trick: String.raw`<strong>「\(P\) 夹在中间，左转右不转，右边挂负号」：</strong>记住 \(P\) 像夹心饼干被两个 \(A\) 夹在中间，左边是求导转置来的 \(A^T\)、右边是正常的 \(A\)，右边要能量衰减所以挂负号 \(-I\)！考场看到 2 阶稳定阵先试着直接用 \(V = x_1^2 + x_2^2\) 配方，配不出再祭出这个万能方程！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么是 \(A^T P + PA = -Q\) 而不是 \(AP + PA^T\)？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（选取二次型候选能量函数）：</strong>对线性定常系统 \(\dot{x} = Ax\)，选实对称矩阵 \(P = P^T\)，构造二次型：
@@ -1406,6 +1441,7 @@
           {
             label: '4. 2 阶 & 3 阶 Sylvester 判据',
             html: String.raw`正定：<span class="cloze">\(\Delta_1>0,\; \Delta_2>0,\; \Delta_3>0\)</span>（全正）；&nbsp; 负定：<span class="cloze">\(\Delta_1<0,\; \Delta_2>0,\; \Delta_3<0\)</span>（奇负偶正！）`,
+            trick: String.raw`<strong>小学乘法「负负得正」：</strong>正数怎么乘都是正（全正）；负数 1 个是<strong>负</strong>（\(\Delta_1<0\)），2 个负负得<strong>正</strong>（\(\Delta_2>0\)），3 个又变<strong>负</strong>（\(\Delta_3<0\)）！千万别把 2 阶负定错记成“全负”！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么负定是「奇负偶正」？）】</strong></div>
               <div class="dv-step"><strong>第 1 步：</strong>任意实对称矩阵 \(P\) 都可以正交对角化为 \(P = U^T \mathrm{diag}(\mu_1, \dots, \mu_n) U\)，令 \(y = Ux\)，则二次型化为标准平方和：
@@ -1434,6 +1470,7 @@
           {
             label: '1. 条件、符号红线与直接法',
             html: String.raw`充要条件：<span class="cloze">\((A,B)\) 完全能控</span>；<span class="cloze">\(\begin{cases} u = -Kx \implies A_c = A - BK \\ u = +Kx \implies A_c = A + BK \end{cases}\)</span>；状态反馈 <span class="cloze">不改能控性，可破坏能观性</span>`,
+            trick: String.raw`<strong>「搬家不管窗帘」记忆性质：</strong>极点配置就像给系统改脾气，前提必须方向盘能控制每个轮子（<strong>完全能控</strong>）。加反馈后油门一直连着（<strong>不改能控性</strong>），但极点搬家时万一撞上零点就会被遮住（<strong>可能破坏能观测性</strong>）！做题前先拿笔把题目里的 \(u = -Kx\) 或 \(u = +Kx\) 圈三圈！`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 闭环矩阵推导】</strong>已知开环被控对象 \(\dot{x} = Ax + Bu\)：
                 $$\begin{cases} \text{若取负反馈 } u = -Kx + v \implies \dot{x} = Ax + B(-Kx + v) = (A - BK)x + Bv \\ \text{若取正反馈 } u = +Kx + v \implies \dot{x} = Ax + B(+Kx + v) = (A + BK)x + Bv \end{cases}$$
@@ -1455,6 +1492,7 @@
           {
             label: '2. 标准型联动（u = -Kx）',
             html: String.raw`\(\bar{K} = \) <span class="cloze">\([\alpha_0^*-a_0,\; \dots,\; \alpha_{n-1}^*-a_{n-1}]\)</span>，原系统 <span class="cloze">\(K = \bar{K}P\)</span>（\(z=Px\)；若 \(u=+Kx\) 取反）`,
+            trick: String.raw`<strong>「买菜凑钱法」绝不记反：</strong>口袋原本有 \(a\) 块钱，期望凑够 \(\alpha^*\) 块钱，还要补多少？当然是<strong>「期望 − 原」</strong>（\(\alpha^* - a\)）！换回原坐标直接把 \(z = Px\) 塞进 \(u = -\bar{K}z = -\bar{K}Px\)，一眼看见 <strong>\(K = \bar{K}P\)</strong>（绝不是 \(P^{-1}\)）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么是「期望减原」并且右乘 \(P\)？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（先化到能控标准型坐标系）：</strong>假设已求出坐标变换 \(z = Px\)，使系统变为能控标准型：
@@ -1483,6 +1521,7 @@
           {
             label: '3. 阿克曼公式（u = -Kx）',
             html: String.raw`<span class="cloze">\(K = [0,\dots,0,1]\,Q_c^{-1}\,\alpha^*(A) = q_1^T\,\alpha^*(A)\)</span>（若 \(u=+Kx\) 整体加负号）`,
+            trick: String.raw`<strong>「队长 \(q_1^T\) 吃掉期望多项式」：</strong>别被 \([0,\dots,0,1]Q_c^{-1}\) 吓到——它就是你在化能控标准型里早就认识的<strong>队长 \(q_1^T\)</strong>！拿队长一路左乘 \(A\) 算出 \(q_1^T A,\; q_1^T A^2,\; q_1^T A^3\)，再按期望多项式系数加起来就是 \(K\)（全程 1 维向量乘法，根本不用算 \(A^3\)）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（4 步看懂阿克曼公式怎么来的，终身不忘！）】</strong></div>
               <div class="dv-step"><strong>第 1 步（承接上一条结论）：</strong>我们已经推出 \(K = \bar{K}P\)，其中：
@@ -1570,6 +1609,7 @@
       modSolved: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0 },
       mistakes: [],
       clozeMode: false,
+      showTricks: true,
       allDerived: false,
       allExamples: false,
       qIdx: 0,
@@ -1805,6 +1845,7 @@
                     <button data-ex="${m.id}-${i}" class="btn btn-sm btn-secondary ex-btn">完整例题 ▼</button>
                   </div>
                 </div>
+                <div class="trick-box ${state.showTricks ? '' : 'hidden'}"><span class="tk-tag">🧠 记忆小技巧：</span>${it.trick}</div>
                 <div id="dt-${m.id}-${i}" class="derive-box scroll-x hidden">${it.derive}</div>
                 <div id="ex-${m.id}-${i}" class="example-box scroll-x hidden">${it.example}</div>
               </div>`).join('')}
@@ -1840,6 +1881,11 @@
     document.getElementById('btn-cloze').addEventListener('click', () => { state.clozeMode = !state.clozeMode; applyCloze(); });
     document.getElementById('btn-reveal-all').addEventListener('click', () => {
       document.querySelectorAll('#formula-list .cloze').forEach(el => { el.classList.remove('cloze-hidden'); el.classList.add('cloze-revealed'); });
+    });
+    document.getElementById('btn-trick-all').addEventListener('click', () => {
+      state.showTricks = !state.showTricks;
+      document.getElementById('btn-trick-all').textContent = state.showTricks ? '隐藏记忆技巧' : '显示记忆技巧';
+      document.querySelectorAll('.trick-box').forEach(b => b.classList.toggle('hidden', !state.showTricks));
     });
     document.getElementById('btn-derive-all').addEventListener('click', () => {
       state.allDerived = !state.allDerived;
