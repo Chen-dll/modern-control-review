@@ -6,6 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="现控冲刺" />
   <title>现代控制理论｜期末满分复习与刷题站</title>
+  <!-- 同源本地 KaTeX（零外部 CDN，手机平板秒开 + 经典 Computer Modern 数学字体） -->
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script src="./vendor/katex/katex.min.js"></script>
+  <script src="./vendor/katex/auto-render.min.js"></script>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -59,15 +63,19 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
     }
 
+    /* KaTeX 尺寸微调：与中文字体视觉齐平、清晰优雅 */
+    .katex { font-size: 1.06em; }
+    .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
     .container {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 12px 14px;
     }
@@ -98,204 +106,126 @@
       letter-spacing: -0.02em;
     }
     @media (min-width: 640px) { .brand h1 { font-size: 21px; } }
-    .brand p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
     .pill {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
     }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     .stat-chip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      min-width: 58px;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 4px 10px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border); min-width: 58px;
     }
     .stat-chip b { font-size: 14px; line-height: 1.2; font-variant-numeric: tabular-nums; }
     .stat-chip span { font-size: 10px; color: var(--muted); }
 
-    /* 桌面/平板顶部导航 */
+    /* 导航栏 */
     .desktop-nav {
-      display: none;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
+      display: none; gap: 8px; margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid var(--border); flex-wrap: wrap;
     }
-    @media (min-width: 768px) {
-      .desktop-nav { display: flex; }
-    }
+    @media (min-width: 768px) { .desktop-nav { display: flex; } }
 
-    /* 手机底部原生 App 风格导航 */
     .mobile-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
     }
     @media (min-width: 768px) { .mobile-nav { display: none; } }
     .mnav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 4px 2px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 8px;
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 4px 2px; font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 8px;
     }
     .mnav-btn .ico { font-size: 18px; line-height: 1.1; }
     .mnav-btn.active { color: var(--primary); background: var(--primary-soft); }
 
-    /* 通用按钮与卡片 */
+    /* 按钮与卡片 */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.08s, border-color 0.15s, background 0.15s;
-      min-height: 36px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: transform 0.08s, border-color 0.15s, background 0.15s; min-height: 36px;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--primary-fg);
-      border-color: var(--primary);
-    }
-    .btn-secondary {
-      background: var(--secondary);
-      color: var(--secondary-fg);
-      border-color: transparent;
-    }
-    .btn-outline-primary {
-      background: transparent;
-      color: var(--primary);
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-secondary { background: var(--secondary); color: var(--secondary-fg); border-color: transparent; }
+    .btn-outline-primary { background: transparent; color: var(--primary); border-color: var(--primary); }
     .btn-sm { padding: 5px 10px; font-size: 12px; min-height: 30px; border-radius: 8px; }
     .btn-icon { width: 36px; height: 36px; padding: 0; font-size: 16px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
     @media (min-width: 640px) { .card { padding: 20px; } }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
     .hidden { display: none !important; }
     .muted { color: var(--muted); }
-    .text-sm { font-size: 13px; }
+    .text-sm { font-size: 13.5px; }
     .text-xs { font-size: 12px; }
     .fw-bold { font-weight: 700; }
 
-    /* 数学公式与矩阵原生排版 */
-    .math {
-      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-    }
-    .scroll-x {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      max-width: 100%;
-    }
-    .mat {
-      display: inline-flex;
-      align-items: center;
-      vertical-align: middle;
-      margin: 2px 3px;
-    }
-    .mat-grid {
-      display: inline-grid;
-      border-left: 2px solid currentColor;
-      border-right: 2px solid currentColor;
-      border-radius: 4px;
-      padding: 4px 8px;
-      gap: 4px 10px;
-      text-align: center;
-      line-height: 1.35;
-      font-size: 0.94em;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      line-height: 1.2;
-    }
-    .frac-top { border-bottom: 1.5px solid currentColor; padding: 0 5px 2px; }
-    .frac-bot { padding: 2px 5px 0; }
+    .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 
-    /* 挖空样式 */
+    /* 交互填空矩阵外框（只用于包含 <input> 的填空矩阵） */
+    .mat-edit {
+      display: inline-flex; align-items: center; vertical-align: middle; margin: 2px 4px;
+    }
+    .mat-edit-grid {
+      display: inline-grid; border-left: 2px solid currentColor; border-right: 2px solid currentColor;
+      border-radius: 5px; padding: 5px 8px; gap: 6px 10px; text-align: center; align-items: center;
+    }
+
+    /* 挖空默写：完美兼容 KaTeX 渲染后的公式块！ */
+    .cloze {
+      display: inline-block;
+      border-radius: 6px;
+      padding: 1px 4px;
+      transition: all 0.15s ease;
+    }
     .cloze-hidden {
+      position: relative;
       background: var(--secondary);
-      color: transparent !important;
-      border-radius: 5px;
-      padding: 1px 7px;
+      border: 1.5px dashed var(--muted);
       cursor: pointer;
       user-select: none;
-      border: 1px dashed var(--muted);
     }
-    .cloze-hidden * { visibility: hidden; }
+    .cloze-hidden > * {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cloze-hidden::after {
+      content: "点我核对";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .cloze-hidden:hover { border-color: var(--primary); }
     .cloze-revealed {
+      background: var(--primary-soft);
       border-bottom: 2px solid var(--primary);
-      padding: 0 3px;
       cursor: pointer;
     }
 
-    /* 提示框与警告框 */
     .callout {
-      padding: 10px 13px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      line-height: 1.6;
+      padding: 10px 13px; border-radius: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); font-size: 13.5px; line-height: 1.7;
     }
     .callout-primary { border-left: 4px solid var(--primary); background: var(--primary-soft); }
     .callout-warn { border-left: 4px solid var(--warning); background: var(--warning-soft); }
@@ -303,203 +233,83 @@
     .callout-err { border-left: 4px solid var(--error); background: var(--error-soft); }
 
     /* 公式条目 */
-    .formula-row {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .formula-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
     .formula-row:last-child { border-bottom: none; padding-bottom: 4px; }
-    .formula-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .formula-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      min-width: 170px;
-    }
-    .formula-body {
-      flex: 1;
-      min-width: 220px;
-      font-size: 14px;
-      line-height: 1.75;
-    }
+    .formula-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .formula-label { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 175px; padding-top: 3px; }
+    .formula-body { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.95; }
     .derive-box {
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: 9px;
-      background: var(--surface-alt);
-      border: 1px dashed var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.6;
+      margin-top: 9px; padding: 10px 13px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px dashed var(--border);
+      font-size: 13px; color: var(--muted); line-height: 1.75;
     }
     .derive-box strong { color: var(--text); }
 
-    /* 刷题模块选择器 */
-    .mod-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    /* 模块网格 */
+    .mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     @media (min-width: 640px) { .mod-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 900px) { .mod-grid { grid-template-columns: repeat(6, 1fr); } }
-
     .mod-card {
-      text-align: left;
-      padding: 10px 11px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      text-align: left; padding: 10px 11px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text);
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
-    .mod-card.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
-    }
+    .mod-card.active { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
     .mod-card .mt { font-size: 12.5px; font-weight: 700; }
-    .mod-card .ms {
-      display: flex; justify-content: space-between;
-      margin-top: 4px; font-size: 11px; opacity: 0.82;
-    }
+    .mod-card .ms { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; opacity: 0.85; }
 
-    /* 刷题输入框（16px 防 iOS 缩放） */
+    /* 输入框 */
     .ans-input {
-      width: 74px;
-      height: 38px;
-      text-align: center;
-      padding: 4px 6px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
-      font-weight: 600;
-      vertical-align: middle;
+      width: 74px; height: 38px; text-align: center; padding: 4px 6px;
+      border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 600; vertical-align: middle;
     }
     .ans-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .ans-input.ok { border-color: var(--success); background: var(--success-soft); }
     .ans-input.bad { border-color: var(--error); background: var(--error-soft); }
-
-    select.ans-input {
-      width: auto;
-      min-width: 148px;
-      font-family: inherit;
-      font-size: 14px;
-      padding: 4px 10px;
-    }
+    select.ans-input { width: auto; min-width: 152px; font-family: inherit; font-size: 14px; padding: 4px 10px; }
 
     .work-block {
-      padding: 13px;
-      border-radius: 11px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+      padding: 13px; border-radius: 11px; background: var(--surface-alt);
+      border: 1px solid var(--border); margin-bottom: 10px;
     }
-    .work-flex {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .work-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-    /* 选项按钮 */
+    /* 选项与闪卡 */
     .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.5;
-      cursor: pointer;
-      margin-bottom: 9px;
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text);
+      display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.65;
+      cursor: pointer; margin-bottom: 9px;
     }
     .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
     .opt-btn.opt-ok { border-color: var(--success); background: var(--success-soft); }
     .opt-btn.opt-bad { border-color: var(--error); background: var(--error-soft); }
     .opt-badge {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: var(--secondary); color: var(--secondary-fg);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--secondary); color: var(--secondary-fg);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
     }
 
-    /* 闪卡 */
     .fc-box {
-      min-height: 210px;
-      padding: 24px 18px;
-      border-radius: 16px;
-      background: var(--surface-alt);
-      border: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-      margin: 12px 0;
+      min-height: 215px; padding: 26px 20px; border-radius: 16px;
+      background: var(--surface-alt); border: 2px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; user-select: none; margin: 12px 0;
     }
     .fc-box.flipped { border-color: var(--primary); background: var(--primary-soft); }
 
-    /* 进度条 */
-    .pbar-track {
-      height: 8px;
-      background: var(--secondary);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-    .pbar-fill {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
+    .pbar-track { height: 8px; background: var(--secondary); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .pbar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
 
-    /* 两列网格 */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 720px) { .two-col { grid-template-columns: repeat(2, 1fr); } }
-
     .divider { height: 1px; background: var(--border); margin: 14px 0; }
 
-    /* 手机快捷符号条 */
-    .sym-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+    .sym-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .sym-key {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 7px;
-      padding: 4px 11px;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: ui-monospace, monospace;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 7px; padding: 4px 11px; font-size: 14px; font-weight: 700;
+      font-family: ui-monospace, monospace; cursor: pointer;
     }
   </style>
 </head>
@@ -509,28 +319,18 @@
     <header class="topbar">
       <div class="topbar-row">
         <div class="brand">
-          <span class="pill">广工 60/40 考纲 · 零依赖全端版</span>
+          <span class="pill">广工 60/40 考纲 · 本地 KaTeX 出版级排版</span>
           <h1>现代控制理论 · 期末满分冲刺站</h1>
           <p>22 条全量公式推导 + 2022/2025 真题与无限随机刷题 + 12 关排雷 + 闪卡</p>
         </div>
         <div class="top-actions">
-          <div class="stat-chip">
-            <b id="g-solved" style="color:var(--success)">0</b>
-            <span>刷题答对</span>
-          </div>
-          <div class="stat-chip">
-            <b id="g-quiz" style="color:var(--primary)">0/12</b>
-            <span>排雷通关</span>
-          </div>
-          <div class="stat-chip">
-            <b id="g-cards" style="color:var(--warning)">0/16</b>
-            <span>闪卡焊死</span>
-          </div>
+          <div class="stat-chip"><b id="g-solved" style="color:var(--success)">0</b><span>刷题答对</span></div>
+          <div class="stat-chip"><b id="g-quiz" style="color:var(--primary)">0/12</b><span>排雷通关</span></div>
+          <div class="stat-chip"><b id="g-cards" style="color:var(--warning)">0/16</b><span>闪卡焊死</span></div>
           <button id="btn-theme" class="btn btn-icon" title="切换浅色/深色护眼模式">🌙</button>
         </div>
       </div>
 
-      <!-- 电脑/平板导航栏 -->
       <nav class="desktop-nav" role="tablist">
         <button data-nav="practice" class="dnav-btn btn">✏️ 实战刷题（真题+随机）</button>
         <button data-nav="formulas" class="dnav-btn btn">📐 全量公式 + 3 行推导</button>
@@ -544,7 +344,6 @@
     <section id="sec-practice" class="page-sec">
       <div id="mod-grid" class="mod-grid"></div>
 
-      <!-- 错题本抽屉 -->
       <div id="mistake-drawer" class="card hidden">
         <div class="toolbar" style="margin-bottom:10px">
           <strong class="text-sm">我的刷题错题本</strong>
@@ -571,14 +370,13 @@
 
         <div id="p-prompt" style="margin-bottom:12px"></div>
 
-        <!-- 手机平板快捷符号键（方便输入负号与分数） -->
         <div id="sym-bar" class="sym-bar">
           <span>快捷输入：</span>
           <button type="button" class="sym-key" data-ins="-">−</button>
           <button type="button" class="sym-key" data-ins="/">/</button>
           <button type="button" class="sym-key" data-ins=".">.</button>
-          <button type="button" class="sym-key" data-ins="clear">清空当前格</button>
-          <span class="text-xs">（支持填分数如 -16/3 或小数）</span>
+          <button type="button" class="sym-key" data-ins="clear">清空本格</button>
+          <span class="text-xs">（支持分数如 -16/3 或小数）</span>
         </div>
 
         <div id="p-workspace" class="scroll-x"></div>
@@ -598,7 +396,6 @@
         <div id="p-sol" class="callout hidden" style="margin-top:10px"></div>
       </div>
 
-      <!-- 本模块公式小纸条 -->
       <div class="card" style="padding:13px 16px">
         <button id="btn-cheat" style="width:100%;border:none;background:none;color:var(--text);display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;cursor:pointer;padding:0">
           <span>📌 卡壳了？点此偷看本模块公式与 3 行推导小纸条</span>
@@ -612,7 +409,7 @@
     <section id="sec-formulas" class="page-sec hidden">
       <div class="card">
         <div class="toolbar">
-          <div class="text-sm muted">共 <strong>22 条封顶公式</strong>：点每条右侧「看 3 行推导」理解原理，再开「挖空默写」用手指点开自检！</div>
+          <div class="text-sm muted">共 <strong>22 条封顶公式</strong>（全站已启用反重力同款 KaTeX 排版）：点「3 行推导」看原理，开「挖空默写」点按核对！</div>
           <div class="btn-group">
             <button id="btn-derive-all" class="btn btn-sm">全部展开推导</button>
             <button id="btn-cloze" class="btn btn-sm btn-primary">开启挖空默写</button>
@@ -672,7 +469,7 @@
     <section id="sec-pitfalls" class="page-sec hidden">
       <div class="card">
         <div class="fw-bold" style="font-size:16px;margin-bottom:4px">考前必看 2 分钟：10 大过程分保命规范</div>
-        <div class="text-xs muted" style="margin-bottom:14px">会做却只拿 85 分，几乎全扣在这些没写前提、漏声明符号、漏算 C̄ 的细节上！</div>
+        <div class="text-xs muted" style="margin-bottom:14px">会做却只拿 85 分，几乎全扣在这些没写前提、漏声明符号、漏算 \(\bar{C}\) 的细节上！</div>
         <div id="pitfall-grid" class="two-col"></div>
       </div>
     </section>
@@ -688,7 +485,19 @@
   </nav>
 
   <script>
-    // ==================== 通用数学与格式化工具 ====================
+    // ==================== KaTeX 渲染助手 ====================
+    function typeset(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    // ==================== 通用数学与 LaTeX 拼接工具 ====================
     function parseNum(str) {
       if (str === null || str === undefined) return NaN;
       const s = String(str).trim().replace(/−/g, '-').replace(/\s+/g, '');
@@ -718,6 +527,14 @@
       num /= g; den /= g;
       return den === 1 ? `${num}` : `${num}/${den}`;
     }
+    function fmtFracTex(num, den = 1) {
+      if (den < 0) { num = -num; den = -den; }
+      if (num === 0) return '0';
+      const g = gcd(num, den);
+      num /= g; den /= g;
+      if (den === 1) return `${num}`;
+      return num < 0 ? `-\\frac{${-num}}{${den}}` : `\\frac{${num}}{${den}}`;
+    }
     function toNice(val) {
       for (let d = 1; d <= 64; d++) {
         const n = Math.round(val * d);
@@ -725,30 +542,33 @@
       }
       return (Math.round(val * 1000) / 1000).toString();
     }
-    function fmtTerm(c, vs, first) {
-      if (c === 0) return '';
-      const sign = c > 0 ? (first ? '' : ' + ') : (first ? '−' : ' − ');
-      const ac = Math.abs(c);
-      return vs ? `${sign}${ac === 1 ? '' : ac}${vs}` : `${sign}${ac}`;
+    function toNiceTex(val) {
+      for (let d = 1; d <= 64; d++) {
+        const n = Math.round(val * d);
+        if (Math.abs(n / d - val) < 1e-6) return fmtFracTex(n, d);
+      }
+      return (Math.round(val * 1000) / 1000).toString();
     }
-    function polyStr(coeffs, v = 's') {
+    function polyTex(coeffs, v = 's') {
       const deg = coeffs.length - 1;
       let out = '';
       coeffs.forEach((c, i) => {
         if (c === 0) return;
         const p = deg - i;
-        const vs = p === 0 ? '' : (p === 1 ? v : `${v}<sup>${p}</sup>`);
-        out += fmtTerm(c, vs, out === '');
+        const sign = c > 0 ? (out ? ' + ' : '') : (out ? ' - ' : '-');
+        const ac = Math.abs(c);
+        const vs = p === 0 ? '' : (p === 1 ? v : `${v}^{${p}}`);
+        out += vs ? `${sign}${ac === 1 ? '' : ac}${vs}` : `${sign}${ac}`;
       });
       return out || '0';
     }
-    function renderMat(rows) {
+    function texMat(rows) {
+      return `\\begin{bmatrix}${rows.map(r => r.join(' & ')).join(' \\\\ ')}\\end{bmatrix}`;
+    }
+    function editMat(rows) {
       const cols = rows[0].length;
       const cells = rows.flat().map(v => `<span>${v}</span>`).join('');
-      return `<span class="mat math"><span class="mat-grid" style="grid-template-columns:repeat(${cols},auto)">${cells}</span></span>`;
-    }
-    function renderFrac(top, bot) {
-      return `<span class="frac math"><span class="frac-top">${top}</span><span class="frac-bot">${bot}</span></span>`;
+      return `<span class="mat-edit"><span class="mat-edit-grid" style="grid-template-columns:repeat(${cols},auto)">${cells}</span></span>`;
     }
     function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function randNonZero(min, max) { let x = 0; while (x === 0) x = randInt(min, max); return x; }
@@ -770,17 +590,17 @@
       return [m[0][3], m[1][3], m[2][3]];
     }
 
-    // ==================== 模块元信息 ====================
+    // ==================== 模块元信息（全 LaTeX） ====================
     const P_MODS = [
-      { id: 'm1', short: '1. 建模与对偶', score: '25分', cheat: '<strong>倒着抄：</strong>分母首项除 1、缺项补 0；分母倒着进 A 底行<strong>变负号</strong>，分子倒着进 C <strong>不变号</strong>，B=[0,…,1]ᵀ。同阶先拆 D。含 u̇ 必设 x₂=ẏ−b₁u ⇒ B=[b₁, b₀−a₁b₁]ᵀ。<strong>对偶：</strong>(Aᵀ, Cᵀ, Bᵀ) 换新字母！' },
-      { id: 'm2', short: '2. e^(At)求逆', score: '15-20分', cheat: '<strong>2×2 逆阵：</strong>(sI−A)⁻¹ = 1/det · [[s−a₂₂, +a₁₂], [+a₂₁, s−a₁₁]]（伴随非对角元与原 A 同号！）。<strong>3 阶分块对角：</strong>左上 2×2 与右下 1×1 拆开算！算完代 t=0 必有 Φ(0)=I。' },
-      { id: 'm3', short: '3. 能控/约当', score: '20分', cheat: '<strong>卡尔曼阵：</strong>Q_c=[B, AB,…]（横拼），Q_o=[C; CA;…]（竖拼）。<strong>约当秒判：</strong>能控看每块<strong>末行</strong>(B)，能观看每块<strong>首列</strong>(C)；同特征值多块须线性无关，不同特征值只需各自非零！' },
-      { id: 'm4', short: '4. 能控标准型', score: '20分', cheat: '<strong>5 步（z=Px）：</strong>① 验 det(Q_c)≠0 → ② 解 q₁ᵀQ_c=[0,…,1] → ③ 叠 P=[q₁ᵀ; q₁ᵀA;…] → ④ T=P⁻¹, C̄=CT → ⑤ Ā 底行抄负特征多项式系数。<strong>推导记忆：</strong>q₁ᵀb=0 消掉前 n−1 步的 u！' },
-      { id: 'm5', short: '5. 李雅普诺夫', score: '20分', cheat: '<strong>一法：</strong>特征值全 <0 渐近稳，有 >0 不稳（sin 必写 kπ 分奇偶）。<strong>二法：</strong>解 AᵀP+PA=−I；2×2 正定 Δ₁>0,Δ₂>0；负定 Δ₁<0,Δ₂>0（取 W=xᵀ(−P)x 证不稳定！）。' },
-      { id: 'm6', short: '6. 极点配置', score: '20分', cheat: '<strong>先圈 u = −Kx 还是 u = +Kx！</strong>标准型联动：K̄ = 期望系数−原系数 ⇒ K = K̄P（u=−Kx）。<strong>15 秒终极验算：</strong>tr(A_cl) 必须等于期望极点之和！' }
+      { id: 'm1', short: '1. 建模与对偶', score: '25分', cheat: String.raw`<strong>倒着抄：</strong>分母首项除 \(1\)、缺项补 \(0\)；分母倒着进 \(A\) 底行<strong>变负号</strong>，分子倒着进 \(C\) <strong>不变号</strong>，\(B=[0,\dots,1]^T\)。同阶先拆 \(D\)。含 \(\dot{u}\) 必设 \(x_2=\dot{y}-b_1u \Rightarrow B=[b_1,\; b_0-a_1b_1]^T\)。<strong>对偶：</strong>\((A^T, C^T, B^T)\)，换新字母！` },
+      { id: 'm2', short: '2. 状态转移矩阵', score: '15-20分', cheat: String.raw`<strong>2×2 逆阵：</strong>\((sI-A)^{-1} = \frac{1}{\det(sI-A)}\begin{bmatrix}s-a_{22} & +a_{12}\\ +a_{21} & s-a_{11}\end{bmatrix}\)（伴随非对角元与原 \(A\) 同号！）。<strong>3 阶分块对角：</strong>左上 \(2\times 2\) 与右下 \(1\times 1\) 拆开算！算完代 \(t=0\) 必有 \(\Phi(0)=I\)。` },
+      { id: 'm3', short: '3. 能控/约当', score: '20分', cheat: String.raw`<strong>卡尔曼阵：</strong>\(Q_c=[B,\,AB,\,\dots]\)（横拼），\(Q_o=[C;\,CA;\,\dots]\)（竖拼）。<strong>约当秒判：</strong>能控看每块<strong>末行</strong>(\(B\))，能观看每块<strong>首列</strong>(\(C\))；同特征值多块须线性无关，不同特征值只需各自非零！` },
+      { id: 'm4', short: '4. 能控标准型', score: '20分', cheat: String.raw`<strong>5 步（\(z=Px\)）：</strong>① 验 \(\det(Q_c)\neq 0\) → ② 解 \(q_1^T Q_c=[0,\dots,1]\) → ③ 叠 \(P=[q_1^T;\,q_1^T A;\,\dots]\) → ④ \(T=P^{-1},\,\bar{C}=CT\) → ⑤ \(\bar{A}\) 底行抄负特征多项式系数。<strong>推导记忆：</strong>\(q_1^T b=0\) 消掉前 \(n-1\) 步的 \(u\)！` },
+      { id: 'm5', short: '5. 李雅普诺夫', score: '20分', cheat: String.raw`<strong>一法：</strong>特征值全 \(\text{Re}(\lambda)<0\) 渐近稳，有 \(>0\) 不稳（\(\sin x_1=0\) 必写 \(k\pi\) 分奇偶）。<strong>二法：</strong>解 \(A^T P+PA=-I\)；\(2\times 2\) 正定 \(\Delta_1>0,\Delta_2>0\)；负定 \(\Delta_1<0,\Delta_2>0\)（取 \(W=x^T(-P)x\) 证不稳定！）。` },
+      { id: 'm6', short: '6. 极点配置', score: '20分', cheat: String.raw`<strong>先圈 \(u=-Kx\) 还是 \(u=+Kx\)！</strong>标准型联动：\(\bar{K}=\alpha^*-a \Rightarrow K=\bar{K}P\)（\(u=-Kx\)）。<strong>15 秒终极验算：</strong>\(\text{tr}(A_{\text{cl}})\) 必须严格等于所有期望极点之和！` }
     ];
 
-    // ==================== 6 大题型出题引擎（真题 + 随机） ====================
+    // ==================== 6 大题型出题引擎（全 KaTeX） ====================
     function makeM1Tf({ source, num, den, d }) {
       const [_, a2, a1, a0] = den;
       const [b2, b1, b0] = num;
@@ -793,17 +613,17 @@
       if (hasD) inputs.push({ id: 'd', ans: d });
       return {
         module: 'm1', source, inputs,
-        promptHtml: `<p>将下面传递函数写成<strong>能控标准型</strong>（固定 B = [0, 0, 1]ᵀ）${hasD ? '，注意分子分母同阶，需先分离 D！' : '：'}</p><div style="padding:6px 0;font-size:16px">G(s) = ${renderFrac(polyStr(totalNum), polyStr(den))}</div>`,
+        promptHtml: `<p>将下面传递函数写成<strong>能控标准型</strong>（固定 \\(B = [0, 0, 1]^T\\)）${hasD ? '，注意分子分母同阶，需先分离 \\(D\\)！' : '：'}</p>$$G(s) = \\frac{${polyTex(totalNum)}}{${polyTex(den)}}$$`,
         layoutHtml: (inp) => `
-          <div class="work-block math">
-            <div class="work-flex" style="margin-bottom:10px"><span>A 底行 = [ ${inp('a0')} , ${inp('a1')} , ${inp('a2')} ]</span></div>
-            <div class="work-flex"><span>C = [ ${inp('c0')} , ${inp('c1')} , ${inp('c2')} ]</span>${hasD ? `<span>D = [ ${inp('d')} ]</span>` : ''}</div>
+          <div class="work-block">
+            <div class="work-flex" style="margin-bottom:10px"><span>\\(A\\) 最后一行 \\(= [\\) ${inp('a0')} \\(,\\) ${inp('a1')} \\(,\\) ${inp('a2')} \\(]\\)</span></div>
+            <div class="work-flex"><span>\\(C = [\\) ${inp('c0')} \\(,\\) ${inp('c1')} \\(,\\) ${inp('c2')} \\(]\\)</span>${hasD ? `<span>\\(D = [\\) ${inp('d')} \\(]\\)</span>` : ''}</div>
           </div>`,
         hints: [
-          hasD ? `同阶先凑 d = ${d}，余项分子为 ${polyStr(num)}。` : '口诀：倒着抄（从常数项往高次写），分母进 A 底行变负号，分子进 C 不变号，缺项补 0！',
-          `分母系数低→高：${a0}, ${a1}, ${a2}（变负号）；分子余项低→高：${b0}, ${b1}, ${b2}（不变号）。`
+          hasD ? `同阶先凑 \\(d = ${d}\\)，余项分子为 \\(${polyTex(num)}\\)。` : '口诀：倒着抄（从常数项往高次写），分母进 \\(A\\) 底行变负号，分子进 \\(C\\) 不变号，缺项补 \\(0\\)！',
+          `分母系数低→高：\\(${a0}, ${a1}, ${a2}\\)（变负号）；分子余项低→高：\\(${b0}, ${b1}, ${b2}\\)（不变号）。`
         ],
-        solutionHtml: `${hasD ? `<p>1. 拆出直接传递项：G(s) = <strong>${d}</strong> + ${renderFrac(polyStr(num), polyStr(den))}。</p>` : ''}<p>A 底行 = <strong>[${-a0}, ${-a1}, ${-a2}]</strong>，B = [0, 0, 1]ᵀ，C = <strong>[${b0}, ${b1}, ${b2}]</strong>${hasD ? `，D = [<strong>${d}</strong>]` : ''}。</p>`
+        solutionHtml: `${hasD ? `<p>1. 拆出直接传递项：\\(G(s) = ${d} + \\frac{${polyTex(num)}}{${polyTex(den)}}\\)。</p>` : ''}<p>\\(A\\) 底行 \\(= [${-a0},\\; ${-a1},\\; ${-a2}]\\)，\\(B = [0, 0, 1]^T\\)，\\(C = [${b0},\\; ${b1},\\; ${b2}]\\)${hasD ? `，\\(D = [${d}]\\)` : ''}。</p>`
       };
     }
 
@@ -811,29 +631,29 @@
       const list = [
         () => ({
           module: 'm1', source: '2025 最新真题 · 第 1 题（25 分）',
-          promptHtml: `<p>微分方程：<span class="math fw-bold">y‴ + 6ÿ + 11ẏ + 6y = 6u</span></p><p class="text-xs muted">设 x₁=y, x₂=ẏ, x₃=ÿ，填原系统 A 底行、B、C 以及对偶系统 B*、C*！</p>`,
+          promptHtml: `<p>系统微分方程：\\(\\overset{\\dots}{y} + 6\\ddot{y} + 11\\dot{y} + 6y = 6u\\)</p><p class="text-xs muted">设 \\(x_1=y,\\; x_2=\\dot{y},\\; x_3=\\ddot{y}\\)，填原系统 \\(A\\) 底行、\\(B\\)、\\(C\\) 以及对偶系统 \\(B^*\\)、\\(C^*\\)！</p>`,
           inputs: [
             { id: 'a0', ans: -6 }, { id: 'a1', ans: -11 }, { id: 'a2', ans: -6 },
             { id: 'b3', ans: 6 }, { id: 'c1', ans: 1 }, { id: 'bd1', ans: 1 }, { id: 'cd3', ans: 6 }
           ],
           layoutHtml: (inp) => `
-            <div class="work-block math">
+            <div class="work-block">
               <div class="text-xs fw-bold" style="color:var(--primary);margin-bottom:8px">(1) 原系统</div>
               <div class="work-flex">
-                <span>A底行 = [ ${inp('a0')}, ${inp('a1')}, ${inp('a2')} ]</span>
-                <span>B = [0, 0, ${inp('b3')}]ᵀ</span>
-                <span>C = [${inp('c1')}, 0, 0]</span>
+                <span>\\(A\\) 底行 \\(= [\\) ${inp('a0')} \\(,\\) ${inp('a1')} \\(,\\) ${inp('a2')} \\(]\\)</span>
+                <span>\\(B = [0,\\, 0,\\) ${inp('b3')} \\(]^T\\)</span>
+                <span>\\(C = [\\) ${inp('c1')} \\(,\\, 0,\\, 0]\\)</span>
               </div>
             </div>
-            <div class="work-block math">
-              <div class="text-xs fw-bold" style="color:var(--primary);margin-bottom:8px">(2) 对偶系统 (Aᵀ, Cᵀ, Bᵀ)</div>
+            <div class="work-block">
+              <div class="text-xs fw-bold" style="color:var(--primary);margin-bottom:8px">(2) 对偶系统 \\((A^T, C^T, B^T)\\)</div>
               <div class="work-flex">
-                <span>B* = [${inp('bd1')}, 0, 0]ᵀ</span>
-                <span>C* = [0, 0, ${inp('cd3')}]</span>
+                <span>\\(B^* = [\\) ${inp('bd1')} \\(,\\, 0,\\, 0]^T\\)</span>
+                <span>\\(C^* = [0,\\, 0,\\) ${inp('cd3')} \\(]\\)</span>
               </div>
             </div>`,
-          hints: ['移项 y‴ = −6y − 11ẏ − 6ÿ + 6u，全部变负号进 A 底行；x₁=y 故 C=[1,0,0]，6 放 B 底行。', '对偶系统 B* = Cᵀ = [1,0,0]ᵀ，C* = Bᵀ = [0,0,6]！'],
-          solutionHtml: '<p>原系统：A底行 = <strong>[−6, −11, −6]</strong>，B = [0,0,<strong>6</strong>]ᵀ，C = [<strong>1</strong>,0,0]。对偶：B* = [<strong>1</strong>,0,0]ᵀ，C* = [0,0,<strong>6</strong>]，由对偶原理完全能观！</p>'
+          hints: ['移项 \\(\\overset{\\dots}{y} = -6y - 11\\dot{y} - 6\\ddot{y} + 6u\\)，全部变负号进 \\(A\\) 底行；\\(x_1=y\\) 故 \\(C=[1,0,0]\\)，\\(6\\) 放 \\(B\\) 底行。', '对偶系统 \\(B^* = C^T = [1,0,0]^T\\)，\\(C^* = B^T = [0,0,6]\\)！'],
+          solutionHtml: '<p>原系统：\\(A\\) 底行 \\(= [-6, -11, -6]\\)，\\(B = [0,0,6]^T\\)，\\(C = [1,0,0]\\)。对偶：\\(B^* = [1,0,0]^T\\)，\\(C^* = [0,0,6]\\)，由对偶原理完全能观！</p>'
         }),
         () => makeM1Tf({ source: '2022 A 卷真题 · 一.1（10 分）', num: [2, 18, 40], den: [1, 6, 11, 6], d: 0 }),
         () => makeM1Tf({ source: '2022 B 卷真题 · 一.3（10 分）', num: [1, 1, 1], den: [1, 6, 11, 6], d: 0 })
@@ -853,12 +673,12 @@
       }
       const a1 = randInt(2, 6), a0 = randInt(1, 8), b1 = randInt(1, 5), b0 = randInt(1, 9), b2n = b0 - a1 * b1;
       return {
-        module: 'm1', source: '随机 · 含输入导数 u̇ 建模（2022 A 卷同款）',
-        promptHtml: `<p>微分方程：<span class="math fw-bold">ÿ + ${a1}ẏ + ${a0}y = ${b1}u̇ + ${b0}u</span></p><p class="text-xs muted">按消去导数法设 x₁ = y, x₂ = ẏ − ${b1}u，填 A 与 B：</p>`,
+        module: 'm1', source: '随机 · 含输入导数建模（2022 A 卷同款）',
+        promptHtml: `<p>微分方程：\\(\\ddot{y} + ${a1}\\dot{y} + ${a0}y = ${b1}\\dot{u} + ${b0}u\\)</p><p class="text-xs muted">按消去导数法设 \\(x_1 = y,\\; x_2 = \\dot{y} - ${b1}u\\)，填 \\(A\\) 与 \\(B\\)：</p>`,
         inputs: [{ id: 'a21', ans: -a0 }, { id: 'a22', ans: -a1 }, { id: 'b1', ans: b1 }, { id: 'b2', ans: b2n }],
-        layoutHtml: (inp) => `<div class="work-block work-flex math"><span>A = ${renderMat([['0','1'],[inp('a21'),inp('a22')]])}</span><span>B = ${renderMat([[inp('b1')],[inp('b2')]])}</span><span>C = [1, 0]</span></div>`,
-        hints: [`ẋ₁ = ẏ = x₂ + ${b1}u ⇒ B 第一格为 ${b1}。`, `ẋ₂ = −${a0}x₁ − ${a1}(x₂+${b1}u) + ${b0}u ⇒ B 第二格 = b₀ − a₁b₁ = ${b2n}。`],
-        solutionHtml: `<p>A 底行 = <strong>[${-a0}, ${-a1}]</strong>，B = [b₁, b₀−a₁b₁]ᵀ = <strong>[${b1}, ${b2n}]ᵀ</strong>。</p>`
+        layoutHtml: (inp) => `<div class="work-block work-flex"><span>\\(A =\\) ${editMat([['\\(0\\)', '\\(1\\)'], [inp('a21'), inp('a22')]])}</span><span>\\(B =\\) ${editMat([[inp('b1')], [inp('b2')]])}</span><span>\\(C = [1,\\, 0]\\)</span></div>`,
+        hints: [`\\(\\dot{x}_1 = \\dot{y} = x_2 + ${b1}u \\Rightarrow B\\) 第一格为 \\(${b1}\\)。`, `\\(\\dot{x}_2 = -${a0}x_1 - ${a1}(x_2+${b1}u) + ${b0}u \\Rightarrow B\\) 第二格 \\(= b_0 - a_1b_1 = ${b2n}\\)。`],
+        solutionHtml: `<p>\\(A\\) 底行 \\(= [${-a0},\\; ${-a1}]\\)，\\(B = [b_1,\\; b_0-a_1b_1]^T = [${b1},\\; ${b2n}]^T\\)。</p>`
       };
     }
 
@@ -868,28 +688,28 @@
       const c1 = (small - a22) / (small - big), c2 = (big - a22) / (big - small);
       return {
         module: 'm2', source,
-        promptHtml: `<p>已知 A = ${renderMat(A)}。${extra || ''}</p><p class="text-xs muted">分步填写：① 特征值（小→大）；② 伴随阵 (sI−A)*；③ 遮盖法算 Φ₁₁(t) = c₁e<sup>λ₁t</sup> + c₂e<sup>λ₂t</sup> 系数！</p>`,
+        promptHtml: `<p>已知 \\(A = ${texMat(A)}\\)。${extra || ''}</p><p class="text-xs muted">分步填写：① 特征值（小→大）；② 伴随阵 \\((sI-A)^*\\)；③ 遮盖法算 \\(\\Phi_{11}(t) = c_1 e^{\\lambda_1 t} + c_2 e^{\\lambda_2 t}\\) 系数！</p>`,
         inputs: [
           { id: 'l1', ans: small }, { id: 'l2', ans: big },
           { id: 'm11', ans: -a22 }, { id: 'm12', ans: a12 }, { id: 'm21', ans: a21 }, { id: 'm22', ans: -a11 },
           { id: 'c1', ans: c1 }, { id: 'c2', ans: c2 }
         ],
         layoutHtml: (inp) => `
-          <div class="work-block work-flex math"><span class="text-xs fw-bold" style="color:var(--primary)">① 特征值：</span><span>λ₁ = ${inp('l1')}</span><span>λ₂ = ${inp('l2')}</span></div>
-          <div class="work-block work-flex math"><span class="text-xs fw-bold" style="color:var(--primary)">② (sI−A)*：</span>${renderMat([[`s+(${inp('m11')})`, inp('m12')], [inp('m21'), `s+(${inp('m22')})`]])}</div>
-          <div class="work-block work-flex math"><span class="text-xs fw-bold" style="color:var(--primary)">③ Φ₁₁(t)：</span><span>${inp('c1')} e<sup>λ₁t</sup> + ${inp('c2')} e<sup>λ₂t</sup></span></div>`,
+          <div class="work-block work-flex"><span class="text-xs fw-bold" style="color:var(--primary)">① 特征值：</span><span>\\(\\lambda_1 =\\) ${inp('l1')}</span><span>\\(\\lambda_2 =\\) ${inp('l2')}</span></div>
+          <div class="work-block work-flex"><span class="text-xs fw-bold" style="color:var(--primary)">② \\((sI-A)^* =\\)</span>${editMat([[`\\(s + (\\)${inp('m11')}\\()\\)`, inp('m12')], [inp('m21'), `\\(s + (\\)${inp('m22')}\\()\\)`]])}</div>
+          <div class="work-block work-flex"><span class="text-xs fw-bold" style="color:var(--primary)">③ \\(\\Phi_{11}(t) =\\)</span><span>${inp('c1')} \\(e^{\\lambda_1 t} +\\) ${inp('c2')} \\(e^{\\lambda_2 t}\\)</span></div>`,
         hints: [
-          `det(sI−A) = s² − (${a11+a22})s + (${a11*a22-a12*a21}) = (s−(${small}))(s−(${big}))。`,
-          '(sI−A)* 主对调副变号：非对角元与原 A 同号！',
-          `遮盖法代入 s=${small} 得 c₁=${fmtFrac(small-a22, small-big)}；代入 s=${big} 得 c₂=${fmtFrac(big-a22, big-small)}（c₁+c₂ 必等于 1！）。`
+          `\\(\\det(sI-A) = s^2 - (${a11+a22})s + (${a11*a22-a12*a21}) = (s - (${small}))(s - (${big}))\\)。`,
+          '\\((sI-A)^*\\) 主对调副变号：非对角元与原 \\(A\\) 完全同号！',
+          `遮盖法代入 \\(s=${small}\\) 得 \\(c_1 = ${fmtFracTex(small-a22, small-big)}\\)；代入 \\(s=${big}\\) 得 \\(c_2 = ${fmtFracTex(big-a22, big-small)}\\)（\\(c_1+c_2\\) 必等于 \\(1\\)！）。`
         ],
-        solutionHtml: `<p>λ₁=<strong>${small}</strong>, λ₂=<strong>${big}</strong>；(sI−A)*=${renderMat([[`s+(${-a22})`,a12],[a21,`s+(${-a11})`]])}；c₁=<strong>${fmtFrac(small-a22,small-big)}</strong>, c₂=<strong>${fmtFrac(big-a22,big-small)}</strong>。</p>`
+        solutionHtml: `<p>\\(\\lambda_1 = ${small},\\; \\lambda_2 = ${big}\\)；\\((sI-A)^* = ${texMat([[`s+(${-a22})`, a12], [a21, `s+(${-a11})`]])}\\)；\\(c_1 = ${fmtFracTex(small-a22, small-big)},\\; c_2 = ${fmtFracTex(big-a22, big-small)}\\)。</p>`
       };
     }
 
     function buildM2Real(idx) {
       const list = [
-        () => makeM2({ source: '2025 最新真题 · 第 2 题核心块（15 分）', A: [[1, -1], [-1, 1]], extra: '3 阶分块对角阵左上 2×2 块（右下块 eᵗ 独立写出）。', l1: 0, l2: 2 }),
+        () => makeM2({ source: '2025 最新真题 · 第 2 题核心块（15 分）', A: [[1, -1], [-1, 1]], extra: '3 阶分块对角阵左上 \\(2\\times 2\\) 块（右下块 \\(e^t\\) 独立写出）。', l1: 0, l2: 2 }),
         () => makeM2({ source: '2022 A 卷真题 · 一.3 第 1 步（20 分）', A: [[0, 2], [-3, -5]], l1: -3, l2: -2 }),
         () => makeM2({ source: '2022 B 卷真题 · 一.2 第 1 步（20 分）', A: [[0, 1], [-2, -3]], l1: -2, l2: -1 })
       ];
@@ -909,21 +729,21 @@
         const [b1, b2] = V, ab1 = a11 * b1 + a12 * b2, ab2 = a21 * b1 + a22 * b2, det = b1 * ab2 - ab1 * b2;
         return {
           module: 'm3', source,
-          promptHtml: `<p>判断<strong>能控性</strong>：A = ${renderMat(A)}，b = ${renderMat([[b1],[b2]])}</p>`,
+          promptHtml: `<p>判断<strong>能控性</strong>：\\(A = ${texMat(A)},\\quad b = ${texMat([[b1],[b2]])}\\)</p>`,
           inputs: [{ id: 'v1', ans: ab1 }, { id: 'v2', ans: ab2 }, { id: 'det', ans: det }, { id: 'yn', ans: det !== 0 ? 1 : 0 }],
-          layoutHtml: (inp) => `<div class="work-block work-flex math"><span>Ab = ${renderMat([[inp('v1')],[inp('v2')]])}</span><span>det(Q_c) = ${inp('det')}</span><select data-id="yn" class="ans-input"><option value="">选结论</option><option value="1">完全能控</option><option value="0">不能控</option></select></div>`,
-          hints: [`Ab = [${ab1}, ${ab2}]ᵀ，拼 Q_c = [b, Ab] 算行列式。`],
-          solutionHtml: `<p>Ab = [${ab1}, ${ab2}]ᵀ，det(Q_c) = <strong>${det}</strong> ⇒ ${det !== 0 ? '<strong>完全能控</strong>' : '<strong>不能控</strong>'}。</p>`
+          layoutHtml: (inp) => `<div class="work-block work-flex"><span>\\(Ab =\\) ${editMat([[inp('v1')], [inp('v2')]])}</span><span>\\(\\det(Q_c) =\\) ${inp('det')}</span><select data-id="yn" class="ans-input"><option value="">选结论</option><option value="1">完全能控</option><option value="0">不能控</option></select></div>`,
+          hints: [`\\(Ab = [${ab1},\\; ${ab2}]^T\\)，拼 \\(Q_c = [b,\\; Ab]\\) 算行列式。`],
+          solutionHtml: `<p>\\(Ab = [${ab1},\\; ${ab2}]^T\\)，\\(\\det(Q_c) = ${det} \\Rightarrow\\) ${det !== 0 ? '<strong>完全能控</strong>' : '<strong>不能控</strong>'}。</p>`
         };
       }
       const [c1, c2] = V, ca1 = c1 * a11 + c2 * a21, ca2 = c1 * a12 + c2 * a22, det = c1 * ca2 - c2 * ca1;
       return {
         module: 'm3', source,
-        promptHtml: `<p>判断<strong>能观测性</strong>：A = ${renderMat(A)}，C = ${renderMat([[c1, c2]])}</p>`,
+        promptHtml: `<p>判断<strong>能观测性</strong>：\\(A = ${texMat(A)},\\quad C = ${texMat([[c1, c2]])}\\)</p>`,
         inputs: [{ id: 'v1', ans: ca1 }, { id: 'v2', ans: ca2 }, { id: 'det', ans: det }, { id: 'yn', ans: det !== 0 ? 1 : 0 }],
-        layoutHtml: (inp) => `<div class="work-block work-flex math"><span>CA = [${inp('v1')}, ${inp('v2')}]</span><span>det(Q_o) = ${inp('det')}</span><select data-id="yn" class="ans-input"><option value="">选结论</option><option value="1">完全能观测</option><option value="0">不能观测</option></select></div>`,
-        hints: [`CA = [${ca1}, ${ca2}]，竖拼 Q_o = [C; CA] 算行列式。`],
-        solutionHtml: `<p>CA = [${ca1}, ${ca2}]，det(Q_o) = <strong>${det}</strong> ⇒ ${det !== 0 ? '<strong>完全能观测</strong>' : '<strong>不能观测</strong>'}。</p>`
+        layoutHtml: (inp) => `<div class="work-block work-flex"><span>\\(CA = [\\) ${inp('v1')} \\(,\\) ${inp('v2')} \\(]\\)</span><span>\\(\\det(Q_o) =\\) ${inp('det')}</span><select data-id="yn" class="ans-input"><option value="">选结论</option><option value="1">完全能观测</option><option value="0">不能观测</option></select></div>`,
+        hints: [`\\(CA = [${ca1},\\; ${ca2}]\\)，竖拼 \\(Q_o = [C;\\; CA]\\) 算行列式。`],
+        solutionHtml: `<p>\\(CA = [${ca1},\\; ${ca2}]\\)，\\(\\det(Q_o) = ${det} \\Rightarrow\\) ${det !== 0 ? '<strong>完全能观测</strong>' : '<strong>不能观测</strong>'}。</p>`
       };
     }
 
@@ -931,23 +751,23 @@
       const list = [
         () => ({
           module: 'm3', type: 'choice', source: '2022 B 卷 · 二.1(2)（5 分超级陷阱！）',
-          promptHtml: `<p>用约当型秒判<strong>能观测性</strong>：</p><div class="work-flex" style="margin:6px 0"><span>A = ${renderMat([[-3,1,0],[0,-3,0],[0,0,-4]])}</span><span>C = ${renderMat([[1,0,2],[2,0,4]])}</span></div>`,
+          promptHtml: `<p>用约当型秒判<strong>能观测性</strong>：</p>$$A = ${texMat([[-3,1,0],[0,-3,0],[0,0,-4]])}, \\qquad C = ${texMat([[1,0,2],[2,0,4]])}$$`,
           choices: [
-            { label: '不能观测（因为 C 首列 [1,2]ᵀ 和 [2,4]ᵀ 成比例）', ok: false },
-            { label: '完全能观测（−3 ≠ −4 属于不同特征值，首列各自非零即可！）', ok: true }
+            { label: '不能观测（因为 \\(C\\) 首列 \\([1,2]^T\\) 和 \\([2,4]^T\\) 成比例）', ok: false },
+            { label: '完全能观测（\\(-3 \\neq -4\\) 属于不同特征值，首列各自非零即可！）', ok: true }
           ],
           hints: ['先看两个约当块的特征值是不是同一个数！'],
-          solutionHtml: '<p>λ₁=−3 首列 [1,2]ᵀ≠0，λ₂=−4 首列 [2,4]ᵀ≠0，特征值不同无需线性无关 ⇒ <strong>完全能观测</strong>！</p>'
+          solutionHtml: '<p>\\(\\lambda_1=-3\\) 首列 \\([1,2]^T\\neq 0\\)，\\(\\lambda_2=-4\\) 首列 \\([2,4]^T\\neq 0\\)，特征值不同无需线性无关 \\(\\Rightarrow\\) <strong>完全能观测</strong>！</p>'
         }),
         () => ({
           module: 'm3', type: 'choice', source: '2022 B 卷 · 二.1(1)（5 分）',
-          promptHtml: `<p>用约当型秒判<strong>能观测性</strong>：</p><div class="work-flex" style="margin:6px 0"><span>A = ${renderMat([[6,1,0,0],[0,6,0,0],[0,0,6,0],[0,0,0,6]])}</span><span>C = ${renderMat([[0,3,2,1]])}</span></div>`,
+          promptHtml: `<p>用约当型秒判<strong>能观测性</strong>：</p>$$A = ${texMat([[6,1,0,0],[0,6,0,0],[0,0,6,0],[0,0,0,6]])}, \\qquad C = ${texMat([[0,3,2,1]])}$$`,
           choices: [
             { label: '完全能观测', ok: false },
-            { label: '不能观测（同一特征值 λ=6 有 3 个约当块，首列 0, 2, 1 含 0 且线性相关）', ok: true }
+            { label: '不能观测（同一特征值 \\(\\lambda=6\\) 有 3 个约当块，首列 \\(0, 2, 1\\) 含 \\(0\\) 且线性相关）', ok: true }
           ],
-          hints: ['数一数 λ=6 一共有几个约当块（3 个！）并看各自第 1 列。'],
-          solutionHtml: '<p>同一特征值 λ=6 含 3 个约当块，首列 c₁=0, c₃=2, c₄=1 ⇒ <strong>不能观测</strong>！</p>'
+          hints: ['数一数 \\(\\lambda=6\\) 一共有几个约当块（3 个！）并看各自第 1 列。'],
+          solutionHtml: '<p>同一特征值 \\(\\lambda=6\\) 含 3 个约当块，首列 \\(c_1=0,\\, c_3=2,\\, c_4=1 \\Rightarrow\\) <strong>不能观测</strong>！</p>'
         }),
         () => makeM3Kalman({ source: '2022 B 卷 · 二.1(3)（5 分）', kind: 'obs', A: [[2, -1], [-2, 4]], V: [1, 1] })
       ];
@@ -967,19 +787,19 @@
           const ok = same ? (det23 !== 0) : ((r2[0] || r2[1]) && (r3[0] || r3[1]));
           return {
             module: 'm3', type: 'choice', source: '随机 · 约当型能控秒判',
-            promptHtml: `<p>秒判<strong>能控性</strong>：</p><div class="work-flex"><span>A = ${renderMat(A)}</span><span>B = ${renderMat(B)}</span></div>`,
+            promptHtml: `<p>秒判<strong>能控性</strong>：</p>$$A = ${texMat(A)}, \\qquad B = ${texMat(B)}$$`,
             choices: [{ label: '完全能控', ok }, { label: '不能控', ok: !ok }],
-            hints: [`能控看每块「末行」：第 2 行 [${r2}] 与第 3 行 [${r3}]，特征值 ${l1} 与 ${l2}。`],
-            solutionHtml: `<p>末行 [${r2}] 与 [${r3}]，${same ? `同特征值 det=${det23} ⇒ ${ok ? '完全能控' : '不能控'}` : '异特征值且各自非零 ⇒ 完全能控'}。</p>`
+            hints: [`能控看每块「末行」：第 2 行 \\([${r2.join(',\\,')}]\\) 与第 3 行 \\([${r3.join(',\\,')}]\\)，特征值 \\(${l1}\\) 与 \\(${l2}\\)。`],
+            solutionHtml: `<p>末行 \\([${r2.join(',\\,')}]\\) 与 \\([${r3.join(',\\,')}]\\)，${same ? `同特征值 \\(\\det=${det23} \\Rightarrow\\) ${ok ? '完全能控' : '不能控'}` : '异特征值且各自非零 \\(\\Rightarrow\\) 完全能控'}。</p>`
           };
         }
         const c1 = pick([0, 1, 2]), c3 = randNonZero(-2, 3), C = [[c1, randInt(0, 3), c3]], ok = same ? false : (c1 !== 0 && c3 !== 0);
         return {
           module: 'm3', type: 'choice', source: '随机 · 约当型能观秒判',
-          promptHtml: `<p>秒判<strong>能观测性</strong>：</p><div class="work-flex"><span>A = ${renderMat(A)}</span><span>C = ${renderMat(C)}</span></div>`,
+          promptHtml: `<p>秒判<strong>能观测性</strong>：</p>$$A = ${texMat(A)}, \\qquad C = ${texMat(C)}$$`,
           choices: [{ label: '完全能观测', ok }, { label: '不能观测', ok: !ok }],
-          hints: [`能观看每块「首列」：c₁=${c1}, c₃=${c3}，特征值 ${l1} 与 ${l2}。`],
-          solutionHtml: `<p>首列 c₁=${c1}, c₃=${c3}，${same ? '同特征值 2 块单输出必相关 ⇒ 不能观' : (ok ? '异特征值均非零 ⇒ 完全能观' : '首列含 0 ⇒ 不能观')}。</p>`
+          hints: [`能观看每块「首列」：\\(c_1=${c1},\\; c_3=${c3}\\)，特征值 \\(${l1}\\) 与 \\(${l2}\\)。`],
+          solutionHtml: `<p>首列 \\(c_1=${c1},\\; c_3=${c3}\\)，${same ? '同特征值 2 块单输出必相关 \\(\\Rightarrow\\) 不能观' : (ok ? '异特征值均非零 \\(\\Rightarrow\\) 完全能观' : '首列含 0 \\(\\Rightarrow\\) 不能观')}。</p>`
         };
       }
       return makeM3Kalman({
@@ -999,19 +819,19 @@
       const cb1 = c1 * t11 + c2 * t21, cb2 = c1 * t12 + c2 * t22, tr = a11 + a22, detA = a11 * a22 - a12 * a21;
       return {
         module: 'm4', source,
-        promptHtml: `<p>化为<strong>能控标准型</strong>（z = Px, T = P⁻¹）：</p><div class="work-flex"><span>A=${renderMat(A)}</span><span>b=${renderMat([[b1],[b2]])}</span><span>C=${renderMat([[c1,c2]])}</span></div>`,
+        promptHtml: `<p>化为<strong>能控标准型</strong>（\\(z = Px,\\; T = P^{-1}\\)）：</p>$$A = ${texMat(A)}, \\quad b = ${texMat([[b1],[b2]])}, \\quad C = ${texMat([[c1,c2]])}$$`,
         inputs: [
           { id: 'det', ans: detQc }, { id: 'q1', ans: q11 }, { id: 'q2', ans: q12 },
           { id: 'a0', ans: -detA }, { id: 'a1', ans: tr }, { id: 'cb1', ans: cb1 }, { id: 'cb2', ans: cb2 }
         ],
         layoutHtml: (inp) => `
-          <div class="work-block work-flex math"><span>① det(Q_c) = ${inp('det')}</span><span>② q₁ᵀ = [${inp('q1')}, ${inp('q2')}]</span></div>
-          <div class="work-block work-flex math"><span>③ Ā底行 = [${inp('a0')}, ${inp('a1')}]</span><span>④ C̄ = CT = [${inp('cb1')}, ${inp('cb2')}]</span></div>`,
+          <div class="work-block work-flex"><span>① \\(\\det(Q_c) =\\) ${inp('det')}</span><span>② \\(q_1^T = [\\) ${inp('q1')} \\(,\\) ${inp('q2')} \\(]\\)</span></div>
+          <div class="work-block work-flex"><span>③ \\(\\bar{A}\\) 底行 \\(= [\\) ${inp('a0')} \\(,\\) ${inp('a1')} \\(]\\)</span><span>④ \\(\\bar{C} = CT = [\\) ${inp('cb1')} \\(,\\) ${inp('cb2')} \\(]\\)</span></div>`,
         hints: [
-          `Ab=[${ab1},${ab2}]ᵀ ⇒ det(Q_c)=${detQc}；q₁ᵀ = Q_c⁻¹末行 = [${fmtFrac(-b2,detQc)}, ${fmtFrac(b1,detQc)}]。`,
-          `det(sI−A) = s² − (${tr})s + (${detA}) ⇒ Ā底行 = [${-detA}, ${tr}]；算 T = P⁻¹ 后乘 C 得 C̄！`
+          `\\(Ab=[${ab1},${ab2}]^T \\Rightarrow \\det(Q_c)=${detQc}\\)；\\(q_1^T = Q_c^{-1}\\) 末行 \\(= [${fmtFracTex(-b2,detQc)},\\; ${fmtFracTex(b1,detQc)}]\\)。`,
+          `\\(\\det(sI-A) = s^2 - (${tr})s + (${detA}) \\Rightarrow \\bar{A}\\) 底行 \\(= [${-detA},\\; ${tr}]\\)；算 \\(T=P^{-1}\\) 后乘 \\(C\\) 得 \\(\\bar{C}\\)！`
         ],
-        solutionHtml: `<p>det(Q_c)=<strong>${detQc}</strong>；q₁ᵀ=<strong>[${fmtFrac(-b2,detQc)}, ${fmtFrac(b1,detQc)}]</strong>；Ā底行=<strong>[${-detA}, ${tr}]</strong>；C̄=<strong>[${toNice(cb1)}, ${toNice(cb2)}]</strong>。</p>`
+        solutionHtml: `<p>\\(\\det(Q_c)=${detQc}\\)；\\(q_1^T=[${fmtFracTex(-b2,detQc)},\\; ${fmtFracTex(b1,detQc)}]\\)；\\(\\bar{A}\\) 底行 \\(=[${-detA},\\; ${tr}]\\)；\\(\\bar{C}=[${toNiceTex(cb1)},\\; ${toNiceTex(cb2)}]\\)。</p>`
       };
     }
 
@@ -1019,17 +839,17 @@
       const list = [
         () => ({
           module: 'm4', source: '2025 最新真题 · 第 4 题(1)（20 分）',
-          promptHtml: `<p>2025 压轴：A=${renderMat([[0,1,0],[-2,-3,0],[-1,1,-3]])}，b=${renderMat([[0],[1],[0]])}，C=${renderMat([[0,0,1]])}</p><p class="text-xs muted">按 5 步填 det(Q_c)、q₁ᵀ、Ā 底行、C̄：</p>`,
+          promptHtml: `<p>2025 压轴题：</p>$$A = ${texMat([[0,1,0],[-2,-3,0],[-1,1,-3]])}, \\quad b = ${texMat([[0],[1],[0]])}, \\quad C = ${texMat([[0,0,1]])}$$<p class="text-xs muted">按 5 步填 \\(\\det(Q_c)\\)、\\(q_1^T\\)、\\(\\bar{A}\\) 底行、\\(\\bar{C}\\)：</p>`,
           inputs: [
             { id: 'det', ans: 4 }, { id: 'q1', ans: 0.25 }, { id: 'q2', ans: 0 }, { id: 'q3', ans: -0.25 },
             { id: 'a0', ans: -6 }, { id: 'a1', ans: -11 }, { id: 'a2', ans: -6 },
             { id: 'c1', ans: -1 }, { id: 'c2', ans: 1 }, { id: 'c3', ans: 0 }
           ],
           layoutHtml: (inp) => `
-            <div class="work-block work-flex math"><span>① det(Q_c)=${inp('det')}</span><span>② q₁ᵀ=[${inp('q1')}, ${inp('q2')}, ${inp('q3')}]</span></div>
-            <div class="work-block work-flex math"><span>③ Ā底行=[${inp('a0')}, ${inp('a1')}, ${inp('a2')}]</span><span>④ C̄=[${inp('c1')}, ${inp('c2')}, ${inp('c3')}]</span></div>`,
-          hints: ['Q_c=[[0,1,-3],[1,-3,7],[0,1,-7]]，det=4；解 q₁ᵀQ_c=[0,0,1] 得 q₁ᵀ=[1/4, 0, −1/4]。', 'det(sI−A)=s³+6s²+11s+6；T=P⁻¹=[[3,1,0],[0,3,1],[-1,1,0]] ⇒ C̄=T 第 3 行=[−1, 1, 0]。'],
-          solutionHtml: '<p>det=<strong>4</strong>，q₁ᵀ=<strong>[1/4, 0, −1/4]</strong>，Ā底行=<strong>[−6, −11, −6]</strong>，C̄=<strong>[−1, 1, 0]</strong>。</p>'
+            <div class="work-block work-flex"><span>① \\(\\det(Q_c)=\\) ${inp('det')}</span><span>② \\(q_1^T = [\\) ${inp('q1')} \\(,\\) ${inp('q2')} \\(,\\) ${inp('q3')} \\(]\\)</span></div>
+            <div class="work-block work-flex"><span>③ \\(\\bar{A}\\) 底行 \\(= [\\) ${inp('a0')} \\(,\\) ${inp('a1')} \\(,\\) ${inp('a2')} \\(]\\)</span><span>④ \\(\\bar{C} = [\\) ${inp('c1')} \\(,\\) ${inp('c2')} \\(,\\) ${inp('c3')} \\(]\\)</span></div>`,
+          hints: ['\\(Q_c = \\begin{bmatrix}0&1&-3\\\\1&-3&7\\\\0&1&-7\\end{bmatrix}\\)，\\(\\det=4\\)；解 \\(q_1^T Q_c=[0,0,1]\\) 得 \\(q_1^T=[\\frac{1}{4},\\, 0,\\, -\\frac{1}{4}]\\)。', '\\(\\det(sI-A)=s^3+6s^2+11s+6\\)；\\(T=P^{-1}=\\begin{bmatrix}3&1&0\\\\0&3&1\\\\-1&1&0\\end{bmatrix} \\Rightarrow \\bar{C}=[-1,\\,1,\\,0]\\)。'],
+          solutionHtml: '<p>\\(\\det=4\\)，\\(q_1^T=[\\frac{1}{4},\\,0,\\,-\\frac{1}{4}]\\)，\\(\\bar{A}\\) 底行 \\(=[-6,-11,-6]\\)，\\(\\bar{C}=[-1,\\,1,\\,0]\\)。</p>'
         }),
         () => makeM4Two({ source: '2022 A 卷真题 · 二.2（15 分）', A: [[1, -2], [3, 4]], b: [1, 1], C: [-1, 1] })
       ];
@@ -1053,15 +873,15 @@
       const detP = p11 * p22 - p12 * p12, stable = (a + d < 0 && a * d - b * c > 0);
       return {
         module: 'm5', source,
-        promptHtml: `<p>解李雅普诺夫方程 <span class="math fw-bold">AᵀP + PA = −I</span>，其中 A = ${renderMat(A)}：</p><p class="text-xs muted">设对称阵 P = [[p₁₁, p₁₂], [p₁₂, p₂₂]]，填 3 个元素并判稳！</p>`,
+        promptHtml: `<p>解李雅普诺夫方程 \\(A^T P + PA = -I\\)，其中 \\(A = ${texMat(A)}\\)：</p><p class="text-xs muted">设对称阵 \\(P = \\begin{bmatrix}p_{11} & p_{12}\\\\ p_{12} & p_{22}\\end{bmatrix}\\)，填 3 个元素并判稳！</p>`,
         inputs: [{ id: 'p11', ans: p11 }, { id: 'p12', ans: p12 }, { id: 'p22', ans: p22 }, { id: 'stab', ans: stable ? 1 : 0 }],
         layoutHtml: (inp) => `
-          <div class="work-block math">
-            <div class="work-flex" style="margin-bottom:10px"><span>p₁₁ = ${inp('p11')}</span><span>p₁₂ = ${inp('p12')}</span><span>p₂₂ = ${inp('p22')}</span></div>
+          <div class="work-block">
+            <div class="work-flex" style="margin-bottom:10px"><span>\\(p_{11} =\\) ${inp('p11')}</span><span>\\(p_{12} =\\) ${inp('p12')}</span><span>\\(p_{22} =\\) ${inp('p22')}</span></div>
             <div class="work-flex"><span>结论：</span><select data-id="stab" class="ans-input"><option value="">请选择</option><option value="1">大范围渐近稳定 (P正定)</option><option value="0">不稳定 (P非正定/负定)</option></select></div>
           </div>`,
-        hints: [`方程：① ${2*a}p₁₁+(${2*c})p₁₂=−1；② ${b}p₁₁+(${a+d})p₁₂+(${c})p₂₂=0；③ ${2*b}p₁₂+(${2*d})p₂₂=−1。`, 'Δ₁=p₁₁, Δ₂=det(P)：全正为正定（渐近稳）；奇负偶正为负定（取 W=−V 证不稳定）！'],
-        solutionHtml: `<p>P = [[<strong>${toNice(p11)}</strong>, <strong>${toNice(p12)}</strong>], [<strong>${toNice(p12)}</strong>, <strong>${toNice(p22)}</strong>]]，det(P)=${toNice(detP)} ⇒ ${stable ? 'P 正定，<strong>大范围渐近稳定</strong>' : 'P 负定，取 W=xᵀ(−P)x 正定且 Ẇ=xᵀIx 正定 ⇒ <strong>不稳定</strong>'}！</p>`
+        hints: [`方程：① \\(${2*a}p_{11}+(${2*c})p_{12}=-1\\)；② \\(${b}p_{11}+(${a+d})p_{12}+(${c})p_{22}=0\\)；③ \\(${2*b}p_{12}+(${2*d})p_{22}=-1\\)。`, '\\(\\Delta_1=p_{11},\\; \\Delta_2=\\det(P)\\)：全正为正定（渐近稳）；奇负偶正为负定（取 \\(W=-V\\) 证不稳定）！'],
+        solutionHtml: `<p>\\(P = ${texMat([[toNiceTex(p11), toNiceTex(p12)], [toNiceTex(p12), toNiceTex(p22)]])}\\)，\\(\\det(P) = ${toNiceTex(detP)} \\Rightarrow\\) ${stable ? '\\(P\\) 正定，<strong>大范围渐近稳定</strong>' : '\\(P\\) 负定，取 \\(W=x^T(-P)x\\) 正定且 \\(\\dot{W}=x^TIx\\) 正定 \\(\\Rightarrow\\) <strong>不稳定</strong>'}！</p>`
       };
     }
 
@@ -1071,14 +891,14 @@
         () => makeM5Lyap({ source: '2022 B 卷真题 · 二.3（15 分不稳定）', A: [[0, 1], [-1, 1]] }),
         () => ({
           module: 'm5', type: 'choice', source: '2022 A 卷真题 · 二.3（17 分非线性）',
-          promptHtml: '<p>非线性系统 <span class="math fw-bold">ẋ₁ = x₂，ẋ₂ = −sin(x₁) − x₂</span>，全部平衡点 (kπ, 0) 的第一法结论是？</p>',
+          promptHtml: '<p>非线性系统 \\(\\dot{x}_1 = x_2,\\; \\dot{x}_2 = -\\sin x_1 - x_2\\)，全部平衡点 \\((k\\pi, 0)\\) 的第一法结论是？</p>',
           choices: [
             { label: '所有平衡点均渐近稳定', ok: false },
-            { label: 'k 为偶数渐近稳定，k 为奇数不稳定', ok: true },
-            { label: 'k 为偶数不稳定，k 为奇数渐近稳定', ok: false }
+            { label: '\\(k\\) 为偶数渐近稳定，\\(k\\) 为奇数不稳定', ok: true },
+            { label: '\\(k\\) 为偶数不稳定，\\(k\\) 为奇数渐近稳定', ok: false }
           ],
-          hints: ['雅可比 J=[[0,1],[−cos(x₁),−1]]，代入 cos(2mπ)=+1 和 cos((2m+1)π)=−1 算特征值！'],
-          solutionHtml: '<p>偶平衡点特征值 −½±j√3/2（实部<0）⇒ <strong>渐近稳定</strong>；奇平衡点 (−1±√5)/2（有一正根）⇒ <strong>不稳定</strong>！</p>'
+          hints: ['雅可比 \\(J = \\begin{bmatrix}0 & 1\\\\ -\\cos x_1 & -1\\end{bmatrix}\\)，代入 \\(\\cos(2m\\pi)=+1\\) 和 \\(\\cos((2m+1)\\pi)=-1\\) 算特征值！'],
+          solutionHtml: '<p>偶平衡点特征值 \\(-\\frac{1}{2}\\pm j\\frac{\\sqrt{3}}{2}\\)（实部 \\(<0\\)）\\(\\Rightarrow\\) <strong>渐近稳定</strong>；奇平衡点 \\(\\frac{-1\\pm\\sqrt{5}}{2}\\)（有一正根）\\(\\Rightarrow\\) <strong>不稳定</strong>！</p>'
         })
       ];
       return list[idx % list.length]();
@@ -1088,7 +908,7 @@
       return makeM5Lyap({ source: '随机 · 李雅普诺夫矩阵方程', A: pick([[[-2, 1], [0, -1]], [[0, 1], [-2, -2]], [[0, 1], [-2, 2]], [[-1, 2], [-1, -2]], [[1, 1], [-2, 1]], [[0, 1], [-3, -4]]]) });
     }
 
-    function makeM6Two({ source, A, b, sign, poleText, a1s, a0s }) {
+    function makeM6Two({ source, A, b, sign, poleTex, a1s, a0s }) {
       const [[a11, a12], [a21, a22]] = A, [b1, b2] = b;
       const ab1 = a11 * b1 + a12 * b2, ab2 = a21 * b1 + a22 * b2, detQc = b1 * ab2 - ab1 * b2;
       const q11 = -b2 / detQc, q12 = b1 / detQc;
@@ -1096,42 +916,42 @@
       const P0 = [[A2[0][0] + a1s * a11 + a0s, A2[0][1] + a1s * a12], [A2[1][0] + a1s * a21, A2[1][1] + a1s * a22 + a0s]];
       let k1 = q11 * P0[0][0] + q12 * P0[1][0], k2 = q11 * P0[0][1] + q12 * P0[1][1];
       if (sign === 1) { k1 = -k1; k2 = -k2; }
-      const law = sign === 1 ? 'u = +Kx（⚠️ 正号！）' : 'u = −Kx（标准负反馈）';
+      const law = sign === 1 ? '\\(u = +Kx\\)（⚠️ 正号！）' : '\\(u = -Kx\\)（标准负反馈）';
       return {
         module: 'm6', source, liveVerify: { A, b, sign, a1s, a0s },
-        promptHtml: `<p>系统 ẋ = ${renderMat(A)}x + ${renderMat([[b1],[b2]])}u，采用 <strong style="color:${sign === 1 ? 'var(--error)' : 'var(--primary)'}">${law}</strong>，配置极点为 <strong>${poleText}</strong>：</p>`,
+        promptHtml: `<p>系统 \\(\\dot{x} = ${texMat(A)}x + ${texMat([[b1],[b2]])}u\\)，采用 <strong style="color:${sign === 1 ? 'var(--error)' : 'var(--primary)'}">${law}</strong>，配置极点为 \\(${poleTex}\\)：</p>`,
         inputs: [{ id: 'c1', ans: a1s }, { id: 'c0', ans: a0s }, { id: 'k1', ans: k1 }, { id: 'k2', ans: k2 }],
         layoutHtml: (inp) => `
-          <div class="work-block work-flex math"><span>① 期望多项式：s² + ${inp('c1')}s + ${inp('c0')}</span></div>
-          <div class="work-block work-flex math"><span>② K = [ ${inp('k1')} , ${inp('k2')} ]</span></div>
-          <div id="live-pole" class="callout text-xs muted">实时闭环验算器：输入 k₁, k₂ 后自动算出你对应的 A ${sign === 1 ? '+' : '−'} BK 特征多项式！</div>`,
-        hints: [`闭环矩阵为 A ${sign === 1 ? '+' : '−'} BK！期望多项式 s²+${a1s}s+${a0s}。`, `令 tr(A_cl) = ${-a1s}，det(A_cl) = ${a0s} 解方程组！`],
-        solutionHtml: `<p>期望 s²+<strong>${a1s}</strong>s+<strong>${a0s}</strong>；解得 K = <strong>[${toNice(k1)}, ${toNice(k2)}]</strong>。</p>`
+          <div class="work-block work-flex"><span>① 期望多项式：\\(s^2 +\\) ${inp('c1')} \\(s +\\) ${inp('c0')}</span></div>
+          <div class="work-block work-flex"><span>② \\(K = [\\) ${inp('k1')} \\(,\\) ${inp('k2')} \\(]\\)</span></div>
+          <div id="live-pole" class="callout text-xs muted">实时闭环验算器：输入 \\(k_1, k_2\\) 后自动算出你对应的 \\(A ${sign === 1 ? '+' : '-'} BK\\) 特征多项式！</div>`,
+        hints: [`闭环矩阵为 \\(A ${sign === 1 ? '+' : '-'} BK\\)！期望多项式 \\(s^2+${a1s}s+${a0s}\\)。`, `令 \\(\\text{tr}(A_{\\text{cl}}) = ${-a1s}\\)，\\(\\det(A_{\\text{cl}}) = ${a0s}\\) 解方程组！`],
+        solutionHtml: `<p>期望 \\(s^2 + ${a1s}s + ${a0s}\\)；解得 \\(K = [${toNiceTex(k1)},\\; ${toNiceTex(k2)}]\\)。</p>`
       };
     }
 
     function buildM6Real(idx) {
       const list = [
-        () => makeM6Two({ source: '2022 A 卷 · 第三题（15 分 ⚠️ 正号！）', A: [[1, 2], [3, 1]], b: [1, 0], sign: 1, poleText: '−2 ± j', a1s: 4, a0s: 5 }),
+        () => makeM6Two({ source: '2022 A 卷 · 第三题（15 分 ⚠️ 正号！）', A: [[1, 2], [3, 1]], b: [1, 0], sign: 1, poleTex: '-2 \\pm j', a1s: 4, a0s: 5 }),
         () => ({
           module: 'm6', source: '2025 最新真题 · 第 4 题(2)（20 分联动！）',
-          promptHtml: `<p>原特征多项式 <span class="math fw-bold">s³+6s²+11s+6</span>，变换阵 P=${renderMat([['1/4','0','-1/4'],['1/4','0','3/4'],['-3/4','1','-9/4']])}。取 <strong style="color:var(--primary)">u = −Kx</strong> 配置极点 <strong>−2, −1 ± j</strong>：</p>`,
+          promptHtml: `<p>原特征多项式 \\(s^3+6s^2+11s+6\\)，变换阵 \\(P = \\begin{bmatrix}\\frac{1}{4}&0&-\\frac{1}{4}\\\\ \\frac{1}{4}&0&\\frac{3}{4}\\\\ -\\frac{3}{4}&1&-\\frac{9}{4}\\end{bmatrix}\\)。取 <strong style="color:var(--primary)">\\(u = -Kx\\)</strong> 配置极点 \\(-2,\\; -1\\pm j\\)：</p>`,
           inputs: [{ id: 'kb1', ans: -2 }, { id: 'kb2', ans: -5 }, { id: 'kb3', ans: -2 }, { id: 'k1', ans: -0.25 }, { id: 'k2', ans: -2 }, { id: 'k3', ans: 1.25 }],
           layoutHtml: (inp) => `
-            <div class="work-block work-flex math"><span>① 标准型 K̄ = [${inp('kb1')}, ${inp('kb2')}, ${inp('kb3')}]</span></div>
-            <div class="work-block work-flex math"><span>② 原系统 K = K̄P = [${inp('k1')}, ${inp('k2')}, ${inp('k3')}]</span></div>`,
-          hints: ['期望 (s+2)(s²+2s+2) = s³+4s²+6s+4 ⇒ K̄ = 期望−原 = [−2, −5, −2]。', 'K = [−2, −5, −2]·P = [−1/4, −2, 5/4]！'],
-          solutionHtml: '<p>K̄ = <strong>[−2, −5, −2]</strong>，K = K̄P = <strong>[−1/4, −2, 5/4]</strong>。</p>'
+            <div class="work-block work-flex"><span>① 标准型 \\(\\bar{K} = [\\) ${inp('kb1')} \\(,\\) ${inp('kb2')} \\(,\\) ${inp('kb3')} \\(]\\)</span></div>
+            <div class="work-block work-flex"><span>② 原系统 \\(K = \\bar{K}P = [\\) ${inp('k1')} \\(,\\) ${inp('k2')} \\(,\\) ${inp('k3')} \\(]\\)</span></div>`,
+          hints: ['期望 \\((s+2)(s^2+2s+2) = s^3+4s^2+6s+4 \\Rightarrow \\bar{K} = \\text{期望}-\\text{原} = [-2, -5, -2]\\)。', '\\(K = [-2, -5, -2]\\cdot P = [-\\frac{1}{4},\\, -2,\\, \\frac{5}{4}]\\)！'],
+          solutionHtml: '<p>\\(\\bar{K} = [-2, -5, -2]\\)，\\(K = \\bar{K}P = [-\\frac{1}{4},\\, -2,\\, \\frac{5}{4}]\\)。</p>'
         }),
         () => ({
           module: 'm6', source: '2022 B 卷 · 第三题（15 分 3 阶稀疏）',
-          promptHtml: `<p>ẋ=${renderMat([[0,1,0],[0,-1,1],[0,-1,10]])}x + ${renderMat([[0],[0],[10]])}u，取 <strong style="color:var(--primary)">u = −Kx</strong> 配置极点 <strong>−10, −1 ± j√2</strong>：</p>`,
+          promptHtml: `<p>\\(\\dot{x} = ${texMat([[0,1,0],[0,-1,1],[0,-1,10]])}x + ${texMat([[0],[0],[10]])}u\\)，取 <strong style="color:var(--primary)">\\(u = -Kx\\)</strong> 配置极点 \\(-10,\\; -1\\pm j\\sqrt{2}\\)：</p>`,
           inputs: [{ id: 'c2', ans: 12 }, { id: 'c1', ans: 23 }, { id: 'c0', ans: 30 }, { id: 'k1', ans: 3 }, { id: 'k2', ans: 1.1 }, { id: 'k3', ans: 2.1 }],
           layoutHtml: (inp) => `
-            <div class="work-block work-flex math"><span>① 期望：s³ + ${inp('c2')}s² + ${inp('c1')}s + ${inp('c0')}</span></div>
-            <div class="work-block work-flex math"><span>② K = [${inp('k1')}, ${inp('k2')}, ${inp('k3')}]</span></div>`,
-          hints: ['期望 (s+10)(s²+2s+3) = s³+12s²+23s+30。', '按第 1 列展开 det(sI−(A−BK)) = s³+(10k₃−9)s²+(10k₂+10k₃−9)s+10k₁！'],
-          solutionHtml: '<p>k₁=<strong>3</strong>，k₂=<strong>11/10 (1.1)</strong>，k₃=<strong>21/10 (2.1)</strong>。</p>'
+            <div class="work-block work-flex"><span>① 期望：\\(s^3 +\\) ${inp('c2')} \\(s^2 +\\) ${inp('c1')} \\(s +\\) ${inp('c0')}</span></div>
+            <div class="work-block work-flex"><span>② \\(K = [\\) ${inp('k1')} \\(,\\) ${inp('k2')} \\(,\\) ${inp('k3')} \\(]\\)</span></div>`,
+          hints: ['期望 \\((s+10)(s^2+2s+3) = s^3+12s^2+23s+30\\)。', '按第 1 列展开 \\(\\det(sI-(A-BK)) = s^3+(10k_3-9)s^2+(10k_2+10k_3-9)s+10k_1\\)！'],
+          solutionHtml: '<p>\\(k_1 = 3,\\; k_2 = \\frac{11}{10}\\,(1.1),\\; k_3 = \\frac{21}{10}\\,(2.1)\\)。</p>'
         })
       ];
       return list[idx % list.length]();
@@ -1141,15 +961,15 @@
       const sign = pick([-1, -1, 1]);
       const A = pick([[[1, 2], [3, 1]], [[0, 1], [-1, 2]], [[2, 1], [1, -1]], [[0, 2], [1, 1]], [[1, -1], [2, 3]]]);
       const b = pick([[1, 0], [0, 1]]);
-      let poleText, a1s, a0s;
+      let poleTex, a1s, a0s;
       if (Math.random() < 0.5) {
         const sig = randInt(1, 3), om = randInt(1, 2);
-        poleText = `−${sig} ± ${om === 1 ? '' : om}j`; a1s = 2 * sig; a0s = sig * sig + om * om;
+        poleTex = `-${sig} \\pm ${om === 1 ? '' : om}j`; a1s = 2 * sig; a0s = sig * sig + om * om;
       } else {
         const r1 = randInt(1, 3), r2 = randInt(2, 5);
-        poleText = `−${r1}, −${r2}`; a1s = r1 + r2; a0s = r1 * r2;
+        poleTex = `-${r1},\\; -${r2}`; a1s = r1 + r2; a0s = r1 * r2;
       }
-      return makeM6Two({ source: `随机 · 2 阶极点配置（${sign === 1 ? '⚠️ +Kx 防坑' : '标准 −Kx'}）`, A, b, sign, poleText, a1s, a0s });
+      return makeM6Two({ source: `随机 · 2 阶极点配置（${sign === 1 ? '⚠️ +Kx 防坑' : '标准 −Kx'}）`, A, b, sign, poleTex, a1s, a0s });
     }
 
     const BUILDERS = {
@@ -1161,116 +981,196 @@
       m6: { real: buildM6Real, rand: buildM6Random, realCount: 3 }
     };
 
-    // ==================== 全量公式 + 3 行推导数据 ====================
+    // ==================== 全量 22 条公式 + 3 行推导（使用 String.raw 确保 LaTeX 零误转义！） ====================
     const FORMULAS = [
       {
         id: 'f1', badge: '模块一 · 约 25 分', title: '状态空间建模、4 种标准型、坐标变换与对偶',
-        tagline: '倒着抄：分母进 A 底行变负号，分子进 C 原样抄；相似变换先写方向；对偶就 A 转置、B 和 C 互换再转置。',
+        tagline: String.raw`倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 原样抄；相似变换先写方向；对偶就 \(A\) 转置、\(B\) 和 \(C\) 互换再转置。`,
         items: [
-          { label: '1. 状态方程与传递函数', html: '<span class="math">ẋ=Ax+Bu, y=Cx+Du ⇒ G(s) = <span class="cloze">C(sI−A)<sup>−1</sup>B + D</span></span>', derive: '零初值拉氏变换 sX=AX+BU ⇒ (sI−A)X=BU ⇒ 左乘 (sI−A)⁻¹ 代入 Y=CX+DU 立得！' },
-          { label: '2. 传函 → 能控/能观/对角型', html: '先除分母首项为 1 并拆 D；能控：<span class="math">A底行=<span class="cloze">[−a<sub>0</sub>,…,−a<sub>n−1</sub>]</span>, B=<span class="cloze">[0,…,1]<sup>T</sup></span>, C=<span class="cloze">[b<sub>0</sub>,…,b<sub>n−1</sub>]</span></span>；能观：<span class="cloze math">(A<sub>c</sub><sup>T</sup>, C<sub>c</sub><sup>T</sup>, B<sub>c</sub><sup>T</sup>)</span>；对角：<span class="cloze math">A=diag(λ<sub>i</sub>), B=[1,…,1]<sup>T</sup>, C=[c<sub>i</sub>]</span>', derive: '拆成 Z/U=1/分母 与 Y=分子·Z：前者移项求最高导故 A 变负号，后者直接读故 C 不变号；能观由标量 G(s)=Gᵀ(s) 直接转置！' },
-          { label: '3. 含 u̇ 建模（2022 A 卷）', html: '<span class="math">ÿ+a<sub>1</sub>ẏ+a<sub>0</sub>y=b<sub>1</sub>u̇+b<sub>0</sub>u</span> ⇒ 设 <span class="cloze math">x<sub>1</sub>=y, x<sub>2</sub>=ẏ−b<sub>1</sub>u</span> ⇒ <span class="math">B=<span class="cloze">[b<sub>1</sub>, b<sub>0</sub>−a<sub>1</sub>b<sub>1</sub>]<sup>T</sup></span></span>', derive: '移项得 ẋ₁=x₂+b₁u；求导 ẋ₂=ÿ−b₁u̇ 砍掉 u̇，再把 ẏ=x₂+b₁u 代回合并 u 系数即得 b₀−a₁b₁！' },
-          { label: '4. 相似变换 & 范德蒙阵', html: '<span class="math">z=Px ⇒ <span class="cloze">Ā=PAP<sup>−1</sup>, B̄=PB, C̄=CP<sup>−1</sup></span></span>（x=Tx̄ 则 <span class="cloze math">T<sup>−1</sup>AT, T<sup>−1</sup>B, CT</span>）；范德蒙第 k 列 <span class="cloze math">[1, λ<sub>k</sub>, …, λ<sub>k</sub><sup>n−1</sup>]<sup>T</sup></span>', derive: '由 z=Px 得 x=P⁻¹z，求导 ż=Pẋ=PAx=PAP⁻¹z，y=Cx=CP⁻¹z！特征值与传函均不变。' },
-          { label: '5. 对偶系统（2025 真题）', html: '<span class="math">(A,B,C) ⇒ <span class="cloze">ż = A<sup>T</sup>z + C<sup>T</sup>v, w = B<sup>T</sup>z</span></span>；原能控 ⇔ 对偶<span class="cloze">能观</span>', derive: '原 B 是 n×r、C 是 m×n，互换再转置后 Cᵀ 是 n×m（输入）、Bᵀ 是 r×n（输出），维数才合法！' }
+          {
+            label: '1. 状态方程与传递函数',
+            html: String.raw`\(\dot{x} = Ax + Bu,\; y = Cx + Du \;\Longrightarrow\; G(s) = \) <span class="cloze">\(C(sI - A)^{-1}B + D\)</span>`,
+            derive: String.raw`零初值拉氏变换 \(sX(s) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = BU(s)\)，左乘 \((sI-A)^{-1}\) 代入 \(Y(s) = CX(s)+DU(s)\) 立得！`
+          },
+          {
+            label: '2. 传函 → 能控 / 能观 / 对角型',
+            html: String.raw`先除分母首项为 \(1\) 并拆 \(D\)；能控：\(A_c\) 底行 \(= \)<span class="cloze">\([-a_0,\dots,-a_{n-1}]\)</span>，\(B_c = \)<span class="cloze">\([0,\dots,1]^T\)</span>，\(C_c = \)<span class="cloze">\([b_0,\dots,b_{n-1}]\)</span>；能观：<span class="cloze">\((A_c^T,\; C_c^T,\; B_c^T)\)</span>；对角（\(\sum \frac{c_i}{s-\lambda_i}\)）：<span class="cloze">\(A=\mathrm{diag}(\lambda_i),\; B=[1,\dots,1]^T,\; C=[c_i]\)</span>`,
+            derive: String.raw`拆成 \(\frac{Z(s)}{U(s)} = \frac{1}{s^n+\dots+a_0}\) 与 \(Y(s)=(b_{n-1}s^{n-1}+\dots+b_0)Z(s)\)：前者移项求最高导故 \(A\) 变负号，后者直接读故 \(C\) 不变号；能观型由标量传函 \(G(s)=G^T(s)\) 直接转置！`
+          },
+          {
+            label: '3. 含输入导数建模（2022 A 卷）',
+            html: String.raw`\(\ddot{y} + a_1\dot{y} + a_0 y = b_1\dot{u} + b_0 u \;\Longrightarrow\;\) 设 <span class="cloze">\(x_1 = y,\; x_2 = \dot{y} - b_1 u\)</span> \(\;\Longrightarrow\; B = \) <span class="cloze">\(\begin{bmatrix} b_1 \\ b_0 - a_1 b_1 \end{bmatrix}\)</span>`,
+            derive: String.raw`① 移项得 \(\dot{x}_1 = x_2 + b_1 u\)；② 求导 \(\dot{x}_2 = \ddot{y} - b_1\dot{u}\) 砍掉右端 \(\dot{u}\)；③ 把 \(\dot{y} = x_2 + b_1 u\) 代回合并 \(u\) 的系数即得 \(b_0 - a_1 b_1\)！`
+          },
+          {
+            label: '4. 相似变换 & 范德蒙对角阵',
+            html: String.raw`设 \(z = Px \Rightarrow \) <span class="cloze">\(\bar{A} = PAP^{-1},\; \bar{B} = PB,\; \bar{C} = CP^{-1}\)</span>（若 \(x = T\bar{x}\) 则 <span class="cloze">\(T^{-1}AT,\; T^{-1}B,\; CT\)</span>）；能控型范德蒙第 \(k\) 列：<span class="cloze">\([1,\, \lambda_k,\, \dots,\, \lambda_k^{n-1}]^T\)</span>`,
+            derive: String.raw`由 \(z = Px \Rightarrow x = P^{-1}z\)，两边求导 \(\dot{z} = P\dot{x} = PAx + PBu = (PAP^{-1})z + (PB)u\)，\(y = Cx = (CP^{-1})z\)！相似变换不改变特征值和传递函数！`
+          },
+          {
+            label: '5. 对偶系统（2025 真题）',
+            html: String.raw`原系统 \((A, B, C) \;\Longrightarrow\;\) 对偶系统 <span class="cloze">\(\dot{z} = A^T z + C^T v,\; w = B^T z\)</span>；原系统能控 \(\Longleftrightarrow\) 对偶系统 <span class="cloze">能观</span>`,
+            derive: String.raw`原 \(B\) 是 \(n\times r\)、\(C\) 是 \(m\times n\)，互换并转置后 \(C^T\) 是 \(n\times m\)（输入）、\(B^T\) 是 \(r\times n\)（输出），维数才合法匹配！`
+          }
         ],
-        pitfall: '漏写输出方程 y=Cx 扣 2-3 分；同阶必拆 D；物理题必先列物理定律原方程；变换首行必声明 z=Px 或 x=Tx̄；画结构图切忌方块与相加点双负变正！'
+        pitfall: String.raw`漏写输出方程 \(y=Cx\) 扣 2–3 分；同阶必拆 \(D\)；物理题必先列物理定律原方程；变换首行必声明 \(z=Px\) 还是 \(x=T\bar{x}\)；画结构图切忌方块与相加点双负变正！`
       },
       {
-        id: 'f2', badge: '模块二 · 约 15-20 分', title: '状态转移矩阵 e^(At) 5 种求法与响应求解',
-        tagline: '闭卷首选拉氏变换合并法！分块对角拆开算，2×2 伴随非对角元与原 A 同号，t=0 初值验算保满分。',
+        id: 'f2', badge: '模块二 · 约 15–20 分', title: '状态转移矩阵与线性系统响应求解',
+        tagline: String.raw`闭卷首选拉氏变换合并法！分块对角拆开算，\(2\times 2\) 伴随非对角元与原 \(A\) 同号，\(t=0\) 初值验算保满分。`,
         items: [
-          { label: '1. 时域通解 & 拉氏合并解', html: '时域：<span class="cloze math">x(t)=e<sup>At</sup>x(0)+∫<sub>0</sub><sup>t</sup>e<sup>A(t−τ)</sup>Bu(τ)dτ</span>；频域：<span class="cloze math">X(s)=(sI−A)<sup>−1</sup>[x(0)+BU(s)]</span>', derive: '含初值拉氏变换 sX−x(0)=AX+BU ⇒ (sI−A)X=x(0)+BU！' },
-          { label: '2. e^(At) 的 5 种求法', html: '① <span class="cloze math">ℒ<sup>−1</sup>[(sI−A)<sup>−1</sup>]</span>；② 分块对角 <span class="cloze math">diag(e<sup>A<sub>1</sub>t</sup>, e<sup>A<sub>2</sub>t</sup>)</span>；③ 级数；④ Pe<sup>Λt</sup>P<sup>−1</sup>；⑤ 凯莱-哈密顿 <span class="cloze math">α<sub>0</sub>(t)I+α<sub>1</sub>(t)A</span>', derive: '矩阵满足自身特征方程，故高次幂全可降次成 I 与 A 的组合，代入特征值解 α₀, α₁（重根对 λ 求导补方程）！' },
-          { label: '3. 性质 & 2×2 求逆防错', html: '<span class="cloze math">Φ(0)=I, Φ̇=AΦ, Φ<sup>−1</sup>(t)=Φ(−t)</span>；<span class="math">(sI−A)<sup>−1</sup> = 1/det·<span class="cloze">[[s−a<sub>22</sub>,+a<sub>12</sub>],[+a<sub>21</sub>,s−a<sub>11</sub>]]</span></span>', derive: 'sI−A 变一次号，伴随阵“副变号”又变回来，负负得正直接照抄原 A 的非对角元！' },
-          { label: '4. 7 对封顶拉氏变换', html: '<span class="math">1↔1/s；t↔1/s<sup>2</sup>；e<sup>−at</sup>↔1/(s+a)；te<sup>−at</sup>↔1/(s+a)<sup>2</sup>；<span class="cloze">e<sup>−σt</sup>cosωt↔(s+σ)/[(s+σ)<sup>2</sup>+ω<sup>2</sup>]；e<sup>−σt</sup>sinωt↔ω/[(s+σ)<sup>2</sup>+ω<sup>2</sup>]</span></span>', derive: 'cos 分子带 (s+σ)，sin 分子只带常数 ω！' }
+          {
+            label: '1. 时域通解 & 拉氏合并解',
+            html: String.raw`时域：<span class="cloze">\(x(t) = e^{At}x(0) + \int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\)</span>；&nbsp; 频域：<span class="cloze">\(X(s) = (sI - A)^{-1}[x(0) + BU(s)]\)</span>`,
+            derive: String.raw`对 \(\dot{x} = Ax + Bu\) 做含初值拉氏变换：\(sX(s) - x(0) = AX(s) + BU(s) \Rightarrow (sI - A)X(s) = x(0) + BU(s)\)！`
+          },
+          {
+            label: '2. 状态转移矩阵的 5 种求法',
+            html: String.raw`① <span class="cloze">\(\mathcal{L}^{-1}[(sI-A)^{-1}]\)</span>；② 分块对角 <span class="cloze">\(\mathrm{diag}(e^{A_1 t},\, e^{A_2 t})\)</span>；③ 级数 \(I + At + \frac{1}{2!}A^2 t^2 + \dots\)；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿：<span class="cloze">\(e^{At} = \alpha_0(t)I + \alpha_1(t)A\)</span>`,
+            derive: String.raw`矩阵满足自身特征方程，故 \(A^2\) 及以上全可降次为 \(I\) 与 \(A\) 的线性组合，代入特征值解 \(e^{\lambda_i t} = \alpha_0 + \alpha_1\lambda_i\)（重根对 \(\lambda\) 求导补 \(t e^{\lambda t} = \alpha_1\)）！`
+          },
+          {
+            label: '3. 核心性质 & 2×2 求逆防错',
+            html: String.raw`性质：<span class="cloze">\(\Phi(0)=I,\; \dot{\Phi}=A\Phi,\; \Phi(t_1+t_2)=\Phi(t_1)\Phi(t_2),\; \Phi^{-1}(t)=\Phi(-t)\)</span>；&nbsp; \(2\times 2\) 逆阵：<span class="cloze">\((sI-A)^{-1} = \frac{1}{\det}\begin{bmatrix}s-a_{22} & +a_{12}\\ +a_{21} & s-a_{11}\end{bmatrix}\)</span>`,
+            derive: String.raw`\(sI-A\) 变过一次号，伴随阵“副变号”又变回来，负负得正直接照抄原 \(A\) 的 \(a_{12}, a_{21}\)！`
+          },
+          {
+            label: '4. 7 对封顶拉氏变换表',
+            html: String.raw`\(1 \leftrightarrow \frac{1}{s}\)，\(t \leftrightarrow \frac{1}{s^2}\)，\(e^{-at} \leftrightarrow \frac{1}{s+a}\)，\(t e^{-at} \leftrightarrow \frac{1}{(s+a)^2}\)，<span class="cloze">\(e^{-\sigma t}\cos\omega t \leftrightarrow \frac{s+\sigma}{(s+\sigma)^2+\omega^2}\)</span>，<span class="cloze">\(e^{-\sigma t}\sin\omega t \leftrightarrow \frac{\omega}{(s+\sigma)^2+\omega^2}\)</span>`,
+            derive: String.raw`记法：\(\cos\) 分子带变量 \((s+\sigma)\)，\(\sin\) 分子只带频率常数 \(\omega\)；分母统一是配方后的 \((s+\sigma)^2+\omega^2\)！`
+          }
         ],
-        pitfall: '算 X(s) 前必先看能否约分（2022 B 卷约掉 s+2）；结果末尾必标 (t ≥ 0)；单独求 e^(At) 时 B, C 是干扰项；30 秒必做 t=0 初值与求导回代验算！'
+        pitfall: String.raw`算 \(X(s)\) 前必先看分子分母能否约分（2022 B 卷直接约掉 \(s+2\)）；结果末尾必标 \((t \ge 0)\)；单独求 \(e^{At}\) 时 \(B, C\) 是干扰项；30 秒必做 \(t=0\) 初值与求导回代验算！`
       },
       {
         id: 'f3', badge: '模块三 · 约 20 分', title: '能控性、能观测性、化能控标准型与结构分解',
-        tagline: '能控横拼看末行，能观竖拼看首列；q₁ᵀ 取 Q_c⁻¹ 末行只为前 n−1 步消掉 u！',
+        tagline: String.raw`能控横拼看末行，能观竖拼看首列；\(q_1^T\) 取 \(Q_c^{-1}\) 末行只为让前 \(n-1\) 步消掉 \(u\)！`,
         items: [
-          { label: '1. 卡尔曼 & PBH 秩判据', html: '<span class="cloze math">Q<sub>c</sub>=[B,AB,…,A<sup>n−1</sup>B]</span>（横），<span class="cloze math">Q<sub>o</sub>=[C;CA;…;CA<sup>n−1</sup>]</span>（竖）；PBH：<span class="cloze math">rank[λ<sub>i</sub>I−A, B]=n</span>，能观 <span class="cloze math">rank[λ<sub>i</sub>I−A; C]=n</span>', derive: '由凯莱-哈密顿定理，e^(At) 展开只到 A^(n-1)，故输入可推到的全部状态均在 Q_c 列空间内！' },
-          { label: '2. 约当型秒判据', html: '能控看每块<span class="cloze">末行</span>(B)，能观看每块<span class="cloze">首列</span>(C)；<span class="cloze">同特征值</span>多块须线性无关，<span class="cloze">不同特征值</span>只需各自非零！', derive: '写开 ẋ₁=λx₁+x₂+b₁u, ẋ₂=λx₂+b₂u：瀑布从底往上流，推力必须推最底（末行），眼睛必须看最下游（首列）！' },
-          { label: '3. 化能控标准型（z=Px）', html: '① 验满秩 → ② <span class="cloze math">q<sub>1</sub><sup>T</sup>Q<sub>c</sub>=[0,…,1]</span> → ③ <span class="cloze math">P=[q<sub>1</sub><sup>T</sup>;q<sub>1</sub><sup>T</sup>A;…]</span> → ④ <span class="math">T=P<sup>−1</sup>, C̄=<span class="cloze">CT</span></span> → ⑤ Ā 底行负特征系数', derive: '设 z₁=q₁ᵀx，要求前 n−1 次求导不出现 u（q₁ᵀb=0,…,q₁ᵀAⁿ⁻²b=0）且最后一次为 1，合写即 q₁ᵀQ_c=[0,…,0,1]！' },
-          { label: '4. 能控/能观分解', html: '能控分解：T=[前 r 无关列 | 补单位列] ⇒ <span class="cloze math">T<sup>−1</sup>AT 左下全0, T<sup>−1</sup>B 下半全0</span>；能观分解：P=[Q_o 前 r 无关行; 补单位行] ⇒ 右上全0、C̄右半全0', derive: '能控子空间是 A-不变子空间：前 r 个基乘 A 仍落在前 r 个基内，故左下块必然全 0！' }
+          {
+            label: '1. 卡尔曼 & PBH 秩判据',
+            html: String.raw`<span class="cloze">\(Q_c = [B,\, AB,\, \dots,\, A^{n-1}B]\)</span>（横拼），<span class="cloze">\(Q_o = [C;\, CA;\, \dots;\, CA^{n-1}]\)</span>（竖拼）；PBH：<span class="cloze">\(\mathrm{rank}[\lambda_i I - A \;\; B] = n\)</span>，能观 <span class="cloze">\(\mathrm{rank}\begin{bmatrix}\lambda_i I - A \\ C\end{bmatrix} = n\)</span>`,
+            derive: String.raw`由凯莱-哈密顿定理，\(e^{At}\) 展开最高只到 \(A^{n-1}\)，故输入能推到的全部状态都在 \(Q_c\) 列空间内，满秩就能推到任意点！`
+          },
+          {
+            label: '2. 约当型秒判据（2022 B 卷）',
+            html: String.raw`能控看每块 <span class="cloze">最后一行</span>（\(B\)），能观看每块 <span class="cloze">第一列</span>（\(C\)）；<span class="cloze">同特征值</span> 多块须线性无关，<span class="cloze">不同特征值</span> 只需各自非零！`,
+            derive: String.raw`写开 2 阶块 \(\dot{x}_1=\lambda x_1+x_2+b_1 u,\; \dot{x}_2=\lambda x_2+b_2 u\)：瀑布从底往上流！\(b_2=0\) 则底层 \(x_2\) 失控（看末行）；\(c_1=0\) 则下游 \(x_1\) 永远看不见（看首列）！`
+          },
+          {
+            label: '3. 化能控标准型（z = Px）',
+            html: String.raw`① 验 \(\det(Q_c)\neq 0\) → ② <span class="cloze">\(q_1^T Q_c = [0,\dots,0,1]\)</span> → ③ <span class="cloze">\(P = [q_1^T;\, q_1^T A;\, \dots;\, q_1^T A^{n-1}]\)</span> → ④ \(T=P^{-1},\; \bar{C} = \) <span class="cloze">\(CT\)</span> → ⑤ \(\bar{A}\) 底行负特征系数`,
+            derive: String.raw`设 \(z_1=q_1^T x\)，要接力棒 \(\dot{z}_1=z_2\) 不出现 \(u\)，必有 \(q_1^T b=0,\dots,q_1^T A^{n-2}b=0\) 且最后一步系数为 \(1\)，合写正是 \(q_1^T Q_c = [0,\dots,0,1]\)！`
+          },
+          {
+            label: '4. 能控 / 能观性分解',
+            html: String.raw`能控分解：\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}] \Rightarrow \) <span class="cloze">\(T^{-1}AT\) 左下全 \(0\)，\(T^{-1}B\) 下半全 \(0\)</span>；能观分解：\(P=[Q_o\text{前 }r\text{ 无关行};\,\text{补单位行}] \Rightarrow\) 右上全 \(0\)、\(\bar{C}\) 右半全 \(0\)`,
+            derive: String.raw`能控子空间是 \(A\)-不变子空间：前 \(r\) 个基乘 \(A\) 后仍落在前 \(r\) 个基内，用后 \(n-r\) 个基表示的坐标必然全为 \(0\)！`
+          }
         ],
-        pitfall: '约当判别必写文字依据；化标准型必写满秩校验，绝不漏写 y=C̄z；分解完必须标出哪个是能控/不能控子系统！'
+        pitfall: String.raw`约当判别必写文字依据；化标准型必写满秩校验，绝不漏算新输出方程 \(y = \bar{C}z = CTz\)；分解完必须标出哪个是能控/不能控子系统！`
       },
       {
         id: 'f4', badge: '模块四 · 约 20 分', title: '李雅普诺夫第一法与第二法稳定性分析',
-        tagline: '一法泰勒线性化看特征值；二法造能量看耗散；AᵀP+PA=−Q 靠求导反序 2 秒推出，负定牢记奇负偶正！',
+        tagline: String.raw`一法泰勒线性化看特征值；二法造能量看耗散；\(A^T P + PA = -Q\) 靠求导反序 2 秒推出，负定牢记奇负偶正！`,
         items: [
-          { label: '1. 第一法与非线性线性化', html: '<span class="math">f(x<sub>e</sub>)=0</span> → 平移 <span class="cloze math">Δx=x−x<sub>e</sub></span> 得 <span class="math">Δẋ=J(x<sub>e</sub>)Δx</span> → 全 Re(λ)&lt;0 <span class="cloze">渐近稳</span>，有&gt;0 <span class="cloze">不稳</span>，含0 <span class="cloze">失效</span>', derive: '泰勒展开 f(xₑ+Δx)=JΔx+o(‖Δx‖)，特征值实部为 0 时高阶小项接管命运，线性化必然失效！' },
-          { label: '2. 第二法 4 条定理', html: 'V正+V̇<span class="cloze">半负定</span>⇒稳；V正+V̇<span class="cloze">负定</span>⇒渐近稳；全空间+<span class="cloze">径向无界</span>⇒大范围渐近稳；邻域 V&gt;0 且 V̇<span class="cloze">正定</span>⇒不稳', derive: '碗底小球能量耗散图景：V>0 碗口向上，V̇<0 持续耗能，径向无界保证碗壁无限高！' },
-          { label: '3. 线性李雅普诺夫方程', html: 'V=x<sup>T</sup>Px ⇒ <span class="cloze math">A<sup>T</sup>P+PA=−Q</span>（取 Q=I）。P 正定⇒大范围渐近稳；P 负定⇒取 <span class="cloze math">W=x<sup>T</sup>(−P)x</span> 证不稳定', derive: 'V̇=(Ax)ᵀPx+xᵀP(Ax)=xᵀ(AᵀP+PA)x（转置反序，Aᵀ 必在左！）。' },
-          { label: '4. 2/3 阶 Sylvester 判据', html: '正定：<span class="cloze math">Δ<sub>1</sub>&gt;0, Δ<sub>2</sub>&gt;0, Δ<sub>3</sub>&gt;0</span>；负定：<span class="cloze math">Δ<sub>1</sub>&lt;0, Δ<sub>2</sub>&gt;0, Δ<sub>3</sub>&lt;0</span>（奇负偶正！）', derive: '负特征值连乘，奇数个为负、偶数个负负得正！' }
+          {
+            label: '1. 第一法与非线性线性化',
+            html: String.raw`\(f(x_e)=0\) → 平移 <span class="cloze">\(\Delta x = x - x_e\)</span> 得 \(\Delta\dot{x} = J(x_e)\Delta x\) → 全 \(\mathrm{Re}(\lambda)<0\) <span class="cloze">渐近稳定</span>，有 \(>0\) <span class="cloze">不稳定</span>，含 \(0\) <span class="cloze">失效</span>`,
+            derive: String.raw`泰勒展开 \(f(x_e+\Delta x)=J\Delta x + o(\|\Delta x\|)\)：特征值实部为 \(0\) 时一次项推不动，高阶非线性小项接管命运，故第一法失效！`
+          },
+          {
+            label: '2. 第二法 4 条核心定理',
+            html: String.raw`\(V\) 正 + \(\dot{V}\) <span class="cloze">半负定</span> \(\Rightarrow\) 稳定；\(V\) 正 + \(\dot{V}\) <span class="cloze">负定</span> \(\Rightarrow\) 渐近稳；全空间 + <span class="cloze">径向无界 (\(\|x\|\to\infty \Rightarrow V\to\infty\))</span> \(\Rightarrow\) 大范围渐近稳；邻域 \(V>0\) 且 \(\dot{V}\) <span class="cloze">正定</span> \(\Rightarrow\) 不稳`,
+            derive: String.raw`碗底小球能量耗散图景：\(V>0\) 碗口向上，\(\dot{V}<0\) 摩擦持续耗能，径向无界保证碗壁无限高不会翻出碗外！`
+          },
+          {
+            label: '3. 线性李雅普诺夫方程',
+            html: String.raw`取 \(V=x^T P x\) \(\Rightarrow\) <span class="cloze">\(A^T P + PA = -Q\)</span>（常取 \(Q=I\)）。\(P\) 正定 \(\Rightarrow\) 大范围渐近稳；\(P\) 负定 \(\Rightarrow\) 取 <span class="cloze">\(W = x^T(-P)x\)</span> 证不稳定`,
+            derive: String.raw`\(\dot{V} = \dot{x}^T P x + x^T P \dot{x} = (Ax)^T Px + x^T P(Ax) = x^T(A^T P + PA)x\)（牢记转置反序 \((Ax)^T = x^T A^T\)！）。`
+          },
+          {
+            label: '4. 2 阶 & 3 阶 Sylvester 判据',
+            html: String.raw`正定：<span class="cloze">\(\Delta_1>0,\; \Delta_2>0,\; \Delta_3>0\)</span>（全正）；&nbsp; 负定：<span class="cloze">\(\Delta_1<0,\; \Delta_2>0,\; \Delta_3<0\)</span>（奇负偶正！）`,
+            derive: String.raw`负特征值连乘，1 个为负、2 个负负得正、3 个又变负，所以负定矩阵的顺序主子式必然奇负偶正！`
+          }
         ],
-        pitfall: '遇 sin x₁=0 必写 kπ (k∈ℤ) 分奇偶；大范围渐近稳定必写「径向无界」；设 P 必声明对称阵 P=Pᵀ；不稳定要构造 W=−V 闭环！'
+        pitfall: String.raw`遇 \(\sin x_1=0\) 必写 \(x_1=k\pi\;(k\in\mathbb{Z})\) 分奇偶讨论；证大范围渐近稳定必写「径向无界」；设 \(P\) 必声明对称阵 \(P=P^T\)；证不稳定必构 \(W=-V\) 闭环！`
       },
       {
         id: 'f5', badge: '模块五 · 约 20 分', title: '状态反馈与极点配置（40 分压轴联动）',
-        tagline: '先验能控再圈 u 的正负号！标准型联动 K=(期望−原)·P 与阿克曼一脉相承，算完必验迹与行列式！',
+        tagline: String.raw`先验能控再圈 \(u\) 的正负号！标准型联动 \(K=(\alpha^*-a)P\) 与阿克曼一脉相承，算完必验迹与行列式！`,
         items: [
-          { label: '1. 条件、符号红线与性质', html: '充要条件：<span class="cloze">(A,B)完全能控</span>；u=−Kx⇒<span class="cloze math">A−BK</span>，u=+Kx⇒<span class="cloze math">A+BK</span>；状态反馈<span class="cloze">不改能控性，可破坏能观性</span>', derive: '代入 u=±Kx 进 ẋ=Ax+Bu 立得 ẋ=(A±BK)x；复根 −σ±jω 速展为 (s+σ)²+ω²。' },
-          { label: '2. 标准型联动（u=−Kx）', html: '<span class="math">K̄=<span class="cloze">[α<sub>0</sub>*−a<sub>0</sub>,…,α<sub>n−1</sub>*−a<sub>n−1</sub>]</span></span>，原系统 <span class="cloze math">K=K̄P</span>（z=Px；u=+Kx 取反）', derive: '底行 −a₀−k̄₁=−α₀* ⇒ 期望减原；u=−K̄z=−K̄(Px)=−(K̄P)x ⇒ K=K̄P！' },
-          { label: '3. 阿克曼公式（u=−Kx）', html: '<span class="cloze math">K = [0,…,0,1] Q<sub>c</sub><sup>−1</sup> α*(A) = q<sub>1</sub><sup>T</sup> α*(A)</span>', derive: '由凯莱-哈密顿 α*(A_c)=0 在标准型导出 K̄=[0,…,1]α*(Ā)，右乘 P 变回原坐标即得 q₁ᵀα*(A)！' }
+          {
+            label: '1. 条件、符号红线与性质',
+            html: String.raw`充要条件：<span class="cloze">\((A,B)\) 完全能控</span>；\(u=-Kx \Rightarrow \) <span class="cloze">\(A-BK\)</span>，\(u=+Kx \Rightarrow \) <span class="cloze">\(A+BK\)</span>；状态反馈 <span class="cloze">不改能控性，可破坏能观性</span>`,
+            derive: String.raw`代入 \(u=\pm Kx\) 进 \(\dot{x}=Ax+Bu\) 立得 \(\dot{x}=(A\pm BK)x\)；共轭极点 \(-\sigma\pm j\omega\) 速展为 \((s+\sigma)^2+\omega^2\)。`
+          },
+          {
+            label: '2. 标准型联动（u = -Kx）',
+            html: String.raw`\(\bar{K} = \) <span class="cloze">\([\alpha_0^*-a_0,\; \dots,\; \alpha_{n-1}^*-a_{n-1}]\)</span>，原系统 <span class="cloze">\(K = \bar{K}P\)</span>（\(z=Px\)；若 \(u=+Kx\) 取反）`,
+            derive: String.raw`标准型底行 \(-a_0 - \bar{k}_1 = -\alpha_0^* \Rightarrow \bar{k}_1 = \alpha_0^* - a_0\)（期望减原！）；再代回 \(u = -\bar{K}z = -\bar{K}(Px) = -(\bar{K}P)x \Rightarrow K=\bar{K}P\)！`
+          },
+          {
+            label: '3. 阿克曼公式（u = -Kx）',
+            html: String.raw`<span class="cloze">\(K = [0,\dots,0,1]\,Q_c^{-1}\,\alpha^*(A) = q_1^T\,\alpha^*(A)\)</span>（若 \(u=+Kx\) 整体加负号）`,
+            derive: String.raw`由凯莱-哈密顿 \(\alpha^*(A_c)=0\) 在标准型下导出 \(\bar{K}=[0,\dots,1]\alpha^*(\bar{A})\)，右乘 \(P\) 变回原坐标即得 \(q_1^T\alpha^*(A)\)！`
+          }
         ],
-        pitfall: '第 1 步必验 det(Q_c)≠0 拿前提分；题目未给符号必先声明「取 u = −Kx」；2022 A 卷明写 u = Kx 切勿算反；15 秒必验 tr(A_cl) = 期望极点之和！'
+        pitfall: String.raw`第 1 步必验 \(\det(Q_c)\neq 0\) 拿前提分；题目未给符号必先声明「取 \(u=-Kx\)」；2022 A 卷明写 \(u=Kx\) 切勿算反；15 秒必验 \(\mathrm{tr}(A_{\mathrm{cl}}) = \sum \lambda_i^*\)！`
       }
     ];
 
-    // ==================== 12 关排雷 / 16 闪卡 / 10 避坑 ====================
+    // ==================== 12 关排雷 / 16 闪卡 / 10 避坑（全 LaTeX） ====================
     const QUIZ = [
-      { tag: '模块一 · 传函标准型', q: 'G(s) = (2s² + 18s + 40) / (s³ + 6s² + 11s + 6) 写成能控标准型，A 底行与 C 分别是？', options: ['A底行=[-6,-11,-6]，C=[40,18,2]', 'A底行=[-6,-11,-6]，C=[2,18,40]', 'A底行=[6,11,6]，C=[-40,-18,-2]'], ans: 0, why: '移项求最高导所以分母进 A 变负号，输出直接读所以分子进 C 不变号且从常数项倒着排！' },
-      { tag: '模块一 · 含 u̇ 建模', q: 'ÿ + 3ẏ + 2y = 5u̇ + 4u 含输入导数 u̇，怎样设状态变量？', options: ['直接设 x₁=y, x₂=ẏ', '设 x₁=y, x₂=ẏ−5u（消去 u̇）', '设 x₁=y, x₂=ẏ+5u'], ans: 1, why: '对 x₂=ẏ−5u 求导得 ẋ₂=ÿ−5u̇，恰好抵消右端 +5u̇！' },
-      { tag: '模块一 · 对偶系统', q: '原系统 (A, B, C) 的对偶系统 (A*, B*, C*) 是？', options: ['(Aᵀ, Bᵀ, Cᵀ)', '(Aᵀ, Cᵀ, Bᵀ)', '(−Aᵀ, Cᵀ, Bᵀ)'], ans: 1, why: 'A 转置，B 和 C 必须先互换位置再转置！' },
-      { tag: '模块二 · 2×2 伴随阵', q: '对 A = [[0, 2], [-3, -5]]，(sI−A)* 的右上角和左下角是？', options: ['右上 -2，左下 +3', '右上 +2，左下 -3（与原 A 同号！）', '右上 -3，左下 +2'], ans: 1, why: 'sI−A 变一次号，伴随“副变号”又变回来，负负得正与原 A 同号！' },
-      { tag: '模块二 · 重极点反变换', q: 'X₁(s) = 1/(s+1) + 4/(s+1)² 对应的时域函数 x₁(t) 是？', options: ['e⁻ᵗ + 4e⁻²ᵗ', 'e⁻ᵗ + 4t·e⁻ᵗ', 'e⁻ᵗ + 2t²·e⁻ᵗ'], ans: 1, why: '1/(s+a)² 对应 t·e⁻ᵃᵗ（一次方 t，系数直接照抄）。' },
-      { tag: '模块三 · 坐标变换方向', q: '设坐标变换为 z = Px，则新系统 Ā 和 C̄ 分别是？', options: ['Ā = PAP⁻¹，C̄ = CP⁻¹', 'Ā = P⁻¹AP，C̄ = CP', 'Ā = PAP⁻¹，C̄ = CP'], ans: 0, why: '2 行现推：x=P⁻¹z ⇒ ż=Pẋ=PAP⁻¹z，y=Cx=CP⁻¹z！' },
-      { tag: '模块三 · 约当型大坑', q: 'A=diag([[-3,1],[0,-3]], [-4])，C=[[1,0,2],[2,0,4]]，两首列成比例，能观吗？', options: ['不能观，两首列线性相关', '完全能观！−3≠−4 属不同特征值，首列各自非零即可', '不能观，rank(C)=1'], ans: 1, why: '不同特征值互不干扰，只需各自首列非零；只有同特征值多块才要求线性无关！' },
-      { tag: '模块三 · 末行 vs 首列', q: '约当标准型里，判能控看 B 的哪一行，判能观看 C 的哪一列？', options: ['能控看首行，能观看末列', '能控看末行，能观看首列', '都看首行/首列'], ans: 1, why: '瀑布从底往上流：推力推最底（末行），眼睛看最下游（首列）！' },
-      { tag: '模块四 · 负定判据', q: '对称阵 P=[[-3/2, 1/2], [1/2, -1]]，Δ₁=−3/2<0，Δ₂=+5/4>0，P 是？', options: ['不定矩阵', '负定矩阵（奇负偶正！）', '半负定矩阵'], ans: 1, why: '两个负特征值乘积为正，故 2×2 负定阵必是 Δ₁<0 且 Δ₂>0！' },
-      { tag: '模块四 · 李雅普诺夫方程', q: '线性系统 ẋ=Ax 取 V=xᵀPx 求导得 V̇=−xᵀQx，矩阵方程是？', options: ['AᵀP + PA = −Q', 'AP + PAᵀ = −Q', 'AᵀP + PA = +Q'], ans: 0, why: '求导反序：(Ax)ᵀPx + xᵀPAx = xᵀ(AᵀP+PA)x = −xᵀQx！' },
-      { tag: '模块五 · 正负号红线', q: '题目明写控制律 u = Kx（正号），闭环系统矩阵是？', options: ['A − BK', 'A + BK', 'A − KB'], ans: 1, why: '代入 u=+Kx 得 ẋ=(A+BK)x！2022 A 卷原题陷阱！' },
-      { tag: '模块五 · 40 分联动', q: '已知 z=Px 化为能控标准型，取 u=−Kx 配置极点，原系统增益 K 等于？', options: ['(原系数−期望系数)·P⁻¹', '(期望系数−原系数)·P', '(期望系数−原系数)·P⁻¹'], ans: 1, why: '① −a₀−k̄₁=−α₀* ⇒ 期望减原；② u=−K̄(Px) ⇒ K=K̄P！' }
+      { tag: '模块一 · 传函标准型', q: String.raw`\(G(s) = \frac{2s^2 + 18s + 40}{s^3 + 6s^2 + 11s + 6}\) 写成能控标准型，\(A\) 底行与 \(C\) 分别是？`, options: [String.raw`\(A\) 底行 \(=[-6,-11,-6]\)，\(C=[40,18,2]\)`, String.raw`\(A\) 底行 \(=[-6,-11,-6]\)，\(C=[2,18,40]\)`, String.raw`\(A\) 底行 \(=[6,11,6]\)，\(C=[-40,-18,-2]\)`], ans: 0, why: String.raw`移项求最高导所以分母进 \(A\) 变负号，输出直接读所以分子进 \(C\) 不变号且从常数项倒着排！` },
+      { tag: '模块一 · 含导数建模', q: String.raw`\(\ddot{y} + 3\dot{y} + 2y = 5\dot{u} + 4u\) 含输入导数 \(\dot{u}\)，怎样设状态变量？`, options: [String.raw`直接设 \(x_1=y,\; x_2=\dot{y}\)`, String.raw`设 \(x_1=y,\; x_2=\dot{y}-5u\)（消去 \(\dot{u}\)）`, String.raw`设 \(x_1=y,\; x_2=\dot{y}+5u\)`], ans: 1, why: String.raw`对 \(x_2=\dot{y}-5u\) 求导得 \(\dot{x}_2=\ddot{y}-5\dot{u}\)，恰好抵消右端 \(+5\dot{u}\)！` },
+      { tag: '模块一 · 对偶系统', q: String.raw`原系统 \((A, B, C)\) 的对偶系统 \((A^*, B^*, C^*)\) 是？`, options: [String.raw`\((A^T,\, B^T,\, C^T)\)`, String.raw`\((A^T,\, C^T,\, B^T)\)`, String.raw`\((-A^T,\, C^T,\, B^T)\)`], ans: 1, why: String.raw`\(A\) 转置，\(B\) 和 \(C\) 必须先互换位置再转置！` },
+      { tag: '模块二 · 2×2 伴随阵', q: String.raw`对 \(A = \begin{bmatrix}0 & 2\\ -3 & -5\end{bmatrix}\)，\((sI-A)^*\) 的右上角和左下角是？`, options: [String.raw`右上 \(-2\)，左下 \(+3\)`, String.raw`右上 \(+2\)，左下 \(-3\)（与原 \(A\) 同号！）`, String.raw`右上 \(-3\)，左下 \(+2\)`], ans: 1, why: String.raw`\(sI-A\) 变一次号，伴随“副变号”又变回来，负负得正与原 \(A\) 同号！` },
+      { tag: '模块二 · 重极点反变换', q: String.raw`\(X_1(s) = \frac{1}{s+1} + \frac{4}{(s+1)^2}\) 对应的时域函数 \(x_1(t)\) 是？`, options: [String.raw`\(e^{-t} + 4e^{-2t}\)`, String.raw`\(e^{-t} + 4t e^{-t}\)`, String.raw`\(e^{-t} + 2t^2 e^{-t}\)`], ans: 1, why: String.raw`\(\frac{1}{(s+a)^2} \leftrightarrow t e^{-at}\)（一次方 \(t\)，系数直接照抄）。` },
+      { tag: '模块三 · 坐标变换方向', q: String.raw`设坐标变换为 \(z = Px\)，则新系统 \(\bar{A}\) 和 \(\bar{C}\) 分别是？`, options: [String.raw`\(\bar{A} = PAP^{-1},\; \bar{C} = CP^{-1}\)`, String.raw`\(\bar{A} = P^{-1}AP,\; \bar{C} = CP\)`, String.raw`\(\bar{A} = PAP^{-1},\; \bar{C} = CP\)`], ans: 0, why: String.raw`2 行现推：\(x=P^{-1}z \Rightarrow \dot{z}=P\dot{x}=PAP^{-1}z\)，\(y=Cx=CP^{-1}z\)！` },
+      { tag: '模块三 · 约当型大坑', q: String.raw`\(A=\mathrm{diag}\!\left(\begin{bmatrix}-3&1\\0&-3\end{bmatrix},[-4]\right)\)，\(C=\begin{bmatrix}1&0&2\\2&0&4\end{bmatrix}\)，两首列成比例，能观吗？`, options: [String.raw`不能观，两首列线性相关`, String.raw`完全能观！\(-3\neq -4\) 属不同特征值，首列各自非零即可`, String.raw`不能观，\(\mathrm{rank}(C)=1\)`], ans: 1, why: String.raw`不同特征值互不干扰，只需各自首列非零；只有同特征值多块才要求线性无关！` },
+      { tag: '模块三 · 末行 vs 首列', q: String.raw`约当标准型里，判能控看 \(B\) 的哪一行，判能观看 \(C\) 的哪一列？`, options: [String.raw`能控看首行，能观看末列`, String.raw`能控看末行，能观看首列`, String.raw`都看首行/首列`], ans: 1, why: String.raw`瀑布从底往上流：推力推最底（末行），眼睛看最下游（首列）！` },
+      { tag: '模块四 · 负定判据', q: String.raw`对称阵 \(P=\begin{bmatrix}-\frac{3}{2}&\frac{1}{2}\\ \frac{1}{2}&-1\end{bmatrix}\)，\(\Delta_1=-\frac{3}{2}<0\)，\(\Delta_2=\frac{5}{4}>0\)，\(P\) 是？`, options: [String.raw`不定矩阵`, String.raw`负定矩阵（奇负偶正！）`, String.raw`半负定矩阵`], ans: 1, why: String.raw`两个负特征值乘积为正，故 \(2\times 2\) 负定阵必是 \(\Delta_1<0\) 且 \(\Delta_2>0\)！` },
+      { tag: '模块四 · 李雅普诺夫方程', q: String.raw`线性系统 \(\dot{x}=Ax\) 取 \(V=x^T P x\) 求导得 \(\dot{V}=-x^T Q x\)，矩阵方程是？`, options: [String.raw`\(A^T P + PA = -Q\)`, String.raw`\(AP + PA^T = -Q\)`, String.raw`\(A^T P + PA = +Q\)`], ans: 0, why: String.raw`求导反序：\((Ax)^T Px + x^T PAx = x^T(A^T P+PA)x = -x^T Qx\)！` },
+      { tag: '模块五 · 正负号红线', q: String.raw`题目明写控制律 \(u = Kx\)（正号），闭环系统矩阵是？`, options: [String.raw`\(A - BK\)`, String.raw`\(A + BK\)`, String.raw`\(A - KB\)`], ans: 1, why: String.raw`代入 \(u=+Kx\) 得 \(\dot{x}=(A+BK)x\)！2022 A 卷原题陷阱！` },
+      { tag: '模块五 · 40 分联动', q: String.raw`已知 \(z=Px\) 化为能控标准型，取 \(u=-Kx\) 配置极点，原系统增益 \(K\) 等于？`, options: [String.raw`\((a - \alpha^*) P^{-1}\)`, String.raw`\((\alpha^* - a) P\)（期望系数减原系数，右乘 \(P\)）`, String.raw`\((\alpha^* - a) P^{-1}\)`], ans: 1, why: String.raw`① \(-a_0-\bar{k}_1=-\alpha_0^* \Rightarrow\) 期望减原；② \(u=-\bar{K}(Px) \Rightarrow K=\bar{K}P\)！` }
     ];
 
     const FLASHCARDS = [
-      { id: 1, mod: '建模', front: '传函转能控标准型的口诀与 3 个前提？', back: '倒着抄：分母进 A 底行变负号，分子进 C 不变号，B=[0,…,1]ᵀ。3 前提：首项除 1、同阶拆 D、缺项补 0！' },
-      { id: 2, mod: '建模', front: '由能控标准型 1 秒写能观标准型？原理是？', back: 'A_o=A_cᵀ, B_o=C_cᵀ, C_o=B_cᵀ；原理：标量传函转置不变 G(s)=Gᵀ(s)。' },
-      { id: 3, mod: '建模', front: '含 u̇（ÿ+a₁ẏ+a₀y=b₁u̇+b₀u）怎么设状态变量？', back: 'x₁=y, x₂=ẏ−b₁u ⇒ B=[b₁, b₀−a₁b₁]ᵀ，求导砍掉 u̇！' },
-      { id: 4, mod: '变换', front: '范德蒙对角化矩阵什么时候能秒写？', back: 'A 为能控标准型且特征值互异时，T 第 k 列=[1, λₖ, …, λₖⁿ⁻¹]ᵀ，满足 T⁻¹AT=diag(λᵢ)！' },
-      { id: 5, mod: '对偶', front: '对偶系统怎么写？书写有什么坑？', back: 'ż=Aᵀz+Cᵀv, w=Bᵀz（B、C 互换再转置）。坑：换新变量字母，别与原 x,u,y 混用！' },
-      { id: 6, mod: '响应', front: '状态方程时域通解与频域合并解？', back: '时域：e^(At)x(0)+∫₀ᵗ e^(A(t−τ))Bu(τ)dτ；频域：(sI−A)⁻¹[x(0)+BU(s)]。末尾必标 (t≥0)！' },
-      { id: 7, mod: '响应', front: 'e^(At) 的 5 种求法？3 阶分块对角怎么算？', back: '拉氏法、分块对角拆算 diag(e^(A₁t),e^(A₂t))、级数、Pe^(Λt)P⁻¹、凯莱-哈密顿 α₀I+α₁A。' },
-      { id: 8, mod: '响应', front: '20 分响应大题 30 秒满分双验算？', back: '① 代入 t=0 验 x(0)=初值（或 Φ(0)=I）；② 对 x₁ 求导回代原方程第 1 行！' },
-      { id: 9, mod: '能控能观', front: 'PBH 秩判据的公式是什么？', back: '对所有特征值 λᵢ：能控 ⇔ rank[λᵢI−A, B]=n；能观 ⇔ rank[λᵢI−A; C]=n。' },
-      { id: 10, mod: '能控能观', front: '约当型为什么能控看末行、能观看首列？', back: '约当块瀑布从底往上流：推力 B 推最底（末行），眼睛 C 看最下游（首列）。同根须无关，异根只需非零！' },
-      { id: 11, mod: '标准型', front: '化能控标准型为什么 q₁ᵀ 必取 Q_c⁻¹ 末行？', back: 'z₁=q₁ᵀx 要求前 n−1 步求导消掉 u、最后一步系数为 1，合写即 q₁ᵀQ_c=[0,…,0,1]！' },
-      { id: 12, mod: '分解', front: '不能控分解变换阵 T 怎么拼？为什么左下块全 0？', back: 'T=[Q_c 前 r 无关列 | 补单位列]。因前 r 列是 A-不变子空间，故 T⁻¹AT 左下块必全 0！' },
-      { id: 13, mod: '稳定性', front: '李雅普诺夫第二法 4 条结论 + 最易漏的词？', back: '正+半负=稳；正+负=渐近稳；全空间+「径向无界」=大范围渐近稳；邻域 V>0 且 V̇ 正定=不稳！' },
-      { id: 14, mod: '稳定性', front: '为什么含 0 实部特征值时非线性第一法失效？', back: '泰勒展开 JΔx+o(‖Δx‖)，实部为 0 时一次项推不动，高阶非线性项接管命运！' },
-      { id: 15, mod: '稳定性', front: '用第二法证明线性系统不稳定（2022 B 卷）怎么写？', back: '解 AᵀP+PA=−I 得负定阵 P，再构 W(x)=xᵀ(−P)x 正定且 Ẇ=xᵀIx 正定，引不稳定定理！' },
-      { id: 16, mod: '极点配置', front: '状态反馈改变能控/能观性吗？怎么 15 秒验算 K？', back: '不改能控性，可破坏能观测性！验算：tr(A_cl)=期望极点之和，det(A_cl)=期望极点之积！' }
+      { id: 1, mod: '建模', front: String.raw`传函转能控标准型的口诀与 3 个前提？`, back: String.raw`倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 不变号，\(B=[0,\dots,1]^T\)。3 前提：首项除 \(1\)、同阶拆 \(D\)、缺项补 \(0\)！` },
+      { id: 2, mod: '建模', front: String.raw`由能控标准型 1 秒写能观标准型？原理是？`, back: String.raw`\(A_o=A_c^T,\; B_o=C_c^T,\; C_o=B_c^T\)；原理：标量传函转置不变 \(G(s)=G^T(s)\)。` },
+      { id: 3, mod: '建模', front: String.raw`含 \(\dot{u}\)（\(\ddot{y}+a_1\dot{y}+a_0y=b_1\dot{u}+b_0u\)）怎么设状态变量？`, back: String.raw`\(x_1=y,\; x_2=\dot{y}-b_1u \Rightarrow B=[b_1,\; b_0-a_1b_1]^T\)，求导砍掉 \(\dot{u}\)！` },
+      { id: 4, mod: '变换', front: String.raw`范德蒙对角化矩阵什么时候能秒写？`, back: String.raw`\(A\) 为能控标准型且特征值互异时，\(T\) 第 \(k\) 列 \(=[1,\lambda_k,\dots,\lambda_k^{n-1}]^T\)，满足 \(T^{-1}AT=\mathrm{diag}(\lambda_i)\)！` },
+      { id: 5, mod: '对偶', front: String.raw`对偶系统怎么写？书写有什么坑？`, back: String.raw`\(\dot{z}=A^T z+C^T v,\; w=B^T z\)（\(B, C\) 互换再转置）。坑：换新变量字母，别与原 \(x,u,y\) 混用！` },
+      { id: 6, mod: '响应', front: String.raw`状态方程时域通解与频域合并解？`, back: String.raw`时域：\(x(t)=e^{At}x(0)+\int_0^t e^{A(t-\tau)}Bu(\tau)\,d\tau\)；频域：\(X(s)=(sI-A)^{-1}[x(0)+BU(s)]\)。末尾必标 \((t\ge 0)\)！` },
+      { id: 7, mod: '响应', front: String.raw`\(e^{At}\) 的 5 种求法？3 阶分块对角怎么算？`, back: String.raw`① 拉氏法 \(\mathcal{L}^{-1}[(sI-A)^{-1}]\)；② 分块拆算 \(\mathrm{diag}(e^{A_1 t}, e^{A_2 t})\)；③ 级数；④ \(Pe^{\Lambda t}P^{-1}\)；⑤ 凯莱-哈密顿 \(\alpha_0 I+\alpha_1 A\)。` },
+      { id: 8, mod: '响应', front: String.raw`20 分响应大题 30 秒满分双验算？`, back: String.raw`① 代入 \(t=0\) 验 \(x(0)=\) 初值（或 \(\Phi(0)=I\)）；② 对 \(x_1(t)\) 求导回代原方程第 1 行！` },
+      { id: 9, mod: '能控能观', front: String.raw`PBH 秩判据的公式是什么？`, back: String.raw`对所有特征值 \(\lambda_i\)：能控 \(\Leftrightarrow \mathrm{rank}[\lambda_i I-A \;\; B]=n\)；能观 \(\Leftrightarrow \mathrm{rank}\begin{bmatrix}\lambda_i I-A\\ C\end{bmatrix}=n\)。` },
+      { id: 10, mod: '能控能观', front: String.raw`约当型为什么能控看末行、能观看首列？`, back: String.raw`约当块瀑布从底往上流：推力 \(B\) 推最底（末行），眼睛 \(C\) 看最下游（首列）。同根须无关，异根只需非零！` },
+      { id: 11, mod: '标准型', front: String.raw`化能控标准型为什么 \(q_1^T\) 必取 \(Q_c^{-1}\) 末行？`, back: String.raw`\(z_1=q_1^T x\) 要求前 \(n-1\) 步求导消掉 \(u\)、最后一步系数为 \(1\)，合写即 \(q_1^T Q_c=[0,\dots,0,1]\)！` },
+      { id: 12, mod: '分解', front: String.raw`不能控分解变换阵 \(T\) 怎么拼？为什么左下块全 \(0\)？`, back: String.raw`\(T=[Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}]\)。因前 \(r\) 列是 \(A\)-不变子空间，故 \(T^{-1}AT\) 左下块必全 \(0\)！` },
+      { id: 13, mod: '稳定性', front: String.raw`李雅普诺夫第二法 4 条结论 + 最易漏的词？`, back: String.raw`正+半负=稳；正+负=渐近稳；全空间+「径向无界」=大范围渐近稳；邻域 \(V>0\) 且 \(\dot{V}\) 正定=不稳！` },
+      { id: 14, mod: '稳定性', front: String.raw`为什么含 \(0\) 实部特征值时非线性第一法失效？`, back: String.raw`泰勒展开 \(J\Delta x + o(\|\Delta x\|)\)，实部为 \(0\) 时一次项推不动，高阶非线性项接管命运！` },
+      { id: 15, mod: '稳定性', front: String.raw`用第二法证明线性系统不稳定（2022 B 卷）怎么写？`, back: String.raw`解 \(A^T P+PA=-I\) 得负定阵 \(P\)，再构 \(W(x)=x^T(-P)x\) 正定且 \(\dot{W}=x^T I x\) 正定，引不稳定定理！` },
+      { id: 16, mod: '极点配置', front: String.raw`状态反馈改变能控/能观性吗？怎么 15 秒验算 \(K\)？`, back: String.raw`不改能控性，可破坏能观测性！验算：\(\mathrm{tr}(A_{\mathrm{cl}})=\sum \lambda_i^*\)，\(\det(A_{\mathrm{cl}})=\prod \lambda_i^*\)！` }
     ];
 
     const PITFALLS = [
-      { title: '1. 建模题：不写原始物理方程 & 漏写输出方程', desc: '机械/电路题必须先标正方向、列牛顿定律或 KVL（占 4–5 分过程分），再写状态变量定义；最终必须同时写状态方程与输出方程 y=Cx。' },
-      { title: '2. 传函实现：未归一化 / 漏 D / 常数 b 写两遍', desc: '先除分母首项为 1，同阶拆出 +Du；缺项补 0；无零点常数 b 只能放 B 或只放 C，绝不能两边都写！' },
-      { title: '3. 状态结构图：双负变正 & 漏标变量', desc: '积分器输出标 xᵢ、输入标 ẋᵢ；方块写「−6」则相加点标「+」，方块写「6」则相加点标「−」，切忌双负变正！' },
-      { title: '4. 对偶系统：沿用原字母 & 忘互换 B, C', desc: '对偶系统是 (Aᵀ, Cᵀ, Bᵀ)，B 与 C 先互换再转置！务必使用新字母 ż, v, w 与原系统区分。' },
-      { title: '5. 响应求解：漏标 (t ≥ 0) & 不做初值验算', desc: '20 分大题末尾规范标 (t ≥ 0)；算完必代 t=0 检查 x(0) 是否等于题目初值，不相等立刻查部分分式！' },
-      { title: '6. 坐标变换 / 标准型：不声明方向 & 漏算 C̄', desc: '首行必须显式声明「令 z=Px」或「令 x=Tz」；题目有 y=Cx 时绝不能漏算 y=C̄z=CTz（扣 2–3 分）！' },
-      { title: '7. 约当型判别：只写结论不写依据', desc: '不能只写“能观”二字！必须写出各约当块特征值是否相同、以及对应首列（能观）/ 末行（能控）与线性相关性。' },
-      { title: '8. 非线性平衡点：漏周期解 & 忘坐标平移', desc: '见 sin x₁=0 必写 x₁=kπ (k∈ℤ) 分奇偶讨论；非原点线性化方程要写成增量形式 Δẋ=J(xₑ)Δx（说明 Δx=x−xₑ）。' },
-      { title: '9. 第二法：漏「径向无界」与对称声明', desc: '证大范围渐近稳定必写「径向无界」；解 AᵀP+PA=−I 必先声明 P=Pᵀ 对称；不稳定必补 W=−V>0, Ẇ>0 闭环。' },
-      { title: '10. 极点配置：漏验能控性 & 不声明 u 符号', desc: '第 1 步必验 det(Q_c)≠0 拿前提分；审题圈 u=+Kx 还是 u=−Kx，题目未写时自己显式写一句「取 u = −Kx」！' }
+      { title: '1. 建模题：不写原始物理方程 & 漏写输出方程', desc: String.raw`机械/电路题必须先标正方向、列牛顿定律或 KVL（占 4–5 分过程分），再写状态变量定义；最终必须同时写状态方程与输出方程 \(y=Cx\)。` },
+      { title: '2. 传函实现：未归一化 / 漏 D / 常数 b 写两遍', desc: String.raw`先除分母首项为 \(1\)，同阶拆出 \(+Du\)；缺项补 \(0\)；无零点常数 \(b\) 只能放 \(B\) 或只放 \(C\)，绝不能两边都写！` },
+      { title: '3. 状态结构图：双负变正 & 漏标变量', desc: String.raw`积分器输出标 \(x_i\)、输入标 \(\dot{x}_i\)；方块写 \(-6\) 则相加点标 \(+\)，方块写 \(6\) 则相加点标 \(-\)，切忌双负变正！` },
+      { title: '4. 对偶系统：沿用原字母 & 忘互换 B, C', desc: String.raw`对偶系统是 \((A^T, C^T, B^T)\)，\(B\) 与 \(C\) 先互换再转置！务必使用新字母 \(\dot{z}, v, w\) 与原系统区分。` },
+      { title: '5. 响应求解：漏标 (t ≥ 0) & 不做初值验算', desc: String.raw`20 分大题末尾规范标 \((t \ge 0)\)；算完必代 \(t=0\) 检查 \(x(0)\) 是否等于题目初值，不相等立刻查部分分式！` },
+      { title: '6. 坐标变换 / 标准型：不声明方向 & 漏算 C̄', desc: String.raw`首行必须显式声明「令 \(z=Px\)」或「令 \(x=Tz\)」；题目有 \(y=Cx\) 时绝不能漏算 \(y=\bar{C}z=CTz\)（扣 2–3 分）！` },
+      { title: '7. 约当型判别：只写结论不写依据', desc: String.raw`不能只写“能观”二字！必须写出各约当块特征值是否相同、以及对应首列（能观）/ 末行（能控）与线性相关性。` },
+      { title: '8. 非线性平衡点：漏周期解 & 忘坐标平移', desc: String.raw`见 \(\sin x_1=0\) 必写 \(x_1=k\pi\;(k\in\mathbb{Z})\) 分奇偶讨论；非原点线性化方程要写成增量形式 \(\Delta\dot{x}=J(x_e)\Delta x\)（说明 \(\Delta x=x-x_e\)）。` },
+      { title: '9. 第二法：漏「径向无界」与对称声明', desc: String.raw`证大范围渐近稳定必写「径向无界」；解 \(A^T P+PA=-I\) 必先声明 \(P=P^T\) 对称；不稳定必补 \(W=-V>0,\, \dot{W}>0\) 闭环。` },
+      { title: '10. 极点配置：漏验能控性 & 不声明 u 符号', desc: String.raw`第 1 步必验 \(\det(Q_c)\neq 0\) 拿前提分；审题圈 \(u=+Kx\) 还是 \(u=-Kx\)，题目未写时自己显式写一句「取 \(u = -Kx\)」！` }
     ];
 
     // ==================== 全局状态与持久化 ====================
     const state = {
-      nav: 'practice',
+      nav: 'formulas',
       dark: false,
       modId: 'm1',
       realIdx: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0 },
@@ -1307,12 +1207,8 @@
     function persist() {
       try {
         localStorage.setItem('mct_hub_v1', JSON.stringify({
-          dark: state.dark,
-          solved: state.solved,
-          modSolved: state.modSolved,
-          mistakes: state.mistakes.slice(-20),
-          qAns: state.qAns,
-          fcDone: state.fcDone
+          dark: state.dark, solved: state.solved, modSolved: state.modSolved,
+          mistakes: state.mistakes.slice(-20), qAns: state.qAns, fcDone: state.fcDone
         }));
       } catch (_) {}
       updateStats();
@@ -1332,7 +1228,6 @@
       document.getElementById('p-mcount').textContent = state.mistakes.length;
     }
 
-    // ==================== 页面导航 ====================
     function switchNav(name) {
       state.nav = name;
       document.querySelectorAll('.page-sec').forEach(s => s.classList.add('hidden'));
@@ -1340,9 +1235,7 @@
       document.querySelectorAll('.dnav-btn').forEach(b => {
         b.className = b.dataset.nav === name ? 'dnav-btn btn btn-primary' : 'dnav-btn btn';
       });
-      document.querySelectorAll('.mnav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.nav === name);
-      });
+      document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1357,10 +1250,7 @@
           <div class="mt">${m.short}</div>
           <div class="ms"><span>${m.score}</span><span>✓${state.modSolved[m.id] || 0}</span></div>
         </button>`).join('');
-      g.querySelectorAll('.mod-card').forEach(b => b.addEventListener('click', () => {
-        state.modId = b.dataset.mid;
-        loadReal(false);
-      }));
+      g.querySelectorAll('.mod-card').forEach(b => b.addEventListener('click', () => { state.modId = b.dataset.mid; loadReal(false); }));
     }
 
     function loadReal(advance = true) {
@@ -1375,8 +1265,10 @@
       const mInfo = P_MODS.find(m => m.id === q.module);
       document.getElementById('p-mod-badge').textContent = `${mInfo.short}（${mInfo.score}）`;
       document.getElementById('p-source').textContent = q.source;
-      document.getElementById('p-prompt').innerHTML = q.promptHtml;
-      document.getElementById('cheat-box').innerHTML = mInfo.cheat;
+      const pEl = document.getElementById('p-prompt');
+      pEl.innerHTML = q.promptHtml;
+      const cBox = document.getElementById('cheat-box');
+      cBox.innerHTML = mInfo.cheat;
       document.getElementById('p-fb').classList.add('hidden');
       document.getElementById('p-hint').classList.add('hidden');
       document.getElementById('p-sol').classList.add('hidden');
@@ -1403,6 +1295,9 @@
           if (q.liveVerify) el.addEventListener('input', updateLivePole);
         });
       }
+      typeset(pEl);
+      typeset(ws);
+      typeset(cBox);
       renderModGrid();
     }
 
@@ -1411,8 +1306,7 @@
         const el = state.lastInputEl || document.querySelector('#p-workspace input.ans-input');
         if (!el) return;
         const ins = btn.dataset.ins;
-        if (ins === 'clear') el.value = '';
-        else el.value += ins;
+        if (ins === 'clear') el.value = ''; else el.value += ins;
         el.focus();
         if (state.curQ && state.curQ.liveVerify) updateLivePole();
       });
@@ -1428,16 +1322,15 @@
       const Acl = [[A[0][0] + sign * b[0] * k1, A[0][1] + sign * b[0] * k2], [A[1][0] + sign * b[1] * k1, A[1][1] + sign * b[1] * k2]];
       const tr = Acl[0][0] + Acl[1][1], det = Acl[0][0] * Acl[1][1] - Acl[0][1] * Acl[1][0];
       const ok1 = approxEq(-tr, a1s, 0.02), ok2 = approxEq(det, a0s, 0.02);
-      box.innerHTML = `<strong>实时闭环多项式：</strong><span class="math fw-bold">s² + (${toNice(-tr)})s + (${toNice(det)})</span> ｜ 目标 s²+${a1s}s+${a0s} ｜ <strong style="color:${ok1 ? 'var(--success)' : 'var(--error)'}">迹${ok1 ? '✓' : '✗'}</strong> · <strong style="color:${ok2 ? 'var(--success)' : 'var(--error)'}">行列式${ok2 ? '✓' : '✗'}</strong>`;
+      box.innerHTML = `<strong>实时闭环多项式：</strong>\\(s^2 + (${toNiceTex(-tr)})s + (${toNiceTex(det)})\\) ｜ 目标 \\(s^2+${a1s}s+${a0s}\\) ｜ <strong style="color:${ok1 ? 'var(--success)' : 'var(--error)'}">迹${ok1 ? '✓' : '✗'}</strong> · <strong style="color:${ok2 ? 'var(--success)' : 'var(--error)'}">行列式${ok2 ? '✓' : '✗'}</strong>`;
+      typeset(box);
     }
 
     function checkPractice() {
       const q = state.curQ, fb = document.getElementById('p-fb');
       let allOk = true, errs = [];
       if (q.type === 'choice') {
-        if (state.selChoice === null) {
-          fb.className = 'callout callout-warn'; fb.textContent = '请先点选一个选项！'; return;
-        }
+        if (state.selChoice === null) { fb.className = 'callout callout-warn'; fb.textContent = '请先点选一个选项！'; return; }
         allOk = q.choices[state.selChoice].ok;
         document.querySelectorAll('#p-workspace .opt-btn').forEach((b, i) => {
           b.classList.remove('opt-ok', 'opt-bad');
@@ -1454,14 +1347,12 @@
       }
       if (allOk) {
         state.solved++; state.modSolved[q.module] = (state.modSolved[q.module] || 0) + 1;
-        fb.className = 'callout callout-ok';
-        fb.innerHTML = '<strong>🎉 全部答对！这道题彻底焊死了！</strong>';
+        fb.className = 'callout callout-ok'; fb.innerHTML = '<strong>🎉 全部答对！这道题彻底焊死了！</strong>';
       } else {
         if (!state.mistakes.some(m => m.source === q.source && m.modId === q.module)) {
           state.mistakes.push({ modId: q.module, source: q.source, summary: errs.slice(0, 3).join('；') || '判定有误' });
         }
-        fb.className = 'callout callout-err';
-        fb.innerHTML = `<strong>❌ 标红格子有误！</strong>点「一步提示」自己再试一次，或点「满分步骤」核对（已自动收入错题本）。`;
+        fb.className = 'callout callout-err'; fb.innerHTML = '<strong>❌ 标红格子有误！</strong>点「一步提示」自己再试一次，或点「满分步骤」核对（已自动收入错题本）。';
       }
       persist(); renderModGrid(); renderMistakes();
     }
@@ -1488,10 +1379,12 @@
       state.hintLvl = Math.min(state.hintLvl + 1, q.hints.length);
       b.classList.remove('hidden');
       b.innerHTML = q.hints.slice(0, state.hintLvl).map((h, i) => `<div><strong>提示 ${i + 1}：</strong>${h}</div>`).join('');
+      typeset(b);
     });
     document.getElementById('btn-sol').addEventListener('click', () => {
       const b = document.getElementById('p-sol'); b.classList.remove('hidden');
       b.innerHTML = `<strong style="color:var(--primary)">📘 考场满分规范解析</strong>${state.curQ.solutionHtml}`;
+      typeset(b);
     });
     document.getElementById('btn-real').addEventListener('click', () => loadReal(true));
     document.getElementById('btn-rand').addEventListener('click', loadRand);
@@ -1526,6 +1419,7 @@
           <div class="callout callout-warn" style="margin-top:10px"><strong>⚠️ 书写避坑：</strong>${m.pitfall}</div>
         </article>`).join('');
 
+      typeset(root);
       root.querySelectorAll('.dt-btn').forEach(b => b.addEventListener('click', () => {
         const h = document.getElementById(`dt-${b.dataset.dt}`).classList.toggle('hidden');
         b.textContent = h ? '3 行推导 ▼' : '收起 ▲';
@@ -1580,11 +1474,8 @@
         <div>
           ${item.options.map((op, i) => {
             let cls = 'opt-btn', bd = String.fromCharCode(65 + i);
-            if (done) {
-              if (i === item.ans) { cls += ' opt-ok'; bd = '✓'; }
-              else if (i === ch) { cls += ' opt-bad'; bd = '✗'; }
-            }
-            return `<button data-qo="${i}" class="${cls}"><span class="opt-badge">${bd}</span><span class="math">${op}</span></button>`;
+            if (done) { if (i === item.ans) { cls += ' opt-ok'; bd = '✓'; } else if (i === ch) { cls += ' opt-bad'; bd = '✗'; } }
+            return `<button data-qo="${i}" class="${cls}"><span class="opt-badge">${bd}</span><span>${op}</span></button>`;
           }).join('')}
         </div>
         ${done ? `<div class="callout ${ch === item.ans ? 'callout-ok' : 'callout-err'}" style="margin:10px 0"><strong>${ch === item.ans ? '✅ 排雷成功！' : '❌ 踩雷了！记住这个推导锚点：'}</strong><div>${item.why}</div></div>` : ''}
@@ -1592,6 +1483,7 @@
           <button id="q-prev" class="btn btn-sm">← 上一关</button>
           <button id="q-next" class="btn btn-sm btn-primary">${state.qIdx === pool.length - 1 ? '回到第 1 关' : '下一关 →'}</button>
         </div>`;
+      typeset(stage);
       stage.querySelectorAll('[data-qo]').forEach(b => b.addEventListener('click', () => { state.qAns[qi] = Number(b.dataset.qo); persist(); renderQuiz(); }));
       document.getElementById('q-prev').addEventListener('click', () => { if (state.qIdx > 0) { state.qIdx--; renderQuiz(); } });
       document.getElementById('q-next').addEventListener('click', () => { state.qIdx = (state.qIdx + 1) % pool.length; renderQuiz(); });
@@ -1616,7 +1508,7 @@
         </div>
         <div id="fc-click" class="fc-box ${state.fcFlip ? 'flipped' : ''}">
           <div class="text-xs muted" style="margin-bottom:10px">${state.fcFlip ? '答案与推导要点（点卡片翻回）' : '先在脑中默念，点卡片翻面核对'}</div>
-          <div class="math fw-bold" style="font-size:16px;line-height:1.65;max-width:640px">${state.fcFlip ? card.back : card.front}</div>
+          <div class="fw-bold" style="font-size:16px;line-height:1.8;max-width:660px">${state.fcFlip ? card.back : card.front}</div>
         </div>
         <div class="toolbar">
           <button id="fc-prev" class="btn btn-sm">← 上一张</button>
@@ -1626,6 +1518,7 @@
           </div>
           <button id="fc-next" class="btn btn-sm">下一张 →</button>
         </div>`;
+      typeset(stage);
       document.getElementById('fc-click').addEventListener('click', () => { state.fcFlip = !state.fcFlip; renderCards(); });
       document.getElementById('fc-prev').addEventListener('click', () => { state.fcIdx = (state.fcIdx - 1 + list.length) % list.length; state.fcFlip = false; renderCards(); });
       document.getElementById('fc-next').addEventListener('click', () => { state.fcIdx = (state.fcIdx + 1) % list.length; state.fcFlip = false; renderCards(); });
@@ -1640,11 +1533,13 @@
 
     // ==================== 渲染：10 条避坑 ====================
     function renderPitfalls() {
+      const el = document.getElementById('sec-pitfalls');
       document.getElementById('pitfall-grid').innerHTML = PITFALLS.map(p => `
         <div class="work-block">
           <div class="fw-bold text-sm" style="color:var(--warning);margin-bottom:5px">${p.title}</div>
           <div class="text-sm">${p.desc}</div>
         </div>`).join('');
+      typeset(el);
     }
 
     // ==================== 初始化启动 ====================
@@ -1655,7 +1550,7 @@
     renderCards();
     renderPitfalls();
     loadReal(false);
-    switchNav('practice');
+    switchNav('formulas');
   </script>
 </body>
 </html>
