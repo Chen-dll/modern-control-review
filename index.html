@@ -559,6 +559,39 @@
         </div>
       </div>
 
+      <!-- 第 0 步：先懂核心词直觉，彻底打通模块一到模块五的连贯顺序 -->
+      <article id="guide-step0" class="card" style="border-left:5px solid var(--teal)">
+        <div class="toolbar" style="margin-bottom:8px">
+          <div class="btn-group">
+            <span class="pill" style="background:var(--teal-soft);color:var(--teal)">⚡ 第 0 步 · 开学前 1 分钟破冰（必先看！）</span>
+            <strong style="font-size:15px">先用大白话秒懂全书 4 个高频词，后面学模块一标准型与对偶才不懵！</strong>
+          </div>
+        </div>
+        <div class="text-xs muted" style="margin-bottom:10px">
+          很多零基础同学刚打开模块一就看到「能控标准型」「能观标准型」「原能控 \(\Leftrightarrow\) 对偶能观」会犯嘀咕——因为书上把它们的<strong>计算判据</strong>放在了第三章，但第一章就用上了这两个词！花 60 秒先看下面 4 张卡片，全书立刻连成一条线：
+        </div>
+        <div class="two-col">
+          <div class="intuition-box" style="margin-bottom:0">
+            <div class="it-head">1️⃣ 什么是「状态 \(x\)」？</div>
+            古典控制（传递函数）只看黑箱外面的输入 \(u\) 和输出 \(y\)；现代控制<strong>掀开黑箱盖子</strong>，挑出能完整预测未来的最少一组内部快照 \(x_1, x_2, \dots, x_n\)（比如开车只要知道此刻的<strong>位置 \(x_1\) + 速度 \(x_2\)</strong>，再结合油门 \(u\) 就能算出以后每一秒在哪）。
+          </div>
+          <div class="intuition-box" style="margin-bottom:0">
+            <div class="it-head">2️⃣ 什么是「能控性」（\(u \longrightarrow\) 全部 \(x_i\)）？</div>
+            不是“输入控制输出 \(y\)”，而是<strong>油门 \(u\) 能不能把黑箱里的每一个内部状态 \(x_1, \dots, x_n\) 一个不落地管住</strong>！所以第一章的<strong>能控标准型</strong>长成“推多米诺骨牌链”（\(u \to x_n \to \dots \to x_1\)），天生 100% 完全能控！
+          </div>
+          <div class="intuition-box" style="margin-bottom:0">
+            <div class="it-head">3️⃣ 什么是「能观测性」（\(y \longrightarrow\) 反推全部 \(x_i\)）？</div>
+            注意方向！不是“通过 \(x\) 看 \(y\)”，而是<strong>只盯着外面仪表盘的输出 \(y\)，能不能像侦探一样把藏在黑箱里看不见的每一个状态 \(x_1, \dots, x_n\) 全部反推出来</strong>！第一章的<strong>能观标准型</strong>长成“顺藤摸瓜反推链”（\(y \to x_n \to \dots \to x_1\)），天生 100% 完全能观！
+          </div>
+          <div class="intuition-box" style="margin-bottom:0">
+            <div class="it-head">4️⃣ 「对偶 · 稳定 · 极点配置」一句话串联</div>
+            • <strong>对偶：</strong>把系统进出口倒放电影，原系统能控 \(\Leftrightarrow\) 倒放系统能观；<br/>
+            • <strong>稳定：</strong>轻轻戳一下碗底小球，会不会自己滚回碗底停住；<br/>
+            • <strong>极点配置：</strong>只要油门管得住全部内部状态（能控），就能拧反馈旋钮 \(K\) 改写系统脾气！
+          </div>
+        </div>
+      </article>
+
       <div id="guide-steps"></div>
     </section>
 
@@ -1303,7 +1336,10 @@
         intuition: String.raw`
           <div class="it-p"><strong>1. 为什么要有“状态空间”？</strong>古典控制的传递函数 \(G(s)\) 把系统当成<strong>密封黑箱</strong>，只管外面输入 \(u\) 和输出 \(y\)；现代控制直接<strong>掀开盖子看内部</strong>，挑出能完整预测未来的最少一组内部快照，叫<strong>状态向量 \(x\)</strong>（例如开车：只要知道此刻的「位置 \(x_1\) + 速度 \(x_2\)」和接下来的油门 \(u\)，就能算出以后每一秒在哪）。</div>
           <div class="it-p"><strong>2. 两个方程到底在说什么？</strong>\(\dot{x} = Ax + Bu\) 描写<strong>内部怎么演化</strong>（\(Ax\) 是内部零件互相牵制，\(Bu\) 是外部油门往里推）；\(y = Cx + Du\) 描写<strong>外面仪表盘能看到什么</strong>（\(Cx\) 是传感器挑出来测的状态，\(Du\) 是输入直接绕过内部直通输出的旁路）。画/看<strong>方框图建模</strong>时记住一句死规矩：<strong>把每个积分器的输出选作一个状态变量</strong>（教材里传递函数常记作 \(W(s)\) 或 \(G(s)\)，完全等价）！</div>
-          <div class="it-p"><strong>3. 为什么同一传函有好几种标准型 & 坐标变换？</strong>就像量同一块砖，换厘米尺或英寸尺（\(z = Px\)），数字变了但砖还是那块砖——所以<strong>特征值、传递函数、能控能观性永远不变</strong>！而<strong>对偶系统</strong>就像把整套信号流<strong>倒放电影、进出口互换</strong>，因此原系统“油门能不能管住内部（能控）”刚好等价于倒放系统“仪表盘能不能反推出内部（能观）”！</div>`,
+          <div class="it-p"><strong>3. 为什么第一章就叫「能控标准型」和「能观标准型」？（15 秒前置剧透，不再一头雾水！）</strong><br/>
+            • <strong>能控 = 油门 \(u\) 能把黑箱里的每一个内部状态 \(x_i\) 全管住：</strong>在能控标准型里，\(u\) 先推最后一行 \(x_n\)，再由 \(\dot{x}_{n-1}=x_n,\;\dots,\;\dot{x}_1=x_2\) 像<strong>推多米诺骨牌</strong>一样一路串到 \(x_1\)，绝无漏网之鱼，所以天生 100% 能控；<br/>
+            • <strong>能观 = 只盯外面仪表盘 \(y\) 能把黑箱里看不见的每一个 \(x_i\) 全反推出来：</strong>在能观标准型里，由 \(y = x_n + du\) 先抓出 \(x_n\)，再顺着方程一行行<strong>侦探反推</strong>出 \(x_{n-1},\dots,x_1\)，所以天生 100% 能观！（具体怎么用矩阵秩判别任意系统能不能控/观，留到第 3 步模块三再学，这里先懂直觉 + 会写矩阵即可！）</div>
+          <div class="it-p"><strong>4. 坐标变换与对偶到底在干嘛？</strong>坐标变换（\(z = Px\)）就像换厘米尺或英寸尺量同一块砖，数字变了但砖还是那块砖——所以<strong>特征值、传递函数、能控能观性永远不变</strong>！而<strong>对偶系统</strong>就像把整套信号流<strong>倒放电影、进出口互换</strong>，因此原系统“油门能不能管住内部（能控）”刚好等价于倒放系统“仪表盘能不能反推出内部（能观）”！</div>`,
         tagline: String.raw`倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 原样抄；相似变换先写方向；对偶就 \(A\) 转置、\(B\) 和 \(C\) 互换再转置。`,
         items: [
           {
@@ -2254,7 +2290,7 @@
         title: '状态空间建模、4 种标准型、结构图与对偶',
         goal: '把古典传递函数/微分方程翻译成现代控制矩阵，这是全卷第一道送分大题！',
         tasks: [
-          String.raw`先读模块一「🧭 30 秒感性认识」，搞懂为什么状态变量 \(x\) 是黑箱内部快照、积分器输出选作状态变量；`,
+          String.raw`先看完上方「⚡ 第 0 步破冰词典」+ 模块一「🧭 30 秒感性认识」，懂了“能控/能观”的直觉后再看标准型与对偶才不懵（复杂的秩判据留到第 3 步再算！）；`,
           String.raw`<strong>只背一套能控标准型</strong>（分母倒抄变负号进 \(A_c\) 底行，分子倒抄原样进 \(C_c\)），写能观型直接沿主对角线翻身；`,
           String.raw`看懂 2022 A 卷「含 \(\dot{u}\) 建模（设 \(x_2 = \dot{y} - b_1 u\)）」、重根化约当型（广义特征向量）与对偶系统 \((A^T, C^T, B^T)\)；`,
           String.raw`对照高清矢量图练一遍状态结构图，并在实战刷题模块一连对 <strong>3 题以上</strong>。`
@@ -2342,6 +2378,8 @@
     function renderGuide() {
       const wrap = document.getElementById('guide-steps');
       if (!wrap) return;
+      const step0 = document.getElementById('guide-step0');
+      if (step0 && !step0.dataset.typeset) { typeset(step0); step0.dataset.typeset = '1'; }
       const isRush = state.guideMode === 'rush';
       document.getElementById('guide-mode-std').className = isRush ? 'btn btn-sm' : 'btn btn-sm btn-primary';
       document.getElementById('guide-mode-rush').className = isRush ? 'btn btn-sm btn-primary' : 'btn btn-sm';
