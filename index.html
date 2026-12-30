@@ -32,6 +32,8 @@
       --error-soft: #fef2f2;
       --purple: #7c3aed;
       --purple-soft: #f5f3ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
       --radius: 14px;
     }
@@ -56,6 +58,8 @@
       --error-soft: rgba(248, 113, 113, 0.12);
       --purple: #a78bfa;
       --purple-soft: rgba(167, 139, 250, 0.13);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
 
@@ -279,6 +283,22 @@
     .callout-ok { border-left: 4px solid var(--success); background: var(--success-soft); }
     .callout-err { border-left: 4px solid var(--error); background: var(--error-soft); }
 
+    .intuition-box {
+      margin-bottom: 10px; padding: 11px 14px; border-radius: 10px;
+      background: var(--teal-soft); border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      font-size: 13.5px; color: var(--text); line-height: 1.82;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .intuition-box .it-head {
+      font-weight: 800; color: var(--teal); margin-bottom: 6px; font-size: 14px;
+    }
+    .intuition-box .it-p { margin: 5px 0; }
+    .intuition-box .it-warn {
+      margin: 7px 0; padding: 8px 11px; border-radius: 8px;
+      background: var(--surface); border: 1px dashed var(--teal);
+    }
+
     /* 公式条目 */
     .formula-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
     .formula-row:last-child { border-bottom: none; padding-bottom: 4px; }
@@ -495,8 +515,9 @@
     <section id="sec-formulas" class="page-sec hidden">
       <div class="card">
         <div class="toolbar">
-          <div class="text-sm muted">共 <strong>20 条封顶公式</strong>（本地 KaTeX 排版）：每条均配<strong>紫框记忆技巧</strong>、<strong>竖排详细推导</strong>与<strong>零跳步真题例题</strong>！</div>
+          <div class="text-sm muted">共 <strong>20 条封顶公式</strong>（本地 KaTeX 排版）：每章先看<strong>青框感性认识</strong>，每条配<strong>紫框记忆技巧</strong>、<strong>竖排详细推导</strong>与<strong>零跳步真题例题</strong>！</div>
           <div class="btn-group">
+            <button id="btn-intuition-all" class="btn btn-sm" style="border-color:var(--teal);color:var(--teal)">隐藏感性认识</button>
             <button id="btn-trick-all" class="btn btn-sm" style="border-color:var(--purple);color:var(--purple)">隐藏记忆技巧</button>
             <button id="btn-derive-all" class="btn btn-sm">全部展开推导</button>
             <button id="btn-example-all" class="btn btn-sm btn-secondary">全部展开例题</button>
@@ -1162,6 +1183,10 @@
     const FORMULAS = [
       {
         id: 'f1', badge: '模块一 · 约 25 分', title: '状态空间建模、4 种标准型、坐标变换与对偶',
+        intuition: String.raw`
+          <div class="it-p"><strong>1. 为什么要有“状态空间”？</strong>古典控制的传递函数 \(G(s)\) 把系统当成<strong>密封黑箱</strong>，只管外面输入 \(u\) 和输出 \(y\)；现代控制直接<strong>掀开盖子看内部</strong>，挑出能完整预测未来的最少一组内部快照，叫<strong>状态向量 \(x\)</strong>（例如开车：只要知道此刻的「位置 \(x_1\) + 速度 \(x_2\)」和接下来的油门 \(u\)，就能算出以后每一秒在哪）。</div>
+          <div class="it-p"><strong>2. 两个方程到底在说什么？</strong>\(\dot{x} = Ax + Bu\) 描写<strong>内部怎么演化</strong>（\(Ax\) 是内部零件互相牵制，\(Bu\) 是外部油门往里推）；\(y = Cx + Du\) 描写<strong>外面仪表盘能看到什么</strong>（\(Cx\) 是传感器挑出来测的状态，\(Du\) 是输入直接绕过内部直通输出的旁路）。</div>
+          <div class="it-p"><strong>3. 为什么同一传函有好几种标准型 & 坐标变换？</strong>就像量同一块砖，换厘米尺或英寸尺（\(z = Px\)），数字变了但砖还是那块砖——所以<strong>特征值、传递函数、能控能观性永远不变</strong>！而<strong>对偶系统</strong>就像把整套信号流<strong>倒放电影、进出口互换</strong>，因此原系统“油门能不能管住内部（能控）”刚好等价于倒放系统“仪表盘能不能反推出内部（能观）”！</div>`,
         tagline: String.raw`倒着抄：分母进 \(A\) 底行变负号，分子进 \(C\) 原样抄；相似变换先写方向；对偶就 \(A\) 转置、\(B\) 和 \(C\) 互换再转置。`,
         items: [
           {
@@ -1318,6 +1343,9 @@
       },
       {
         id: 'f2', badge: '模块二 · 约 15–20 分', title: '状态转移矩阵与线性系统响应求解',
+        intuition: String.raw`
+          <div class="it-p"><strong>1. 状态转移矩阵 \(e^{At}\) 到底是什么？</strong>把它当成一台<strong>“时间快进机”</strong>！松开油门（\(u = 0\)），把 \(t = 0\) 时刻的内部快照 \(x(0)\) 喂给它，乘一下 \(x(t) = e^{At}x(0)\) 就直接快进到 \(t\) 秒后的内部状态！这也是为什么 \(t = 0\) 时快进 0 秒必须还原成自己（\(e^{A\cdot 0} = I\)），先快进 \(t_1\) 再快进 \(t_2\) 等于一次快进 \(t_1 + t_2\)（\(e^{A(t_1+t_2)} = e^{At_1}e^{At_2}\)）。</div>
+          <div class="it-p"><strong>2. 完整响应 \(x(t)\) 为什么分成两坨？</strong>想象在平路上开车：\(t\) 秒后停在哪 = <strong>靠最初速度惯性滑行出来的距离</strong>（零输入响应 \(e^{At}x(0)\)）+ <strong>一路上每一刻 \(\tau\) 踩下去的油门 \(Bu(\tau)\)，再各自顺着惯性往后滑行 \(t - \tau\) 秒累加的总和</strong>（零状态卷积积分）！</div>`,
         tagline: String.raw`闭卷首选拉氏变换合并法！分块对角拆开算，\(2\times 2\) 伴随非对角元与原 \(A\) 同号，\(t=0\) 初值验算保满分。`,
         items: [
           {
@@ -1433,6 +1461,25 @@
       },
       {
         id: 'f3', badge: '模块三 · 约 20 分', title: '能控性、能观测性、化能控标准型与结构分解',
+        intuition: String.raw`
+          <div class="it-warn">
+            <strong>🚨 先纠正 99% 初学者最容易搞反的直觉：</strong><br/>
+            ❌ <strong>误区：</strong>以为“能控 = 输入 \(u\) 控制输出 \(y\)”、“能观 = 通过状态 \(x\) 观察输出 \(y\)”。<br/>
+            ✅ <strong>真相：</strong>能控和能观盯的都是<strong>藏在黑箱里面的每一个内部状态 \(x_1, x_2, \dots, x_n\)</strong>，绝不只看外面的 \(y\)！
+          </div>
+          <div class="it-p"><strong>1. 能控性（方向：输入 \(u \longrightarrow\) 每一个内部状态 \(x_i\)）：</strong>油门 \(u\) 能不能把<strong>黑箱里的每一个内部状态 \(x_1, \dots, x_n\) 一个不落地管起来</strong>，把它们推到你想要的任意目标值？（所以判据 \(Q_c = [B,\,AB,\,\dots,\,A^{n-1}B]\) 里压根没有 \(C\)、根本不看输出 \(y\)！哪怕表面输出 \(y\) 看着正常，只要有个内部状态不受 \(u\) 管且发散，机器内部就可能过热烧炸！）</div>
+          <div class="it-p"><strong>2. 能观测性（方向：外面输出 \(y \longrightarrow\) 反推每一个内部状态 \(x_i\)）：</strong>注意方向！输出 \(y\) 本来就装在仪表盘上直接看得见；真正难的是<strong>反过来</strong>——只盯着外面的输出 \(y\)（以及已知的油门 \(u\)），能不能像侦探一样把<strong>藏在黑箱里看不见的每一个状态 \(x_1, \dots, x_n\) 全部反推出来</strong>！（所以判据 \(Q_o\) 里只有 \(A, C\)，跟油门 \(B\) 无关！）</div>
+          <div class="it-p"><strong>3. 拆开具体矩阵一眼看透“能控型 vs 能观型”：</strong>
+            <div style="margin-top:4px">• <strong>能控标准型（推多米诺骨牌链：\(u \to x_3 \to x_2 \to x_1\)）：</strong>
+              $$\begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = x_3 \\ \dot{x}_3 = -6x_1 - 11x_2 - 6x_3 + u \end{cases}$$
+              油门 \(u\) 虽然只直接推第 3 行 \(x_3\)，但 \(x_3\) 推 \(\dot{x}_2\)、\(x_2\) 又推 \(\dot{x}_1\)，一根多米诺链条把所有内部状态全串住，绝无漏网之鱼 \(\implies\) 天生 100% 完全能控！
+            </div>
+            <div style="margin-top:4px">• <strong>能观标准型（侦探顺藤摸瓜反推链：\(y \to x_3 \to x_2 \to x_1\)）：</strong>
+              $$\begin{cases} \dot{x}_1 = -6x_3 + 5u \\ \dot{x}_2 = x_1 - 11x_3 + 4u \\ \dot{x}_3 = x_2 - 6x_3 + u \\ y = x_3 + u \end{cases}$$
+              外面已知 \(y, u\)：先由末行立刻算出 \(x_3 = y - u\)（求导就知 \(\dot{x}_3\)） \(\to\) 代回第 3 行立刻反解出 \(x_2\)（求导知 \(\dot{x}_2\)） \(\to\) 代回第 2 行立刻反解出 \(x_1\)！把隐藏状态一个不落全揪出来 \(\implies\) 天生 100% 完全能观！
+            </div>
+          </div>
+          <div class="it-p"><strong>4. 结构分解到底在干嘛？</strong>当系统不能完全控制时，就像一台坏了一半的机器：我们换个视角（坐标变换），把<strong>油门能管住的零件 \(x_c\)</strong> 和<strong>油门死活管不住的野马零件 \(x_{\bar{c}}\)</strong> 硬生生拆进两个隔间，立刻看清哪些极点能调、哪些极点被锁死了！</div>`,
         tagline: String.raw`能控横拼看末行，能观竖拼看首列；\(q_1^T\) 取 \(Q_c^{-1}\) 末行只为让前 \(n-1\) 步消掉 \(u\)！`,
         items: [
           {
@@ -1542,6 +1589,9 @@
       },
       {
         id: 'f4', badge: '模块四 · 约 20 分', title: '李雅普诺夫第一法与第二法稳定性分析',
+        intuition: String.raw`
+          <div class="it-p"><strong>1. 稳定性的“碗底小球”直觉：</strong>把平衡点 \(x_e = 0\) 想象成碗底，轻轻戳一下小球让它偏离一点点：<strong>李氏稳定</strong> = <strong>光滑无摩擦的碗</strong>（球在碗底来回晃，绝不会飞出去）；<strong>渐近稳定</strong> = <strong>有摩擦阻力的碗</strong>（球不仅不飞走，最后还会乖乖滚回碗底停死）；<strong>不稳定</strong> = <strong>倒扣过来的碗顶</strong>（吹一口气球就一去不回头）！</div>
+          <div class="it-p"><strong>2. 第一法 vs 第二法到底怎么分工？</strong><strong>第一法（间接法）</strong>是拿<strong>放大镜把弯曲的非线性系统在平衡点附近拉直</strong>（求雅可比矩阵），直接看特征值实部正负——但遇到实部为 \(0\) 的临界情况，放大镜就看不清高阶弯曲项，必须退场；<strong>第二法（直接法）</strong>根本不用解微分方程，直接造一个类似<strong>“总能量”的函数 \(V(x)\)</strong>（离原点越远能量越正），只要能量一路在哗哗消耗（\(\dot{V}(x) < 0\)），球除了滚回能量最低的碗底停死，别无选择！</div>`,
         tagline: String.raw`一法泰勒线性化看特征值；二法造能量看耗散；\(A^T P + PA = -Q\) 靠求导反序 2 秒推出，负定牢记奇负偶正！`,
         items: [
           {
@@ -1637,6 +1687,9 @@
       },
       {
         id: 'f5', badge: '模块五 · 约 20 分', title: '状态反馈与极点配置（40 分压轴联动）',
+        intuition: String.raw`
+          <div class="it-p"><strong>1. 状态反馈 \(u = v - Kx\) 到底在干嘛？</strong>原来的机器脾气不好（比如特征值在右半平面会失控爆炸，或者太慢吞吞）。如果我们把内部所有状态 \(x\) 全测出来，按旋钮比例 \(K = [k_1, \dots, k_n]\) 喂回油门 \(u\)，就相当于给系统装上了<strong>人工可调的弹簧和阻尼器</strong>，把原来的系统矩阵 \(A\) 硬生生改写成闭环矩阵 \(A - BK\)！</div>
+          <div class="it-p"><strong>2. 为什么“完全能控 \(\iff\) 极点可以随便搬家”？</strong>结合模块三的直觉瞬间通透：只要油门 \(u\) 管得住黑箱里的所有状态（完全能控），你就能通过拧旋钮 \(K\) 把系统的所有特征值（极点）搬到复平面左半边任何你想要的理想位置；反之，要是某个内部状态天生不听 \(u\) 指挥（不能控），它对应的极点就被焊死在原地，怎么拧 \(K\) 都纹丝不动！</div>`,
         tagline: String.raw`先验能控再圈 \(u\) 的正负号！标准型联动 \(K=(\alpha^*-a)P\) 与阿克曼一脉相承，算完必验迹与行列式！`,
         items: [
           {
@@ -1781,6 +1834,7 @@
       modSolved: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0 },
       mistakes: [],
       clozeMode: false,
+      showIntuition: true,
       showTricks: true,
       allDerived: false,
       allExamples: false,
@@ -2014,6 +2068,10 @@
         <article id="mod-${m.id}" class="card">
           <span class="pill">${m.badge}</span>
           <h2 style="margin:6px 0 10px;font-size:16px">${m.title}</h2>
+          <div class="intuition-box ${state.showIntuition ? '' : 'hidden'}">
+            <div class="it-head">🧭 30 秒感性认识（先懂这章到底在干嘛，再看公式！）</div>
+            ${m.intuition}
+          </div>
           <div class="callout callout-primary" style="margin-bottom:8px"><strong>记忆总口诀：</strong>${m.tagline}</div>
           <div>
             ${m.items.map((it, i) => `
@@ -2062,6 +2120,11 @@
     document.getElementById('btn-cloze').addEventListener('click', () => { state.clozeMode = !state.clozeMode; applyCloze(); });
     document.getElementById('btn-reveal-all').addEventListener('click', () => {
       document.querySelectorAll('#formula-list .cloze').forEach(el => { el.classList.remove('cloze-hidden'); el.classList.add('cloze-revealed'); });
+    });
+    document.getElementById('btn-intuition-all').addEventListener('click', () => {
+      state.showIntuition = !state.showIntuition;
+      document.getElementById('btn-intuition-all').textContent = state.showIntuition ? '隐藏感性认识' : '显示感性认识';
+      document.querySelectorAll('.intuition-box').forEach(b => b.classList.toggle('hidden', !state.showIntuition));
     });
     document.getElementById('btn-trick-all').addEventListener('click', () => {
       state.showTricks = !state.showTricks;
