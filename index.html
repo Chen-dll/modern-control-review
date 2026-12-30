@@ -187,6 +187,32 @@
       border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
     }
+    .modal-box-lg {
+      max-width: 680px; max-height: 85vh; display: flex; flex-direction: column;
+    }
+    .modal-scroll {
+      overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; flex: 1;
+    }
+    .btn-teal {
+      border-color: var(--teal); color: var(--teal); background: var(--teal-soft);
+    }
+    .btn-teal:hover { filter: brightness(0.96); }
+    .link-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
+    }
+    .link-chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .link-chip:hover { border-color: var(--teal); color: var(--teal); background: var(--surface-alt); }
+    @keyframes jumpFlash {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); border-color: var(--teal); }
+      45% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.22); border-color: var(--teal); }
+      100% { box-shadow: var(--shadow); border-color: var(--border); }
+    }
+    .jump-flash { animation: jumpFlash 1.25s ease-out; }
     .sync-textarea {
       width: 100%; min-height: 84px; padding: 10px; border-radius: 10px;
       border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text);
@@ -446,6 +472,31 @@
       </div>
     </div>
 
+    <!-- 概念感性直觉提示卡浮窗（全站任意题目随点随看，不打断做题进度） -->
+    <div id="intuition-modal" class="modal-backdrop hidden">
+      <div class="modal-box modal-box-lg">
+        <div class="toolbar" style="margin-bottom:8px">
+          <div class="btn-group">
+            <span id="im-badge" class="pill" style="background:var(--teal-soft);color:var(--teal)"></span>
+            <strong id="im-title" style="font-size:15px"></strong>
+          </div>
+          <button id="im-close" class="btn btn-sm btn-secondary">关闭</button>
+        </div>
+        <div id="im-tabs" class="toc-bar" style="margin-bottom:10px"></div>
+        <div class="modal-scroll">
+          <div id="im-body" class="intuition-box" style="margin-bottom:10px"></div>
+          <div id="im-tagline" class="callout callout-primary" style="margin-bottom:6px"></div>
+        </div>
+        <div class="toolbar" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div class="btn-group">
+            <button id="im-go-formula" class="btn btn-sm btn-outline-primary">📐 跳到完整公式与推导</button>
+            <button id="im-go-practice" class="btn btn-sm btn-teal">✏️ 去刷本专题题</button>
+          </div>
+          <button id="im-ok" class="btn btn-sm btn-primary">懂了，继续做题</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== 板块 1：互动实战刷题 ==================== -->
     <section id="sec-practice" class="page-sec">
       <div id="mod-grid" class="mod-grid"></div>
@@ -468,6 +519,7 @@
             <span id="p-source" class="text-xs fw-bold muted"></span>
           </div>
           <div class="btn-group">
+            <button id="btn-p-intuition" class="btn btn-sm btn-teal">🧭 直觉提示卡</button>
             <button id="btn-open-m" class="btn btn-sm">错题本 (<span id="p-mcount">0</span>)</button>
             <button id="btn-real" class="btn btn-sm">换真题原题</button>
             <button id="btn-rand" class="btn btn-sm btn-primary">随机出新题 ↻</button>
@@ -1229,7 +1281,7 @@
                 <div class="cloze" style="display:block;margin-top:4px">$$A = \begin{bmatrix} \lambda_1 & 0 & \cdots & 0 \\ 0 & \lambda_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \lambda_n \end{bmatrix},\quad B = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix},\quad C = \begin{bmatrix} c_1 & c_2 & \cdots & c_n \end{bmatrix},\quad D = [d]$$</div>
               </div>
             </div>`,
-            trick: String.raw`<strong>3 变 1 视觉记法（直接看矩阵长相！）：</strong>① <strong>能控型</strong>：\(A_c\) 右上斜排一串 \(1\)、最底横排抄负分母，\(B_c\) 竖排只有最底是 \(1\)，\(C_c\) 横排原样抄分子；② <strong>能观型</strong>：\(A_o\) 左下斜排一串 \(1\)、最右竖排抄负分母，分子系数竖排进 \(B_o\)，\(C_o\) 只有最右是 \(1\)；③ <strong>对角型</strong>想象成<strong>「\(n\) 根独立平行水管」</strong>——对角线放特征值 \(\lambda_i\)，每根管子入口接 \(1\)（\(B\) 全是 \(1\)），出口按比例 \(c_i\) 汇合（\(C\) 横排留数）！`,
+            trick: String.raw`<strong>「只背一套、翻身秒写另一套」考场省一半脑力绝招：</strong>考场根本不用背两套矩阵！只要熟记<strong>能控标准型</strong>（\(A_c\) 右上斜排一串 \(1\)、最底横排抄负分母；\(B_c\) 竖排只有最底是 \(1\)；\(C_c\) 横排原样抄分子），要写<strong>能观标准型</strong>时直接把 \(A_c\) 沿主对角线<strong>翻过去</strong>（行变列、列变行），再把 \(B_c\) 躺平给 \(C_o\)、\(C_c\) 竖起来给 \(B_o\) 就秒杀！至于<strong>对角标准型</strong>，想象成<strong>「\(n\) 根独立平行水管」</strong>——对角线放特征值 \(\lambda_i\)，每根管子入口接 \(1\)（\(B\) 全是 \(1\)），出口按比例 \(c_i\) 汇合（\(C\) 横排留数）！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导】</strong>设分离常数项 \(d\) 且分母首项系数已化为 \(1\) 的传递函数为：
                 $$G(s) = \frac{Y(s)}{U(s)} = d + \frac{b_{n-1}s^{n-1} + \dots + b_1 s + b_0}{s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0}$$</div>
@@ -1485,7 +1537,7 @@
           {
             label: '1. 卡尔曼 & PBH 秩判据',
             html: String.raw`<span class="cloze">\(Q_c = [B,\, AB,\, \dots,\, A^{n-1}B]\)</span>（横拼），<span class="cloze">\(Q_o = \begin{bmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{bmatrix}\)</span>（竖拼）；PBH：<span class="cloze">\(\mathrm{rank}[\lambda_i I - A \;\; B] = n\)</span>，能观 <span class="cloze">\(\mathrm{rank}\begin{bmatrix}\lambda_i I - A \\ C\end{bmatrix} = n\)</span>`,
-            trick: String.raw`<strong>「拼积木法」绝不记混横竖：</strong>\(B\) 本身是根竖木条（\(n\times 1\)），凑正方形只能<strong>横着排</strong>（\(Q_c\) 横拼、PBH 也把 \(B\) 贴右边）；\(C\) 是根横木条（\(1\times n\)），凑正方形只能<strong>竖着叠</strong>（\(Q_o\) 竖拼、PBH 也把 \(C\) 垫下面）！永远记住：\(A\) 只乘到 <strong>\(n-1\) 次方</strong>（因为第 1 项是 \(A^0\)，一共正好凑够 \(n\) 项）。`,
+            trick: String.raw`<strong>「拼积木 + 只背一半」绝不记混横竖：</strong>考场只需记<strong>能控</strong>（\(B\) 是竖木条，只能<strong>横着排</strong>出 \(Q_c = [B,\,AB,\,\dots,\,A^{n-1}B]\)，PBH 也把 \(B\) 贴右边），要写<strong>能观</strong>时直接翻身变竖着叠（\(C\) 是横木条，竖叠 \(Q_o\)、PBH 把 \(C\) 垫下面）！永远记住：\(A\) 只乘到 <strong>\(n-1\) 次方</strong>（因为第 1 项是 \(A^0\)，一共正好凑够 \(n\) 项）。`,
             derive: String.raw`
               <div class="dv-step"><strong>【1. 卡尔曼能控性秩判据推导（为什么只乘到 \(A^{n-1}\)？）】</strong></div>
               <div class="dv-step">第 1 步：考虑系统从原点 \(x(0) = 0\) 出发，在有限时间 \(T\) 内受输入 \(u(\tau)\) 驱动到达的状态：
@@ -1564,7 +1616,7 @@
               <div><strong>能控分解</strong>（\(x=T\bar{x}\)，\(T = [Q_c\text{前 }r\text{ 无关列} \mid \text{补单位列}]\)）：<span class="cloze">\(\bar{A} = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span></div>
               <div style="margin-top:6px"><strong>能观分解</strong>（\(\bar{x}=Px\)，\(P = \begin{bmatrix}Q_o\text{前 }r\text{ 无关行} \\ \text{补单位行}\end{bmatrix}\)）：<span class="cloze">\(\bar{A} = \begin{bmatrix}A_o & 0 \\ A_{21} & A_{\bar{o}}\end{bmatrix},\; \bar{C} = \begin{bmatrix}C_o & 0\end{bmatrix}\)</span></div>
             </div>`,
-            trick: String.raw`<strong>「好学生坐前排，坏学生坐后排」：</strong>\(\mathrm{rank}(Q_c)=r\) 说明能控的好学生有 \(r\) 个，把 \(Q_c\) 前 \(r\) 个线性无关列请到变换阵 \(T\) 左边（前排），右边随便抓几个最简单的单位列（如 \([0,0,1]^T\)）凑满可逆阵。算完后，<strong>后排（下面）的 \(\bar{B}\) 和 \(\bar{A}\) 左下角必定全变 \(0\)</strong>——坏学生彻底断联！`,
+            trick: String.raw`<strong>「好学生坐前排 + 只背一套横竖对调」：</strong>能控分解把 \(Q_c\) 前 \(r\) 个无关列放进 \(T\) 左边（前排），右边随便补单位列凑满可逆阵，算完后<strong>\(\bar{B}\) 下半截与 \(\bar{A}\) 左下角必定全变 \(0\)</strong>；考场遇到能观分解不用重背——直接把上面整套“横竖翻个身”：取 \(Q_o\) 前 \(r\) 个无关行叠进 \(P\) 上半部分，算完后<strong>\(\bar{C}\) 右半截与 \(\bar{A}\) 右上角全变 \(0\)</strong>！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么变换后左下块与 \(\bar{B}\) 下半部分必然全为 \(0\)？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（切分状态空间基底）：</strong>当 \(\mathrm{rank}(Q_c) = r < n\) 时，从 \(Q_c\) 中选出 \(r\) 个线性无关列组成 \(n\times r\) 矩阵 \(T_c\)（它们张成能控子空间 \(\mathcal{R}_c\)），再任意补齐 \(n-r\) 个线性无关列向量组成 \(T_{\bar{c}}\)，拼成可逆变换阵：
@@ -1717,7 +1769,7 @@
           {
             label: '2. 标准型联动（u = -Kx）',
             html: String.raw`\(\bar{K} = \) <span class="cloze">\([\alpha_0^*-a_0,\; \dots,\; \alpha_{n-1}^*-a_{n-1}]\)</span>，原系统 <span class="cloze">\(K = \bar{K}P\)</span>（\(z=Px\)；若 \(u=+Kx\) 取反）`,
-            trick: String.raw`<strong>「买菜凑钱法」绝不记反：</strong>口袋原本有 \(a\) 块钱，期望凑够 \(\alpha^*\) 块钱，还要补多少？当然是<strong>「期望 − 原」</strong>（\(\alpha^* - a\)）！换回原坐标直接把 \(z = Px\) 塞进 \(u = -\bar{K}z = -\bar{K}Px\)，一眼看见 <strong>\(K = \bar{K}P\)</strong>（绝不是 \(P^{-1}\)）！`,
+            trick: String.raw`<strong>「买菜凑钱 + 5 秒闭环对角线验算」：</strong>口袋原本有 \(a\) 块钱，期望凑够 \(\alpha^*\) 块钱，还要补多少？当然是<strong>「期望 − 原」</strong>（\(\alpha^* - a\)）！换回原坐标把 \(z = Px\) 塞进 \(u = -\bar{K}z = -\bar{K}Px\)，一眼看见 <strong>\(K = \bar{K}P\)</strong>（绝不是 \(P^{-1}\)）！考场算完 \(K\) 必用 5 秒偷懒验算：算出 \(A - BK\) 主对角线之和，必须严格等于期望极点之和 \(\sum \lambda_i^*\)，对上号基本稳拿满分！`,
             derive: String.raw`
               <div class="dv-step"><strong>【详细推导（为什么是「期望减原」并且右乘 \(P\)？）】</strong></div>
               <div class="dv-step"><strong>第 1 步（先化到能控标准型坐标系）：</strong>假设已求出坐标变换 \(z = Px\)，使系统变为能控标准型：
@@ -1906,6 +1958,126 @@
     document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => switchNav(b.dataset.nav)));
     document.getElementById('btn-theme').addEventListener('click', () => { state.dark = !state.dark; applyTheme(); persist(); });
 
+    // ==================== 全站双向联动：概念直觉提示卡 & 快捷传送门 ====================
+    const PMOD_TO_FORMULA = { m1: 'f1', m2: 'f2', m3: 'f3', m4: 'f3', m5: 'f4', m6: 'f5' };
+    const FORMULA_TO_PMOD = { f1: 'm1', f2: 'm2', f3: 'm3', f4: 'm5', f5: 'm6' };
+    const FORMULA_SHORT = { f1: '1. 建模与对偶', f2: '2. 状态转移阵', f3: '3. 能控与能观', f4: '4. 李雅普诺夫', f5: '5. 极点配置' };
+    const FORMULA_LINKS = {
+      f1: [
+        { label: '✏️ 刷「建模与对偶」题', action: 'practice', target: 'm1' },
+        { label: '🎨 看矢量结构图', action: 'anchor', target: 'mod-svg' },
+        { label: '📄 做 2022 A 卷建模真题', action: 'exam', target: '2022a' }
+      ],
+      f2: [
+        { label: '✏️ 刷「状态转移矩阵」题', action: 'practice', target: 'm2' },
+        { label: '📄 做 2025 A 卷第 2 题', action: 'exam', target: '2025a' },
+        { label: '💣 做符号排雷', action: 'nav', target: 'quiz' }
+      ],
+      f3: [
+        { label: '✏️ 刷「能控 / 约当秒判」', action: 'practice', target: 'm3' },
+        { label: '✏️ 刷「化能控标准型」', action: 'practice', target: 'm4' },
+        { label: '🃏 刷核心闪卡', action: 'nav', target: 'cards' },
+        { label: '📄 做 2025 第 4 题(1)', action: 'exam', target: '2025a' }
+      ],
+      f4: [
+        { label: '✏️ 刷「李雅普诺夫」题', action: 'practice', target: 'm5' },
+        { label: '📝 8 分简答默写卡', action: 'anchor', target: 'mod-essay' },
+        { label: '📄 做 2025 A 卷第 3 题', action: 'exam', target: '2025a' }
+      ],
+      f5: [
+        { label: '✏️ 刷「极点配置」题', action: 'practice', target: 'm6' },
+        { label: '📄 冲 2025 第 4 题 40 分压轴', action: 'exam', target: '2025a' },
+        { label: '⚠️ 看 10 条书写避坑', action: 'nav', target: 'pitfalls' }
+      ]
+    };
+
+    function inferFormulaId(text = '') {
+      const t = String(text);
+      if (/模块五/.test(t)) return 'f5';
+      if (/模块四/.test(t)) return 'f4';
+      if (/模块三/.test(t)) return 'f3';
+      if (/模块二/.test(t)) return 'f2';
+      if (/模块一|^建模\s|^变换\s|^对偶\s/.test(t)) return 'f1';
+      if (/极点配置|状态反馈|阿克曼|u\s*=\s*[-+]?Kx/i.test(t)) return 'f5';
+      if (/李雅普诺夫|李氏|判稳|稳定|平衡点|雅可比|Sylvester|正定|负定/i.test(t)) return 'f4';
+      if (/约当|化能控标准型|能控标准型变换|能控性分解|结构分解|q_1/.test(t)) return 'f3';
+      if (/能控|能观|卡尔曼|PBH/i.test(t) && !/传函|传递函数|对偶|结构图/.test(t)) return 'f3';
+      if (/状态转移|转移矩阵|e\^\{?At\}?|拉氏|拉普拉斯|反变换|伴随|运动行为|响应|卷积|凯莱|x\(t\)/i.test(t)) return 'f2';
+      return 'f1';
+    }
+
+    function goPractice(modId) {
+      state.modId = modId || 'm1';
+      switchNav('practice');
+      loadReal(false);
+    }
+    function goExam(examId) {
+      if (examId) state.examId = examId;
+      switchNav('exams');
+      renderExams();
+    }
+    function goFormulaAnchor(anchorId) {
+      switchNav('formulas');
+      requestAnimationFrame(() => {
+        const el = document.getElementById(anchorId);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.remove('jump-flash');
+        void el.offsetWidth;
+        el.classList.add('jump-flash');
+      });
+    }
+    function runPortal(action, target) {
+      if (action === 'practice') goPractice(target);
+      else if (action === 'exam') goExam(target);
+      else if (action === 'anchor') goFormulaAnchor(target);
+      else if (action === 'nav') switchNav(target);
+    }
+
+    let modalFormulaId = 'f1';
+    function openIntuitionModal(fid = 'f1') {
+      const m = FORMULAS.find(x => x.id === fid) || FORMULAS[0];
+      modalFormulaId = m.id;
+      document.getElementById('im-badge').textContent = m.badge;
+      document.getElementById('im-title').textContent = m.title;
+      const tabs = document.getElementById('im-tabs');
+      tabs.innerHTML = FORMULAS.map(x => `
+        <button data-imf="${x.id}" class="toc-pill" style="${x.id === m.id ? 'background:var(--teal);color:#fff;border-color:var(--teal)' : ''}">${FORMULA_SHORT[x.id]}</button>
+      `).join('');
+      tabs.querySelectorAll('[data-imf]').forEach(b => b.addEventListener('click', () => openIntuitionModal(b.dataset.imf)));
+
+      const body = document.getElementById('im-body');
+      body.innerHTML = `<div class="it-head">🧭 30 秒感性认识（先懂它在干嘛！）</div>${m.intuition}`;
+      const tag = document.getElementById('im-tagline');
+      tag.innerHTML = `<strong>记忆总口诀：</strong>${m.tagline}`;
+      const modal = document.getElementById('intuition-modal');
+      modal.classList.remove('hidden');
+      typeset(body);
+      typeset(tag);
+    }
+    function closeIntuitionModal() {
+      document.getElementById('intuition-modal').classList.add('hidden');
+    }
+    document.getElementById('im-close').addEventListener('click', closeIntuitionModal);
+    document.getElementById('im-ok').addEventListener('click', closeIntuitionModal);
+    document.getElementById('intuition-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'intuition-modal') closeIntuitionModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeIntuitionModal();
+    });
+    document.getElementById('im-go-formula').addEventListener('click', () => {
+      closeIntuitionModal();
+      goFormulaAnchor(`mod-${modalFormulaId}`);
+    });
+    document.getElementById('im-go-practice').addEventListener('click', () => {
+      closeIntuitionModal();
+      goPractice(FORMULA_TO_PMOD[modalFormulaId] || 'm1');
+    });
+    document.getElementById('btn-p-intuition').addEventListener('click', () => {
+      openIntuitionModal(PMOD_TO_FORMULA[state.modId] || 'f1');
+    });
+
     // ==================== 渲染：实战刷题 ====================
     function renderModGrid() {
       const g = document.getElementById('mod-grid');
@@ -1932,7 +2104,10 @@
       const pEl = document.getElementById('p-prompt');
       pEl.innerHTML = q.promptHtml;
       const cBox = document.getElementById('cheat-box');
-      cBox.innerHTML = mInfo.cheat;
+      const curFid = PMOD_TO_FORMULA[q.module] || 'f1';
+      cBox.innerHTML = `${mInfo.cheat}<div class="link-bar"><span class="text-xs muted fw-bold">概念还没吃透？</span><button type="button" data-ci="${curFid}" class="link-chip">🧭 打开本模块 30 秒直觉提示卡</button><button type="button" data-cf="mod-${curFid}" class="link-chip">📐 跳到完整公式与推导 →</button></div>`;
+      cBox.querySelector('[data-ci]').addEventListener('click', (e) => openIntuitionModal(e.currentTarget.dataset.ci));
+      cBox.querySelector('[data-cf]').addEventListener('click', (e) => goFormulaAnchor(e.currentTarget.dataset.cf));
       document.getElementById('p-fb').classList.add('hidden');
       document.getElementById('p-hint').classList.add('hidden');
       document.getElementById('p-sol').classList.add('hidden');
@@ -2071,6 +2246,10 @@
           <div class="intuition-box ${state.showIntuition ? '' : 'hidden'}">
             <div class="it-head">🧭 30 秒感性认识（先懂这章到底在干嘛，再看公式！）</div>
             ${m.intuition}
+            <div class="link-bar">
+              <span class="text-xs muted fw-bold">🔗 趁热联动：</span>
+              ${(FORMULA_LINKS[m.id] || []).map(lk => `<button type="button" data-pa="${lk.action}" data-pt="${lk.target}" class="link-chip">${lk.label}</button>`).join('')}
+            </div>
           </div>
           <div class="callout callout-primary" style="margin-bottom:8px"><strong>记忆总口诀：</strong>${m.tagline}</div>
           <div>
@@ -2093,6 +2272,9 @@
         </article>`).join('');
 
       typeset(root);
+      root.querySelectorAll('[data-pa]').forEach(b => b.addEventListener('click', () => {
+        runPortal(b.dataset.pa, b.dataset.pt);
+      }));
       root.querySelectorAll('.dt-btn').forEach(b => b.addEventListener('click', () => {
         const h = document.getElementById(`dt-${b.dataset.dt}`).classList.toggle('hidden');
         b.textContent = h ? '详细推导 ▼' : '收起推导 ▲';
@@ -2174,10 +2356,12 @@
         ${done ? `<div class="callout ${ch === item.ans ? 'callout-ok' : 'callout-err'}" style="margin:10px 0"><strong>${ch === item.ans ? '✅ 排雷成功！' : '❌ 踩雷了！记住这个推导锚点：'}</strong><div>${item.why}</div></div>` : ''}
         <div class="toolbar" style="margin-top:12px">
           <button id="q-prev" class="btn btn-sm">← 上一关</button>
+          <button id="q-int" class="btn btn-sm btn-teal">🧭 本题直觉提示卡</button>
           <button id="q-next" class="btn btn-sm btn-primary">${state.qIdx === pool.length - 1 ? '回到第 1 关' : '下一关 →'}</button>
         </div>`;
       typeset(stage);
       stage.querySelectorAll('[data-qo]').forEach(b => b.addEventListener('click', () => { state.qAns[qi] = Number(b.dataset.qo); persist(); renderQuiz(); }));
+      document.getElementById('q-int').addEventListener('click', () => openIntuitionModal(inferFormulaId(`${item.tag} ${item.q}`)));
       document.getElementById('q-prev').addEventListener('click', () => { if (state.qIdx > 0) { state.qIdx--; renderQuiz(); } });
       document.getElementById('q-next').addEventListener('click', () => { state.qIdx = (state.qIdx + 1) % pool.length; renderQuiz(); });
     }
@@ -2197,7 +2381,10 @@
       stage.innerHTML = `
         <div class="toolbar text-xs muted" style="margin-top:10px">
           <span>第 ${state.fcIdx + 1} / ${list.length} 张 · ${card.mod}</span>
-          <span>${state.fcDone[card.id] ? '✅ 已焊死' : '⏳ 待巩固'}</span>
+          <div class="btn-group">
+            <button id="fc-int" class="btn btn-sm btn-teal" style="padding:3px 9px;font-size:11.5px">🧭 直觉提示卡</button>
+            <span>${state.fcDone[card.id] ? '✅ 已焊死' : '⏳ 待巩固'}</span>
+          </div>
         </div>
         <div id="fc-click" class="fc-box ${state.fcFlip ? 'flipped' : ''}">
           <div class="text-xs muted" style="margin-bottom:10px">${state.fcFlip ? '答案与推导要点（点卡片翻回）' : '先在脑中默念，点卡片翻面核对'}</div>
@@ -2212,6 +2399,7 @@
           <button id="fc-next" class="btn btn-sm">下一张 →</button>
         </div>`;
       typeset(stage);
+      document.getElementById('fc-int').addEventListener('click', () => openIntuitionModal(inferFormulaId(`${card.mod} ${card.front}`)));
       document.getElementById('fc-click').addEventListener('click', () => { state.fcFlip = !state.fcFlip; renderCards(); });
       document.getElementById('fc-prev').addEventListener('click', () => { state.fcIdx = (state.fcIdx - 1 + list.length) % list.length; state.fcFlip = false; renderCards(); });
       document.getElementById('fc-next').addEventListener('click', () => { state.fcIdx = (state.fcIdx + 1) % list.length; state.fcFlip = false; renderCards(); });
@@ -2344,6 +2532,7 @@
       const listEl = document.getElementById('exam-questions');
       listEl.innerHTML = cur.questions.map((q, idx) => {
         const done = !!state.examDone[q.id];
+        const fid = inferFormulaId(`${q.tag} ${q.prompt}`);
         return `
           <div class="exam-q-card ${done ? 'done' : ''}">
             <div class="toolbar" style="margin-bottom:8px">
@@ -2352,6 +2541,7 @@
                 <span class="text-xs muted fw-bold">${q.tag}</span>
               </div>
               <div class="btn-group">
+                <button data-ei="${fid}" class="btn btn-sm btn-teal ex-int-btn">🧭 直觉提示卡</button>
                 <button data-ek="${q.id}" class="btn btn-sm ${done ? 'btn-primary' : ''} ex-done-btn">${done ? '✓ 已掌握' : '标记已掌握'}</button>
                 <button data-ea="${idx}" class="btn btn-sm btn-outline-primary ex-ans-btn">${state.examAllOpen ? '收起答卷 ▲' : '看满分答卷 ▼'}</button>
               </div>
@@ -2361,6 +2551,10 @@
           </div>`;
       }).join('');
       typeset(listEl);
+
+      listEl.querySelectorAll('.ex-int-btn').forEach(b => b.addEventListener('click', () => {
+        openIntuitionModal(b.dataset.ei);
+      }));
 
       listEl.querySelectorAll('.ex-ans-btn').forEach(b => b.addEventListener('click', () => {
         const h = document.getElementById(`eans-${b.dataset.ea}`).classList.toggle('hidden');
