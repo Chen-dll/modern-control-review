@@ -422,6 +422,32 @@
       border-radius: 7px; padding: 4px 11px; font-size: 14px; font-weight: 700;
       font-family: ui-monospace, monospace; cursor: pointer;
     }
+
+    /* 学习路线指引 */
+    .loop-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (min-width: 768px) { .loop-grid { grid-template-columns: repeat(4, 1fr); } }
+    .loop-item {
+      padding: 10px 12px; border-radius: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); font-size: 12.5px; line-height: 1.65;
+    }
+    .loop-item b { display: block; font-size: 13px; margin-bottom: 2px; color: var(--primary); }
+    .step-card {
+      position: relative; padding: 14px 16px; border-radius: 14px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      margin-bottom: 12px; transition: border-color 0.15s ease;
+    }
+    .step-card.step-done { border-left: 5px solid var(--success); background: var(--surface-alt); }
+    .step-card.step-next { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800;
+      background: var(--primary); color: var(--primary-fg); flex-shrink: 0;
+    }
+    .step-card.step-done .step-num { background: var(--success); }
+    .step-list { margin: 8px 0 4px; padding-left: 18px; font-size: 13.5px; line-height: 1.8; }
+    .step-list li { margin: 2px 0; }
   </style>
 </head>
 <body>
@@ -432,18 +458,20 @@
         <div class="brand">
           <span class="pill">广工 60/40 考纲 · 本地 KaTeX 出版级排版</span>
           <h1>现代控制理论 · 期末满分冲刺站</h1>
-          <p>20 条全量公式推导 + 4 套历年真题整卷 + 矢量结构图 + 无线随机刷题 + 排雷闪卡</p>
+          <p>零基础通关路线 + 24 条全量公式推导 + 4 套历年真题整卷 + 矢量结构图 + 无限随机刷题 + 排雷闪卡</p>
         </div>
         <div class="top-actions">
           <div class="stat-chip"><b id="g-solved" style="color:var(--success)">0</b><span>刷题答对</span></div>
           <div class="stat-chip"><b id="g-quiz" style="color:var(--primary)">0/15</b><span>排雷通关</span></div>
           <div class="stat-chip"><b id="g-cards" style="color:var(--warning)">0/20</b><span>闪卡焊死</span></div>
+          <button data-nav="guide" class="btn btn-sm btn-teal" title="查看零基础满分学习顺序指引">🗺️ 路线</button>
           <button id="btn-sync" class="btn btn-sm" title="导出/导入学习进度同步到手机平板">☁️ 同步</button>
           <button id="btn-theme" class="btn btn-icon" title="切换浅色/深色护眼模式">🌙</button>
         </div>
       </div>
 
       <nav class="desktop-nav" role="tablist">
+        <button data-nav="guide" class="dnav-btn btn">🗺️ 零基础通关路线</button>
         <button data-nav="formulas" class="dnav-btn btn">📐 全量公式 + 推导例题</button>
         <button data-nav="exams" class="dnav-btn btn">📄 历年真题整卷（4 套）</button>
         <button data-nav="practice" class="dnav-btn btn">✏️ 实战刷题（真题+随机）</button>
@@ -496,6 +524,43 @@
         </div>
       </div>
     </div>
+
+    <!-- ==================== 板块 0：零基础满分通关路线指引 ==================== -->
+    <section id="sec-guide" class="page-sec hidden">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div>
+            <span class="pill" style="background:var(--teal-soft);color:var(--teal)">🗺️ 先看这里 · 绝不迷路</span>
+            <h2 style="margin:6px 0 2px;font-size:17px">零基础 → 95–100 分 5 步通关路线指引</h2>
+            <div class="text-xs muted">严格按广工 60/40 考纲与知识依赖顺序编排，每完成一步点右侧「完成打卡」，进度自动保存并支持同步到手机平板！</div>
+          </div>
+          <div class="btn-group">
+            <button id="guide-mode-std" class="btn btn-sm btn-primary">🐢 7–10 天满分稳过</button>
+            <button id="guide-mode-rush" class="btn btn-sm">⚡ 3 天考前极限急救</button>
+          </div>
+        </div>
+
+        <div style="margin:10px 0 12px">
+          <div class="toolbar text-xs muted" style="margin-bottom:4px">
+            <span id="guide-prog-txt" class="fw-bold">当前通关进度：0 / 5 阶段</span>
+            <span id="guide-next-tip" style="color:var(--teal);font-weight:700"></span>
+          </div>
+          <div class="pbar-track"><div id="guide-pbar" class="pbar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="callout callout-primary">
+          <strong>⏱️ 每天 30 分钟高效「学 → 记 → 测 → 练」黄金闭环：</strong>
+          <div class="loop-grid">
+            <div class="loop-item"><b>① 读青框（30 秒）</b>先看每章「🧭 感性认识」，搞懂物理画面再碰公式。</div>
+            <div class="loop-item"><b>② 扫紫框（1 分钟）</b>记「少背一半」考场绝招，展开推导看懂符号来源。</div>
+            <div class="loop-item"><b>③ 挖空自测（3 分钟）</b>点「开启挖空默写」自己点格核对，把关键项焊死。</div>
+            <div class="loop-item"><b>④ 趁热刷题（20 分钟）</b>点青框「🔗 趁热联动」刷 3 题，卡壳随时弹「🧭 直觉提示卡」！</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="guide-steps"></div>
+    </section>
 
     <!-- ==================== 板块 1：互动实战刷题 ==================== -->
     <section id="sec-practice" class="page-sec">
@@ -2042,6 +2107,8 @@
       examId: '2025a',
       examDone: {},
       examAllOpen: false,
+      guideMode: 'std',
+      guideDone: {},
       timerSec: 100 * 60,
       timerRunning: false,
       timerHandle: null
@@ -2057,12 +2124,15 @@
       if (s.qAns) state.qAns = s.qAns;
       if (s.fcDone) state.fcDone = s.fcDone;
       if (s.examDone) state.examDone = s.examDone;
+      if (s.guideDone) state.guideDone = s.guideDone;
+      if (s.guideMode === 'std' || s.guideMode === 'rush') state.guideMode = s.guideMode;
     } catch (_) {}
 
     function getExportPayload() {
       return {
         dark: state.dark, solved: state.solved, modSolved: state.modSolved,
-        mistakes: state.mistakes.slice(-20), qAns: state.qAns, fcDone: state.fcDone, examDone: state.examDone
+        mistakes: state.mistakes.slice(-20), qAns: state.qAns, fcDone: state.fcDone,
+        examDone: state.examDone, guideDone: state.guideDone, guideMode: state.guideMode
       };
     }
 
@@ -2172,8 +2242,156 @@
       if (action === 'practice') goPractice(target);
       else if (action === 'exam') goExam(target);
       else if (action === 'anchor') goFormulaAnchor(target);
+      else if (action === 'intuition') openIntuitionModal(target);
       else if (action === 'nav') switchNav(target);
     }
+
+    // ==================== 渲染：零基础 5 步满分通关路线指引 ====================
+    const GUIDE_STEPS = [
+      {
+        id: 'g1', num: 1, pts: '占 25 分 · 地基必拿满',
+        stdTime: 'Day 1 – Day 2', rushTime: '急救 Day 1 上午（2.5h）',
+        title: '状态空间建模、4 种标准型、结构图与对偶',
+        goal: '把古典传递函数/微分方程翻译成现代控制矩阵，这是全卷第一道送分大题！',
+        tasks: [
+          String.raw`先读模块一「🧭 30 秒感性认识」，搞懂为什么状态变量 \(x\) 是黑箱内部快照、积分器输出选作状态变量；`,
+          String.raw`<strong>只背一套能控标准型</strong>（分母倒抄变负号进 \(A_c\) 底行，分子倒抄原样进 \(C_c\)），写能观型直接沿主对角线翻身；`,
+          String.raw`看懂 2022 A 卷「含 \(\dot{u}\) 建模（设 \(x_2 = \dot{y} - b_1 u\)）」、重根化约当型（广义特征向量）与对偶系统 \((A^T, C^T, B^T)\)；`,
+          String.raw`对照高清矢量图练一遍状态结构图，并在实战刷题模块一连对 <strong>3 题以上</strong>。`
+        ],
+        links: [
+          { label: '📐 模块一感性认识与公式', action: 'anchor', target: 'mod-f1' },
+          { label: '✏️ 刷「建模与对偶」题', action: 'practice', target: 'm1' },
+          { label: '🎨 看高清矢量结构图', action: 'anchor', target: 'mod-svg' },
+          { label: '📄 2022 A 卷建模真题', action: 'exam', target: '2022a' }
+        ]
+      },
+      {
+        id: 'g2', num: 2, pts: '占 15–20 分 · 纯计算送分',
+        stdTime: 'Day 3 – Day 4', rushTime: '急救 Day 1 下午（2.5h）',
+        title: '状态转移矩阵 e^(At) 与线性系统响应求解',
+        goal: '吃透「拉氏变换合并法」+「分块对角外挂」，用 10 秒初值验算锁死满分！',
+        tasks: [
+          String.raw`读模块二「时间快进机」直觉，分清零输入响应（惯性滑行）与零状态响应（油门推力）；`,
+          String.raw`主力练熟<strong>拉氏变换法 \(\mathcal{L}^{-1}[(sI-A)^{-1}]\)</strong>，牢记 \(2\times 2\) 伴随阵非对角元与原 \(A\) 同号；`,
+          String.raw`掌握 2025 真题同款「3 阶分块对角阵拆开算」、约当块 \(e^{Jt}\) 公式及 3 种常用输入闭式解（注意 \(A\) 可逆前提）；`,
+          String.raw`每次算完必做 10 秒 \(t=0\) 初值验算，并在实战刷题模块二连对 <strong>3 题</strong>。`
+        ],
+        links: [
+          { label: '📐 模块二公式与例题', action: 'anchor', target: 'mod-f2' },
+          { label: '✏️ 刷「状态转移矩阵」题', action: 'practice', target: 'm2' },
+          { label: '📄 练 2025 A 卷第 2 题', action: 'exam', target: '2025a' }
+        ]
+      },
+      {
+        id: 'g3', num: 3, pts: '占 20 分 · 40 分压轴上半场',
+        stdTime: 'Day 5 – Day 6', rushTime: '急救 Day 2 上午（3h）',
+        title: '能控性、能观测性、化能控标准型与结构分解',
+        goal: '先彻底纠正能控/能观方向直觉，再把「化能控标准型 5 步法」练成肌肉记忆！',
+        tasks: [
+          String.raw`<strong>必看模块三「🚨 纠偏直觉」</strong>：能控是 \(u \to\) 全部内部状态 \(x_i\)（多米诺链），能观是 \(y \to\) 反推全部内部状态 \(x_i\)（侦探反推链）；`,
+          String.raw`记住卡尔曼阵「\(Q_c=M\) 横拼、\(Q_o=N\) 竖叠」及约当型「能控看末行、能观看首列；同根须无关、异根只需非零」；`,
+          String.raw`重点攻克<strong>化能控标准型 5 步法</strong>（求 \(Q_c^{-1}\) 末行 \(q_1^T\) 叠出 \(P\)，别忘算 \(\bar{C}=CT\)），并浏览 PPT 四套标准型变换阵与能控分解；`,
+          String.raw`在实战刷题中通关<strong>模块三（能控/约当）+ 模块四（化能控标准型）</strong>。`
+        ],
+        links: [
+          { label: '🧭 先看能控/能观纠偏直觉', action: 'intuition', target: 'f3' },
+          { label: '📐 模块三公式与推导', action: 'anchor', target: 'mod-f3' },
+          { label: '✏️ 刷「能控 / 约当秒判」', action: 'practice', target: 'm3' },
+          { label: '✏️ 刷「化能控标准型」', action: 'practice', target: 'm4' }
+        ]
+      },
+      {
+        id: 'g4', num: 4, pts: '占 40 分 · 判稳 + 压轴下半场',
+        stdTime: 'Day 7 – Day 8', rushTime: '急救 Day 2 下午（3h）',
+        title: '李雅普诺夫稳定性（20分）+ 极点配置 & 镇定（20分）',
+        goal: '背下 8 分必考简答，拿下第一/二法判稳，并与第 3 步联动秒杀 40 分压轴大题！',
+        tasks: [
+          String.raw`看模块四「碗底小球」直觉，立刻点下方按钮用<strong>挖空模式背熟「📝 8 分李雅普诺夫简答默写卡」</strong>；`,
+          String.raw`掌握第一法（见 \(\sin x_1=0\) 必写 \(k\pi\) 分奇偶）与第二法（\(A^T P+PA=-Q\) 充要条件、负定奇负偶正、半负定辅助判据、状态稳 vs 输出稳）；`,
+          String.raw`看模块五极点配置：<strong>先验能控再圈 \(u=\pm Kx\) 正负号</strong>！练熟标准型联动 \(K=(\alpha^*-a)P\)、阿克曼公式与 PPT P17 <strong>不能控系统镇定算法</strong> \(K=[K_c\;\;0]R_c^{-1}\)；`,
+          String.raw`在实战刷题中通关<strong>模块五（李雅普诺夫）+ 模块六（极点配置）</strong>，每次必做闭环迹 \(\mathrm{tr}(A_{\mathrm{cl}})=\sum\lambda_i^*\) 验算。`
+        ],
+        links: [
+          { label: '📝 8 分简答挖空默写', action: 'anchor', target: 'mod-essay' },
+          { label: '✏️ 刷「李雅普诺夫」题', action: 'practice', target: 'm5' },
+          { label: '📐 极点配置与镇定算法', action: 'anchor', target: 'mod-f5' },
+          { label: '✏️ 刷「极点配置」题', action: 'practice', target: 'm6' }
+        ]
+      },
+      {
+        id: 'g5', num: 5, pts: '冲刺 95–100 分 · 全真封顶',
+        stdTime: 'Day 9 – Day 10', rushTime: '急救 Day 3 全天（模考复盘）',
+        title: '15 关排雷 + 20 张闪卡 + 4 套整卷模考 + 考前避坑',
+        goal: '把所有符号陷阱、过程分细节和考试节奏全部练透，进考场稳稳拿高分！',
+        tasks: [
+          String.raw`<strong>第 1 步扫雷：</strong>把「💣 15 关符号排雷」刷到 100% 通关（有错题直接点「只刷错题」清零）；`,
+          String.raw`<strong>第 2 步焊死：</strong>碎片时间刷完「🃏 20 张回忆闪卡」，把 20 张全部标为「已焊死 ✓」；`,
+          String.raw`<strong>第 3 步全真模考：</strong>开 100 分钟倒计时，按 <strong>2025 A 卷 → 2022 A 卷 → 2022 B 卷 → 押题模拟卷</strong> 顺序独立做完并对照满分步骤打分；`,
+          String.raw`<strong>第 4 步进考场前 5 分钟：</strong>通读「⚠️ 10 条书写避坑」，绝不在漏写前提、漏标 \((t\ge 0)\)、漏算 \(\bar{C}\) 上丢冤枉分！`
+        ],
+        links: [
+          { label: '💣 15 关符号排雷', action: 'nav', target: 'quiz' },
+          { label: '🃏 20 张回忆闪卡', action: 'nav', target: 'cards' },
+          { label: '📄 2025 A 卷整卷模考', action: 'exam', target: '2025a' },
+          { label: '⚠️ 10 条书写避坑', action: 'nav', target: 'pitfalls' }
+        ]
+      }
+    ];
+
+    function renderGuide() {
+      const wrap = document.getElementById('guide-steps');
+      if (!wrap) return;
+      const isRush = state.guideMode === 'rush';
+      document.getElementById('guide-mode-std').className = isRush ? 'btn btn-sm' : 'btn btn-sm btn-primary';
+      document.getElementById('guide-mode-rush').className = isRush ? 'btn btn-sm btn-primary' : 'btn btn-sm';
+
+      const doneCnt = GUIDE_STEPS.filter(s => state.guideDone[s.id]).length;
+      const firstTodo = GUIDE_STEPS.find(s => !state.guideDone[s.id]);
+      document.getElementById('guide-prog-txt').textContent = `当前通关进度：${doneCnt} / ${GUIDE_STEPS.length} 阶段`;
+      document.getElementById('guide-pbar').style.width = `${Math.round(doneCnt / GUIDE_STEPS.length * 100)}%`;
+      document.getElementById('guide-next-tip').textContent = firstTodo
+        ? `👉 推荐下一步：第 ${firstTodo.num} 阶段 · ${firstTodo.title}`
+        : '🎉 全部 5 阶段已通关，考场稳拿高分！';
+
+      wrap.innerHTML = GUIDE_STEPS.map(st => {
+        const done = !!state.guideDone[st.id];
+        const isNext = firstTodo && firstTodo.id === st.id;
+        return `
+          <article class="step-card ${done ? 'step-done' : ''} ${isNext ? 'step-next' : ''}">
+            <div class="toolbar" style="margin-bottom:6px">
+              <div class="btn-group">
+                <span class="step-num">${done ? '✓' : st.num}</span>
+                <strong style="font-size:15px">${st.title}</strong>
+                <span class="pill">${st.pts}</span>
+                <span class="pill" style="background:var(--warning-soft);color:var(--warning)">${isRush ? st.rushTime : st.stdTime}</span>
+              </div>
+              <button type="button" data-gd="${st.id}" class="btn btn-sm ${done ? 'btn-primary' : 'btn-outline-primary'}">${done ? '✓ 已完成打卡' : '标记本步完成'}</button>
+            </div>
+            <div class="text-xs muted" style="margin-bottom:4px"><strong>🎯 本阶段目标：</strong>${st.goal}</div>
+            <ul class="step-list">
+              ${st.tasks.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+            <div class="link-bar">
+              <span class="text-xs muted fw-bold">🚀 一键直达：</span>
+              ${st.links.map(lk => `<button type="button" data-ga="${lk.action}" data-gt="${lk.target}" class="link-chip">${lk.label}</button>`).join('')}
+            </div>
+          </article>`;
+      }).join('');
+
+      typeset(wrap);
+      wrap.querySelectorAll('[data-gd]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.gd;
+        state.guideDone[id] = !state.guideDone[id];
+        persist();
+        renderGuide();
+      }));
+      wrap.querySelectorAll('[data-ga]').forEach(b => b.addEventListener('click', () => {
+        runPortal(b.dataset.ga, b.dataset.gt);
+      }));
+    }
+    document.getElementById('guide-mode-std').addEventListener('click', () => { state.guideMode = 'std'; persist(); renderGuide(); });
+    document.getElementById('guide-mode-rush').addEventListener('click', () => { state.guideMode = 'rush'; persist(); renderGuide(); });
 
     let modalFormulaId = 'f1';
     function openIntuitionModal(fid = 'f1') {
@@ -2751,9 +2969,11 @@
         if (data.qAns) state.qAns = data.qAns;
         if (data.fcDone) state.fcDone = data.fcDone;
         if (data.examDone) state.examDone = data.examDone;
+        if (data.guideDone) state.guideDone = data.guideDone;
+        if (data.guideMode === 'std' || data.guideMode === 'rush') state.guideMode = data.guideMode;
         persist();
-        renderModGrid(); renderMistakes(); renderQuiz(); renderCards(); renderExams();
-        msg.textContent = '🎉 同步导入成功！所有刷题、错题、排雷、闪卡与真题勾选已更新。';
+        renderGuide(); renderModGrid(); renderMistakes(); renderQuiz(); renderCards(); renderExams();
+        msg.textContent = '🎉 同步导入成功！所有路线打卡、刷题、错题、排雷、闪卡与真题勾选已更新。';
       } catch (_) {
         msg.textContent = '❌ 同步码格式有误，请确认完整复制了整段字符串。';
       }
@@ -2762,6 +2982,7 @@
     // ==================== 初始化启动 ====================
     applyTheme();
     updateStats();
+    renderGuide();
     renderFormulas();
     renderFormulaExtras();
     renderExams();
@@ -2769,7 +2990,7 @@
     renderCards();
     renderPitfalls();
     loadReal(false);
-    switchNav('formulas');
+    switchNav('guide');
   </script>
 </body>
 </html>
