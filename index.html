@@ -1693,23 +1693,32 @@
           {
             label: '3. 化能控 I 型（统一 PPT 变换 x = T_C1 x̄，2025 压轴第 1 问）',
             html: String.raw`<div style="line-height:2.05">
-              <div><strong>统一变换 \(x = T_{C1}\bar{x}\)（即 \(\bar{x} = T_{C1}^{-1}x\)），两条等价路线：</strong></div>
-              <div><strong>路线 A（\(q_1^T\) 末行法，极点配置联动最快）：</strong>① 验 \(\det(M)\neq 0\) → ② 解 \(M^{-1}\) 末行 <span class="cloze">\(q_1^T M = \begin{bmatrix} 0 & \cdots & 0 & 1 \end{bmatrix}\)</span> → ③ 叠出 <span class="cloze">\(T_{C1}^{-1} = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ 求逆得 \(T_{C1}\)，算 \(\bar{C} = \) <span class="cloze">\(C T_{C1}\)</span></div>
-              <div><strong>路线 B（PPT P11 直接乘，免求 \(M^{-1}\)！）：</strong>直接算 \(T_{C1} = [A^{n-1}b,\dots,b]\cdot L\)（见第 5 条），一步得 \(\bar{C} = CT_{C1}\)！</div>
-              <div style="margin-top:4px">化得标准型：<div class="cloze" style="display:block;margin-top:4px">$$\bar{A} = \begin{bmatrix} 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & \cdots & -a_{n-1} \end{bmatrix},\quad \bar{b} = \begin{bmatrix} 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix},\quad \bar{C} = C T_{C1}$$</div></div>
+              <div><strong>核心目标：</strong>给乱七八糟的系统换新坐标 \(x = T_{C1}\bar{x}\)（\(\bar{x} = T_{C1}^{-1}x\)），让前 \(n-1\) 行像“位置/速度”接力<strong>不含 \(u\)</strong>、最后一行 \(u\) 系数刚好是 \(1\)！</div>
+              <div><strong>路线 A（按“行”逼出 \(T_{C1}^{-1}\)，极点配置联动最快）：</strong>① 验 \(\det(M)\neq 0\) → ② 抽 \(M^{-1}\) 末行 <span class="cloze">\(q_1^T M = \begin{bmatrix} 0 & \cdots & 0 & 1 \end{bmatrix}\)</span> → ③ 叠出 <span class="cloze">\(T_{C1}^{-1} = \begin{bmatrix} q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1} \end{bmatrix}\)</span> → ④ 求逆得 \(T_{C1}\)，算 \(\bar{C} = \) <span class="cloze">\(C T_{C1}\)</span></div>
+              <div><strong>路线 B（按“列”倒推 \(T_{C1}\)，PPT P11 免求 \(M^{-1}\)！）：</strong>从末列 \(e_n=b\) 往前推，直接乘 \(T_{C1} = [A^{n-1}b,\dots,b]\cdot L\)（见第 5 条），一步得 \(\bar{C} = CT_{C1}\)！</div>
+              <div style="margin-top:4px">化得标准型：<div class="cloze" style="display:block;margin-top:4px">$$\bar{A} = \begin{bmatrix} 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \\ -a_0 & -a_1 & \cdots & -a_{n-1} \end{bmatrix},\quad \bar{b} = \begin{bmatrix} 0 \\ \vdots \\ 0 \\ 1 \end{bmatrix}$$<div style="text-align:center;margin-top:4px">\(\bar{C} = C T_{C1}\)</div></div></div>
             </div>`,
-            trick: String.raw`<strong>10 字动作口诀：「末行当队长，乘 \(A\) 往下叠」</strong>！① 从 \(M^{-1}\) 抓<strong>最后一行</strong>当队长 \(q_1^T\)；② 队长一路右乘 \(A\) 往下叠出 <strong>\(T_{C1}^{-1}\)</strong>（对应 PPT 统一变换 \(x = T_{C1}\bar{x}\)！好处是后面极点配置直接 \(K = \bar{K}T_{C1}^{-1}\)，与镇定算法 \(K=[K_c\;\;0]R_c^{-1}\) 彻底统一！）；③ 算 \(\bar{A}\) 直接抄负特征多项式，算 \(\bar{C}=CT_{C1}\) 若嫌求逆麻烦可直接用第 5 条 PPT 公式乘出 \(T_{C1}\)！`,
+            trick: String.raw`<strong>一句话分清两条路（其实就是一件事：一个按行凑、一个按列凑！）：</strong><br/>• <strong>路线 A（按行凑 \(T_{C1}^{-1}\)）：</strong>「末行当队长，乘 \(A\) 往下叠」，直接拿到 <strong>\(T_{C1}^{-1}\)</strong>——如果第 (2) 问接着考<strong>极点配置 \(K = \bar{K}T_{C1}^{-1}\)</strong>，直接拿来乘，省掉求逆！<br/>• <strong>路线 B（按列凑 \(T_{C1}\)）：</strong>不用求 \(M^{-1}\)，算完特征多项式直接乘下三角阵就拿到 <strong>\(T_{C1}\)</strong>——算新输出阵 <strong>\(\bar{C} = CT_{C1}\)</strong> 最快！`,
             derive: String.raw`
-              <div class="dv-step"><strong>【详细推导（为什么 \(q_1^T\) 必须取 \(M^{-1}\) 的最后一行？）】</strong></div>
-              <div class="dv-step"><strong>第 1 步（明确目标）：</strong>令 \(\bar{x} = T_{C1}^{-1}x\)，让新状态 \(\bar{x}_1, \dots, \bar{x}_n\) 满足前 \(n-1\) 步不含 \(u\)、最后一步 \(u\) 系数为 \(1\)：
-                $$\dot{\bar{x}}_1 = \bar{x}_2,\quad \dot{\bar{x}}_2 = \bar{x}_3,\quad \dots,\quad \dot{\bar{x}}_n = -a_0\bar{x}_1 - \dots - a_{n-1}\bar{x}_n + 1\cdot u$$</div>
-              <div class="dv-step"><strong>第 2 步（逐行求导，逼出 \(n\) 个条件）：</strong>设 \(T_{C1}^{-1}\) 第 1 行为 \(q_1^T\)，即 \(\bar{x}_1 = q_1^T x\)：<br/>
-                • \(\dot{\bar{x}}_1 = q_1^T(Ax + bu) = (q_1^T A)x + \underbrace{(q_1^T b)}_{=0}u \implies \bar{x}_2 = q_1^T Ax\)；<br/>
-                • \(\dot{\bar{x}}_2 = (q_1^T A^2)x + \underbrace{(q_1^T Ab)}_{=0}u \implies \bar{x}_3 = q_1^T A^2 x\)；<br/>
-                • 一路递推到第 \(n\) 行：\(\dot{\bar{x}}_n = (q_1^T A^n)x + \underbrace{(q_1^T A^{n-1}b)}_{=1}u\)！</div>
-              <div class="dv-step"><strong>第 3 步（合并成矩阵方程）：</strong>
-                $$q_1^T \underbrace{\begin{bmatrix} b & Ab & \cdots & A^{n-1}b \end{bmatrix}}_{M} = \begin{bmatrix} 0 & 0 & \cdots & 1 \end{bmatrix} \implies q_1^T = \begin{bmatrix} 0 & \cdots & 0 & 1 \end{bmatrix}M^{-1}$$
-                左乘 \([0,\dots,0,1]\) 就是直接抽出 \(M^{-1}\) 的<strong>末行</strong>，往下叠出 \(T_{C1}^{-1} = \begin{bmatrix}q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1}\end{bmatrix}\)！</div>`,
+              <div class="dv-step"><strong>【30 秒看懂原理（以 2 阶为例，把抽象矩阵拆成大白话！）】</strong><br/>
+                我们的目标只有一个：找一套新坐标 \(\bar{x} = \begin{bmatrix}\bar{x}_1 \\ \bar{x}_2\end{bmatrix}\)，让方程变成：
+                $$\begin{cases} \dot{\bar{x}}_1 = \bar{x}_2 & \text{（第 1 行绝对}\mathbf{\text{不能有 }u}\text{！）} \\ \dot{\bar{x}}_2 = -a_0\bar{x}_1 - a_1\bar{x}_2 + \mathbf{1\cdot u} & \text{（第 2 行 }u\text{ 的系数刚好是 }\mathbf{1}\text{！）} \end{cases}$$</div>
+              <div class="dv-step"><strong>一、路线 A 原理（按“行”从 \(\bar{x}_1\) 往后求导，逼出 \(T_{C1}^{-1}\)）：</strong><br/>
+                ① 先随便设 \(\bar{x}_1 = q_1^T x\)（\(q_1^T\) 是待定行向量），两边求导并代入 \(\dot{x}=Ax+bu\)：
+                $$\dot{\bar{x}}_1 = q_1^T(Ax + bu) = (q_1^T A)x + \underbrace{(q_1^T b)}_{\text{讨厌的 }u\text{！}}u$$
+                目标第 1 行不能有 \(u \implies\) 强行逼迫 <strong>\(q_1^T b = 0\)</strong>！消掉 \(u\) 后，剩下的顺手起名叫 <strong>\(\bar{x}_2 = q_1^T Ax\)</strong>！<br/>
+                ② 再对 \(\bar{x}_2\) 求导：
+                $$\dot{\bar{x}}_2 = q_1^T A(Ax + bu) = (q_1^T A^2)x + \underbrace{(q_1^T Ab)}_{\text{要它等于 }1\text{！}}u$$
+                目标第 2 行要求 \(u\) 系数为 \(1 \implies\) 强行逼迫 <strong>\(q_1^T Ab = 1\)</strong>！（前面 \(q_1^T A^2 x\) 由凯莱-哈密顿 \(A^2=-a_0 I-a_1 A\) 自动等于 \(-a_0\bar{x}_1-a_1\bar{x}_2\)，完全白送！）<br/>
+                ③ 把逼出的两条规矩拼成矩阵（\(M = Q_c = [b,\; Ab]\)）：
+                $$\begin{cases} q_1^T b = 0 \\ q_1^T Ab = 1 \end{cases} \iff q_1^T M = \begin{bmatrix}0 & 1\end{bmatrix} \implies q_1^T = \begin{bmatrix}0 & 1\end{bmatrix}M^{-1}\;\text{（抽出 }M^{-1}\text{ 末行！）}$$
+                把 \(\bar{x}_1 = q_1^T x,\; \bar{x}_2 = q_1^T A x\) 竖着一拼就是 \(T_{C1}^{-1} = \begin{bmatrix}q_1^T \\ q_1^T A\end{bmatrix}\)！</div>
+              <div class="dv-step"><strong>二、路线 B 原理（按“列”从最后 1 列往前倒推，直接出 \(T_{C1}\)）：</strong><br/>
+                设 \(T_{C1} = \begin{bmatrix}e_1 & e_2\end{bmatrix}\)，由 \(T_{C1}\bar{b} = b\) 和 \(AT_{C1} = T_{C1}\bar{A}\) 得：
+                $$T_{C1}\begin{bmatrix}0 \\ 1\end{bmatrix} = b,\qquad A\begin{bmatrix}e_1 & e_2\end{bmatrix} = \begin{bmatrix}e_1 & e_2\end{bmatrix}\begin{bmatrix}0 & 1 \\ -a_0 & -a_1\end{bmatrix} = \begin{bmatrix}-a_0 e_2 & e_1 - a_1 e_2\end{bmatrix}$$
+                ① 第 1 式直接挑出第 2 列 \(\implies\) <strong>白捡 \(e_2 = b\)</strong>！<br/>
+                ② 看第 2 式的第 2 列：\(Ae_2 = e_1 - a_1 e_2 \implies\) 移项得 <strong>\(e_1 = Ab + a_1 b\)</strong>！（第 1 列 \(Ae_1 = -a_0 e_2\) 同样由凯莱-哈密顿自动满足！）<br/>
+                ③ 把 \([e_1,\; e_2]\) 写成矩阵乘法，就是 PPT P11 公式：\(T_{C1} = \begin{bmatrix}Ab + a_1 b & b\end{bmatrix} = \begin{bmatrix}Ab & b\end{bmatrix}\begin{bmatrix}1 & 0 \\ a_1 & 1\end{bmatrix}\)！（3 阶同理倒推：\(e_3=b,\; e_2=Ab+a_2 b,\; e_1=A^2 b+a_2 Ab+a_1 b\)！）</div>`,
             example: String.raw`
               <div class="ex-step"><strong>【2022 A 卷二.2 原题（15 分）】</strong>已知 \(A=\begin{bmatrix}1 & -2 \\ 3 & 4\end{bmatrix},\; b=\begin{bmatrix}1 \\ 1\end{bmatrix},\; C=\begin{bmatrix}-1 & 1\end{bmatrix}\)，判能控并化能控 I 型。</div>
               <div class="ex-step"><strong>第 1 步（验能控）：</strong>\(Ab = \begin{bmatrix}-1 \\ 7\end{bmatrix}\)，\(M = \begin{bmatrix}1 & -1 \\ 1 & 7\end{bmatrix}\)，\(\det(M) = 8 \neq 0 \implies\) 完全能控。</div>
