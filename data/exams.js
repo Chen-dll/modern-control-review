@@ -204,7 +204,7 @@ window.PAST_EXAMS = [
             $$\begin{cases} \begin{bmatrix}\dot{x}_1 \\ \dot{x}_2 \\ \dot{x}_3\end{bmatrix} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6\end{bmatrix}\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix} + \begin{bmatrix}0 \\ 0 \\ 6\end{bmatrix}u \\ y = \begin{bmatrix}1 & 0 & 0\end{bmatrix}\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix} \end{cases}$$</div>
           <div class="ex-step"><strong>(2) 对偶系统（5 分，\(A^*=A^T,\; B^*=C^T,\; C^*=B^T\)，换新字母）：</strong>
             $$\begin{cases} \dot{z} = \begin{bmatrix}0 & 0 & -6 \\ 1 & 0 & -11 \\ 0 & 1 & -6\end{bmatrix}z + \begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix}v \\ w = \begin{bmatrix}0 & 0 & 6\end{bmatrix}z \end{cases}$$</div>
-          <div class="ex-step"><strong>(3) 判对偶系统能观性（5 分）：</strong>算 \(Q_o^* = \begin{bmatrix}C^* \\ C^*A^* \\ C^*(A^*)^2\end{bmatrix} = \begin{bmatrix}0 & 0 & 6 \\ 0 & 6 & -36 \\ 6 & -36 & 150\end{bmatrix}\)，\(\det(Q_o^*) = -216 \neq 0 \implies\) <strong>完全能观测</strong>！（也可由原系统能控 + 对偶原理秒证！）</div>`
+          <div class="ex-step"><strong>(3) 判对偶系统能观性（5 分）：</strong>算 \(N^* = \begin{bmatrix}C^* \\ C^*A^* \\ C^*(A^*)^2\end{bmatrix} = \begin{bmatrix}0 & 0 & 6 \\ 0 & 6 & -36 \\ 6 & -36 & 150\end{bmatrix}\)，\(\det(N^*) = -216 \neq 0 \implies\) <strong>完全能观测</strong>！（也可由原系统能控 + 对偶原理秒证！）</div>`
       },
       {
         id: '25a-2',
@@ -246,17 +246,17 @@ window.PAST_EXAMS = [
           (1) 判断该系统是否能转化为能控标准型，若可以，请转化为能控标准型，若不行，请进行能控性分解。（20 分）<br/>
           (2) 判断该系统是否能进行极点配置，若可以，请配置极点为 \(-2,\; -1\pm j\)。（20 分）`,
         answer: String.raw`
-          <div class="ex-step"><strong>(1) 能控性判别与化能控标准型（20 分）：</strong><br/>
-            ① 算 \(Q_c = \begin{bmatrix}b & Ab & A^2 b\end{bmatrix} = \begin{bmatrix}0 & 1 & -3 \\ 1 & -3 & 7 \\ 0 & 1 & -7\end{bmatrix}\)，按第 1 列展开 \(\det(Q_c) = 4 \neq 0 \implies\) 完全能控，<strong>可以化为能控标准型</strong>。<br/>
-            ② 解 \(q_1^T Q_c = [0, 0, 1]\) 得 \(q_1^T = \begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4}\end{bmatrix}\)，递推叠出 \(P\)（声明 \(z = Px\)）及 \(T = P^{-1}\)：
-            $$P = \begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4} \\[3pt] \frac{1}{4} & 0 & \frac{3}{4} \\[3pt] -\frac{3}{4} & 1 & -\frac{9}{4}\end{bmatrix},\qquad T = P^{-1} = \begin{bmatrix}3 & 1 & 0 \\ 0 & 3 & 1 \\ -1 & 1 & 0\end{bmatrix}$$
-            ③ 原特征多项式 \(\det(sI-A)=(s+3)(s^2+3s+2)=s^3+6s^2+11s+6\)；\(\bar{C}=CT=\begin{bmatrix}-1 & 1 & 0\end{bmatrix}\)：
-            $$\begin{cases} \dot{z} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6\end{bmatrix}z + \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}-1 & 1 & 0\end{bmatrix}z \end{cases}$$</div>
+          <div class="ex-step"><strong>(1) 能控性判别与化能控 I 型（20 分，统一 PPT 变换 \(x = T_{C1}\bar{x}\)）：</strong><br/>
+            ① 算 \(M = \begin{bmatrix}b & Ab & A^2 b\end{bmatrix} = \begin{bmatrix}0 & 1 & -3 \\ 1 & -3 & 7 \\ 0 & 1 & -7\end{bmatrix}\)，按第 1 列展开 \(\det(M) = 4 \neq 0 \implies\) 完全能控，<strong>可以化为能控标准型</strong>。<br/>
+            ② 解 \(q_1^T M = [0, 0, 1]\) 得 \(q_1^T = \begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4}\end{bmatrix}\)，递推叠出 \(T_{C1}^{-1}\)（并求逆或直接用 PPT 公式得 \(T_{C1}\)）：
+            $$T_{C1}^{-1} = \begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4} \\[3pt] \frac{1}{4} & 0 & \frac{3}{4} \\[3pt] -\frac{3}{4} & 1 & -\frac{9}{4}\end{bmatrix},\qquad T_{C1} = \begin{bmatrix}3 & 1 & 0 \\ 0 & 3 & 1 \\ -1 & 1 & 0\end{bmatrix}$$
+            ③ 原特征多项式 \(\det(sI-A)=(s+3)(s^2+3s+2)=s^3+6s^2+11s+6\)；\(\bar{C}=CT_{C1}=\begin{bmatrix}-1 & 1 & 0\end{bmatrix}\)：
+            $$\begin{cases} \dot{\bar{x}} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6\end{bmatrix}\bar{x} + \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}-1 & 1 & 0\end{bmatrix}\bar{x} \end{cases}$$</div>
           <div class="ex-step"><strong>(2) 极点配置（20 分，复用第 1 问 10 秒秒杀！）：</strong><br/>
             ① 因第 (1) 问已证系统完全能控，故<strong>可以任意配置极点</strong>。<br/>
-            ② 显式声明取标准负反馈 <strong>\(u = -Kx\)</strong>；期望多项式 \(\alpha^*(s) = (s+2)[(s+1)^2+1] = s^3 + 4s^2 + 6s + 4\)。<br/>
-            ③ 标准型下 \(\bar{K} = [4-6,\; 6-11,\; 4-6] = [-2,\; -5,\; -2]\)，换回原坐标系：
-            $$K = \bar{K}P = \begin{bmatrix}-2 & -5 & -2\end{bmatrix}\begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4} \\[3pt] \frac{1}{4} & 0 & \frac{3}{4} \\[3pt] -\frac{3}{4} & 1 & -\frac{9}{4}\end{bmatrix} = \begin{bmatrix}-\frac{1}{4} & -2 & \frac{5}{4}\end{bmatrix}$$
+            ② 显式声明取标准负反馈 <strong>\(u = -Kx\)</strong>；期望多项式 \(f(\lambda^*) = (\lambda+2)[(\lambda+1)^2+1] = \lambda^3 + 4\lambda^2 + 6\lambda + 4\)。<br/>
+            ③ 标准型下 \(\bar{K} = [4-6,\; 6-11,\; 4-6] = [-2,\; -5,\; -2]\)，由 \(\bar{x}=T_{C1}^{-1}x\) 换回原坐标系：
+            $$K = \bar{K}T_{C1}^{-1} = \begin{bmatrix}-2 & -5 & -2\end{bmatrix}\begin{bmatrix}\frac{1}{4} & 0 & -\frac{1}{4} \\[3pt] \frac{1}{4} & 0 & \frac{3}{4} \\[3pt] -\frac{3}{4} & 1 & -\frac{9}{4}\end{bmatrix} = \begin{bmatrix}-\frac{1}{4} & -2 & \frac{5}{4}\end{bmatrix}$$
             <em>（验闭环迹 \(0+(-1)+(-3)=-4\) 匹配；若写 \(u=+Kx\) 则 \(K=[\frac{1}{4}, 2, -\frac{5}{4}]\)。）</em></div>`
       }
     ]
@@ -278,8 +278,9 @@ window.PAST_EXAMS = [
         prompt: String.raw`弹簧-质量-阻尼器系统安装在不计质量的小车上，\(u, y\) 分别为小车与质量体 \(m\) 的对地位移（弹簧系数 \(k\)、阻尼系数 \(b\)，忽略摩擦）。建立 \(u\) 为输入、\(y\) 为输出的状态空间模型。`,
         answer: String.raw`
           <div class="ex-step">1. 牛顿第二定律：\(m\ddot{y} = k(u-y) + b(\dot{u}-\dot{y}) \implies \ddot{y} + \frac{b}{m}\dot{y} + \frac{k}{m}y = \frac{b}{m}\dot{u} + \frac{k}{m}u\)（5 分）。</div>
-          <div class="ex-step">2. 设 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} - \frac{b}{m}u \end{cases}\) 消去 \(\dot{u}\)（5 分），整理得（5 分）：
-            $$\begin{cases} \begin{bmatrix}\dot{x}_1 \\ \dot{x}_2\end{bmatrix} = \begin{bmatrix}0 & 1 \\ -\frac{k}{m} & -\frac{b}{m}\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} + \begin{bmatrix}\frac{b}{m} \\[4pt] \frac{k}{m} - \frac{b^2}{m^2}\end{bmatrix}u \\ y = \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} \end{cases}$$</div>`
+          <div class="ex-step">2. <strong>写法 A（消 \(\dot{u}\) 法，\(x_1=y\)）：</strong>把 \(\frac{b}{m}\dot{u}\) 移到左边合并，设 \(\begin{cases} x_1 = y \\ x_2 = \dot{y} - \frac{b}{m}u \end{cases}\)（5 分），整理得（5 分）：
+            $$\begin{cases} \begin{bmatrix}\dot{x}_1 \\ \dot{x}_2\end{bmatrix} = \begin{bmatrix}0 & 1 \\ -\frac{k}{m} & -\frac{b}{m}\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} + \begin{bmatrix}\frac{b}{m} \\[4pt] \frac{k}{m} - \frac{b^2}{m^2}\end{bmatrix}u \\ y = \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}x_1 \\ x_2\end{bmatrix} \end{cases}$$
+            <em>（<strong>写法 B（能控标准型，同样满分）：</strong>引中间变量 \(z\) 令 \(x_1=z,\, x_2=\dot{z}\)，得 \(B=[0, 1]^T,\, C=[\frac{k}{m}, \frac{b}{m}]\)！）</em></div>`
       },
       {
         id: '22a-3', num: '一.3', pts: 20, tag: '2 阶 LTI 运动行为 x(t) 与 y(t)',
@@ -306,9 +307,9 @@ window.PAST_EXAMS = [
         id: '22a-5', num: '二.2', pts: 15, tag: '能控性判别 + 化能控标准型',
         prompt: String.raw`判断下面系统的能控性，若系统完全能控，化为能控标准型，否则按能控性分解：$$A = \begin{bmatrix}1 & -2 \\ 3 & 4\end{bmatrix},\quad b = \begin{bmatrix}1 \\ 1\end{bmatrix},\quad C = \begin{bmatrix}-1 & 1\end{bmatrix}$$`,
         answer: String.raw`
-          <div class="ex-step">1. \(Q_c = \begin{bmatrix}1 & -1 \\ 1 & 7\end{bmatrix}\)，\(\det(Q_c)=8\neq 0 \implies\) 完全能控。</div>
-          <div class="ex-step">2. \(q_1^T = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8}\end{bmatrix}\)，声明 \(z=Px\) 得 \(P=\begin{bmatrix}-\frac{1}{8} & \frac{1}{8} \\[3pt] \frac{1}{4} & \frac{3}{4}\end{bmatrix},\; T=P^{-1}=\begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix}\)。</div>
-          <div class="ex-step">3. 能控标准型：$$\begin{cases} \dot{z} = \begin{bmatrix}0 & 1 \\ -10 & 5\end{bmatrix}z + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}8 & 0\end{bmatrix}z \end{cases}$$</div>`
+          <div class="ex-step">1. \(M = \begin{bmatrix}1 & -1 \\ 1 & 7\end{bmatrix}\)，\(\det(M)=8\neq 0 \implies\) 完全能控。</div>
+          <div class="ex-step">2. \(q_1^T = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8}\end{bmatrix}\)，按 PPT 统一变换 \(x=T_{C1}\bar{x}\) 得 \(T_{C1}^{-1}=\begin{bmatrix}-\frac{1}{8} & \frac{1}{8} \\[3pt] \frac{1}{4} & \frac{3}{4}\end{bmatrix},\; T_{C1}=\begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix}\)。</div>
+          <div class="ex-step">3. 能控 I 型：$$\begin{cases} \dot{\bar{x}} = \begin{bmatrix}0 & 1 \\ -10 & 5\end{bmatrix}\bar{x} + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}8 & 0\end{bmatrix}\bar{x} \end{cases}$$</div>`
       },
       {
         id: '22a-6', num: '二.3', pts: 17, tag: '非线性多平衡点 + 第一法',
@@ -323,8 +324,8 @@ window.PAST_EXAMS = [
         id: '22a-7', num: '第三大题', pts: 15, tag: '极点配置（⚠️ 正号 u = Kx！）',
         prompt: String.raw`给定系统 \(\dot{x} = \begin{bmatrix}1 & 2 \\ 3 & 1\end{bmatrix}x + \begin{bmatrix}1 \\ 0\end{bmatrix}u\)，利用状态反馈控制 <strong>\(u = Kx\)</strong> 使期望极点配置在 \(-2 \pm j\) 处，求增益 \(K\)。`,
         answer: String.raw`
-          <div class="ex-step">1. \(Q_c=\begin{bmatrix}1&1\\0&3\end{bmatrix},\; \det(Q_c)=3\neq 0 \implies\) 完全能控（3 分）；期望 \(\alpha^*(s) = s^2 + 4s + 5\)（3 分）。</div>
-          <div class="ex-step">2. 注意正号 \(A_c = A + BK = \begin{bmatrix}1+k_1 & 2+k_2 \\ 3 & 1\end{bmatrix}\)，\(\det(sI-A_c) = s^2 - (2+k_1)s + (k_1 - 3k_2 - 5)\)；对比系数解得（9 分）：$$K = \begin{bmatrix}-6 & -\frac{16}{3}\end{bmatrix}$$</div>`
+          <div class="ex-step">1. \(M=\begin{bmatrix}1&1\\0&3\end{bmatrix},\; \det(M)=3\neq 0 \implies\) 完全能控（3 分）；期望 \(f(\lambda^*) = \lambda^2 + 4\lambda + 5\)（3 分）。</div>
+          <div class="ex-step">2. 注意正号 \(A_c = A + BK = \begin{bmatrix}1+k_1 & 2+k_2 \\ 3 & 1\end{bmatrix}\)，\(\det(\lambda I-A_c) = \lambda^2 - (2+k_1)\lambda + (k_1 - 3k_2 - 5)\)；对比系数解得（9 分）：$$K = \begin{bmatrix}-6 & -\frac{16}{3}\end{bmatrix}$$</div>`
       }
     ]
   },
@@ -364,15 +365,15 @@ window.PAST_EXAMS = [
         answer: String.raw`
           <div class="ex-step"><strong>(1) 不能观测：</strong>同一特征值 \(\lambda=6\) 含 3 个约当块，首列 \(c_1=0, c_3=2, c_4=1\) 含零列且线性相关。</div>
           <div class="ex-step"><strong>(2) 完全能观测：</strong>两块对应<strong>互异特征值</strong> \(\lambda_1=-3,\; \lambda_2=-4\)，首列 \(\begin{bmatrix}1\\2\end{bmatrix}\neq 0\)、\(\begin{bmatrix}2\\4\end{bmatrix}\neq 0\)，无需彼此线性无关！</div>
-          <div class="ex-step"><strong>(3) 完全能观测：</strong>\(Q_o = \begin{bmatrix}C \\ CA\end{bmatrix} = \begin{bmatrix}1 & 1 \\ 0 & 3\end{bmatrix}\)，\(\det(Q_o) = 3 \neq 0\)。</div>`
+          <div class="ex-step"><strong>(3) 完全能观测：</strong>\(N = \begin{bmatrix}C \\ CA\end{bmatrix} = \begin{bmatrix}1 & 1 \\ 0 & 3\end{bmatrix}\)，\(\det(N) = 3 \neq 0\)。</div>`
       },
       {
-        id: '22b-5', num: '二.2', pts: 15, tag: '3 阶系统化能控标准型',
+        id: '22b-5', num: '二.2', pts: 15, tag: '3 阶系统化能控 I 型',
         prompt: String.raw`求系统 \(\begin{cases} \dot{x} = \begin{bmatrix}1 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0\end{bmatrix}x + \begin{bmatrix}0 \\ 1 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}1 & 1 & 0\end{bmatrix}x \end{cases}\) 的能控标准型。`,
         answer: String.raw`
-          <div class="ex-step">1. \(Q_c=\begin{bmatrix}0&1&1\\1&1&1\\1&0&1\end{bmatrix},\; \det(Q_c)=-1\neq 0 \implies\) 完全能控；解 \(q_1^T Q_c=[0,0,1]\) 得 \(q_1^T=\begin{bmatrix}1 & -1 & 1\end{bmatrix}\)。</div>
-          <div class="ex-step">2. 设 \(z=Px\)：\(P=\begin{bmatrix}1&-1&1\\2&-1&1\\3&-1&2\end{bmatrix}\)，\(T=P^{-1}=\begin{bmatrix}-1&1&0\\-1&-1&1\\1&-2&1\end{bmatrix}\)；\(\det(sI-A)=s^3-2s^2+1\)；\(\bar{C}=CT=\begin{bmatrix}-2 & 0 & 1\end{bmatrix}\)：
-            $$\begin{cases} \dot{z} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -1 & 0 & 2\end{bmatrix}z + \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}-2 & 0 & 1\end{bmatrix}z \end{cases}$$</div>`
+          <div class="ex-step">1. \(M=\begin{bmatrix}0&1&1\\1&1&1\\1&0&1\end{bmatrix},\; \det(M)=-1\neq 0 \implies\) 完全能控；解 \(q_1^T M=[0,0,1]\) 得 \(q_1^T=\begin{bmatrix}1 & -1 & 1\end{bmatrix}\)。</div>
+          <div class="ex-step">2. 令 \(x=T_{C1}\bar{x}\)：\(T_{C1}^{-1}=\begin{bmatrix}1&-1&1\\2&-1&1\\3&-1&2\end{bmatrix}\)，\(T_{C1}=\begin{bmatrix}-1&1&0\\-1&-1&1\\1&-2&1\end{bmatrix}\)；\(\det(sI-A)=s^3-2s^2+1\)；\(\bar{C}=CT_{C1}=\begin{bmatrix}-2 & 0 & 1\end{bmatrix}\)：
+            $$\begin{cases} \dot{\bar{x}} = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -1 & 0 & 2\end{bmatrix}\bar{x} + \begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}-2 & 0 & 1\end{bmatrix}\bar{x} \end{cases}$$</div>`
       },
       {
         id: '22b-6', num: '二.3', pts: 15, tag: '不稳定系统双法判稳',
@@ -385,8 +386,8 @@ window.PAST_EXAMS = [
         id: '22b-7', num: '第三大题', pts: 15, tag: '3 阶稀疏阵极点配置',
         prompt: String.raw`已知 \(\dot{x} = \begin{bmatrix}0 & 1 & 0 \\ 0 & -1 & 1 \\ 0 & -1 & 10\end{bmatrix}x + \begin{bmatrix}0 \\ 0 \\ 10\end{bmatrix}u\)，设计状态反馈矩阵使闭环极点配置为 \(-10,\; -1\pm j\sqrt{2}\)。`,
         answer: String.raw`
-          <div class="ex-step">1. 验能控 \(\det(Q_c)=-1000\neq 0\)；期望 \(\alpha^*(s)=(s+10)(s^2+2s+3)=s^3+12s^2+23s+30\)。</div>
-          <div class="ex-step">2. 显式取 \(u=-Kx\)，直接按第 1 列展开 \(\det(sI-(A-BK)) = s^3+(10k_3-9)s^2+(10k_2+10k_3-9)s+10k_1\)，对比系数解得：$$K = \begin{bmatrix}3 & \frac{11}{10} & \frac{21}{10}\end{bmatrix}$$</div>`
+          <div class="ex-step">1. 验能控 \(\det(M)=-1000\neq 0\)；期望 \(f(\lambda^*)=(\lambda+10)(\lambda^2+2\lambda+3)=\lambda^3+12\lambda^2+23\lambda+30\)。</div>
+          <div class="ex-step">2. 显式取 \(u=-Kx\)，直接按第 1 列展开 \(\det(\lambda I-(A-BK)) = \lambda^3+(10k_3-9)\lambda^2+(10k_2+10k_3-9)\lambda+10k_1\)，对比系数解得：$$K = \begin{bmatrix}3 & \frac{11}{10} & \frac{21}{10}\end{bmatrix}$$</div>`
       }
     ]
   },
@@ -421,8 +422,8 @@ window.PAST_EXAMS = [
         id: 'm1-4', num: '二.1', pts: 15, tag: '不能控系统的能控性分解',
         prompt: String.raw`对 \(A=\begin{bmatrix}1&0&-1\\0&2&1\\0&0&2\end{bmatrix},\; b=\begin{bmatrix}1\\1\\0\end{bmatrix},\; C=\begin{bmatrix}1&0&1\end{bmatrix}\) 判断能控性并做能控性分解。`,
         answer: String.raw`
-          <div class="ex-step">1. \(Q_c=\begin{bmatrix}1&1&1\\1&2&4\\0&0&0\end{bmatrix}\)，\(\mathrm{rank}(Q_c)=2<3\)（不完全能控）。</div>
-          <div class="ex-step">2. 令 \(x=T\bar{x}\)，取 \(T=\begin{bmatrix}1&1&0\\1&2&0\\0&0&1\end{bmatrix},\; T^{-1}=\begin{bmatrix}2&-1&0\\-1&1&0\\0&0&1\end{bmatrix}\)，算得：
+          <div class="ex-step">1. \(M=\begin{bmatrix}1&1&1\\1&2&4\\0&0&0\end{bmatrix}\)，\(\mathrm{rank}(M)=2<3\)（不完全能控）。</div>
+          <div class="ex-step">2. 按 PPT P13 令 \(x=R_c\bar{x}\)，取 \(R_c=\begin{bmatrix}1&1&0\\1&2&0\\0&0&1\end{bmatrix},\; R_c^{-1}=\begin{bmatrix}2&-1&0\\-1&1&0\\0&0&1\end{bmatrix}\)，算得：
             $$\bar{A}=\begin{bmatrix}0&-2&-3\\1&3&2\\0&0&2\end{bmatrix},\quad \bar{b}=\begin{bmatrix}1\\0\\0\end{bmatrix},\quad \bar{C}=\begin{bmatrix}1&1&1\end{bmatrix}$$
             前 2 维为能控子系统，第 3 维 \(\dot{\bar{x}}_{\bar{c}} = 2\bar{x}_{\bar{c}}\) 为不能控子系统。</div>`
       },
@@ -446,7 +447,7 @@ window.PAST_EXAMS = [
         id: 'm1-7', num: '第三大题', pts: 15, tag: '一般 3 阶阵阿克曼极点配置',
         prompt: String.raw`对 \(\dot{x}=\begin{bmatrix}0&1&0\\0&0&1\\-1&-2&-1\end{bmatrix}x+\begin{bmatrix}0\\1\\1\end{bmatrix}u\)，设计 \(u=-Kx\) 使极点配置在 \(-2,\; -1\pm j\)。`,
         answer: String.raw`
-          <div class="ex-step">\(\det(Q_c)=-7\neq 0\)，期望 \(\alpha^*(s)=s^3+4s^2+6s+4\)，解得 \(q_1^T=\frac{1}{7}[4,-1,1]\)，递推代入阿克曼公式 \(K=q_1^T(A^3+4A^2+6A+4I)\) 得：$$K = \begin{bmatrix}2 & 2 & 1\end{bmatrix}$$</div>`
+          <div class="ex-step">\(\det(M)=-7\neq 0\)，期望 \(f^*(\lambda)=\lambda^3+4\lambda^2+6\lambda+4\)，解得 \(q_1^T=\frac{1}{7}[4,-1,1]\)，递推代入阿克曼公式 \(K=q_1^T(A^3+4A^2+6A+4I)\) 得：$$K = \begin{bmatrix}2 & 2 & 1\end{bmatrix}$$</div>`
       }
     ]
   }
