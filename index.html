@@ -1724,8 +1724,8 @@
               <div class="ex-step"><strong>第 1 步（验能控）：</strong>\(Ab = \begin{bmatrix}-1 \\ 7\end{bmatrix}\)，\(M = \begin{bmatrix}1 & -1 \\ 1 & 7\end{bmatrix}\)，\(\det(M) = 8 \neq 0 \implies\) 完全能控。</div>
               <div class="ex-step"><strong>第 2 步（求 \(M^{-1}\) 末行 \(q_1^T\) 并叠出 \(T_{C1}^{-1}\)）：</strong>\(M^{-1} = \dfrac{1}{8}\begin{bmatrix}7 & 1 \\ -1 & 1\end{bmatrix} \implies q_1^T = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8}\end{bmatrix}\)，\(q_1^T A = \begin{bmatrix}\frac{1}{4} & \frac{3}{4}\end{bmatrix}\)。声明 \(x = T_{C1}\bar{x}\)：
                 $$T_{C1}^{-1} = \begin{bmatrix}-\frac{1}{8} & \frac{1}{8} \\[4pt] \frac{1}{4} & \frac{3}{4}\end{bmatrix} \implies T_{C1} = \begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix}$$
-                <em>（也可用 PPT P11 公式免求逆验算：特征多项式 \(s^2-5s+10 \Rightarrow a_1=-5\)，\(T_{C1}=\begin{bmatrix}-1&1\\7&1\end{bmatrix}\begin{bmatrix}1&0\\-5&1\end{bmatrix}=\begin{bmatrix}-6&1\\2&1\end{bmatrix}\) ✅！）</em></div>
-              <div class="ex-step"><strong>第 3 步（写标准型 + 必算 \(\bar{C} = CT_{C1}\)）：</strong>\(\bar{C} = \begin{bmatrix}-1 & 1\end{bmatrix}\begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix} = \begin{bmatrix}8 & 0\end{bmatrix}\)：
+                <em>（<strong>路线 B 免求逆验算：</strong>2 阶特征多项式口诀 \(s^2 - \mathrm{tr}(A)s + \det(A) = s^2 - 5s + 10 \implies a_1=-5,\; a_0=10\)；注意 \([Ab,\; b]\) 左右反排，\(T_{C1}=\begin{bmatrix}-1&1\\7&1\end{bmatrix}\begin{bmatrix}1&0\\-5&1\end{bmatrix}=\begin{bmatrix}-6&1\\2&1\end{bmatrix}\) ✅！）</em></div>
+              <div class="ex-step"><strong>第 3 步（免硬算 \(\bar{A}\)，直接抄负特征多项式 + 必算 \(\bar{C} = CT_{C1}\)）：</strong>由相似变换特征多项式不变，\(\bar{A}\) 底行直接写 \([-a_0,\; -a_1] = [-10,\; 5]\)；\(\bar{C} = \begin{bmatrix}-1 & 1\end{bmatrix}\begin{bmatrix}-6 & 1 \\ 2 & 1\end{bmatrix} = \begin{bmatrix}8 & 0\end{bmatrix}\)：
                 $$\begin{cases} \dot{\bar{x}} = \begin{bmatrix}0 & 1 \\ -10 & 5\end{bmatrix}\bar{x} + \begin{bmatrix}0 \\ 1\end{bmatrix}u \\ y = \begin{bmatrix}8 & 0\end{bmatrix}\bar{x} \end{cases}$$</div>`
           },
           {
@@ -1734,21 +1734,36 @@
               <div><strong>能控分解</strong>（\(\mathrm{rank}\,M = n_1 < n\)，令 \(x=R_c\bar{x}\)，\(R_c = [M\text{ 中 }n_1\text{ 个无关列} \mid \text{补非奇异列}]\)）：<span class="cloze">\(\bar{A} = R_c^{-1}AR_c = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\; \bar{B} = R_c^{-1}B = \begin{bmatrix}B_c \\ 0\end{bmatrix}\)</span></div>
               <div style="margin-top:6px"><strong>能观分解</strong>（\(\mathrm{rank}\,N = n_1 < n\)，令 \(\bar{x}=R_o^{-1}x\)，\(R_o^{-1} = \begin{bmatrix}N\text{ 中 }n_1\text{ 个无关行} \\ \text{补非奇异行}\end{bmatrix}\)）：<span class="cloze">\(\bar{A} = R_o^{-1}AR_o = \begin{bmatrix}A_o & 0 \\ A_{21} & A_{\bar{o}}\end{bmatrix},\; \bar{C} = CR_o = \begin{bmatrix}C_o & 0\end{bmatrix}\)</span></div>
             </div>`,
-            trick: String.raw`<strong>「好学生坐前排 + 只背一套横竖对调」：</strong>能控分解把 \(M\) 的 \(n_1\) 个无关列放进 \(R_c\) 左边（前排），右边补单位列凑满可逆阵，算完后<strong>\(\bar{B}\) 下半截与 \(\bar{A}\) 左下角必定全变 \(0\)</strong>；能观分解直接“横竖翻个身”：取 \(N\) 的 \(n_1\) 个无关行叠进 \(R_o^{-1}\) 上半部分，算完后<strong>\(\bar{C}\) 右半截与 \(\bar{A}\) 右上角全变 \(0\)</strong>！`,
+            trick: String.raw`<strong>「好学生坐前排 + 4 条考场省力外挂」：</strong><br/>
+              ① <strong>怎么补列/行最省事？</strong>永远优先补含 0 最多的单位向量（\([1,0,0],[0,1,0],[0,0,1]\)），尽量凑出<strong>分块对角阵或上三角阵</strong>！<br/>
+              ② <strong>充满 0/1 的 3×3 矩阵 5 秒求逆绝招：</strong>别硬背伴随阵，把 \(Ry = x\) 拆成 3 行方程<strong>用 \(x\) 反解出 \(y\)</strong> 抄系数就行！常用 3 个秒杀式：<br/>
+              • 分块对角（右上左下全 0，井水不犯河水）：\(\begin{bmatrix}A & 0 \\ 0 & D\end{bmatrix}^{-1} = \begin{bmatrix}A^{-1} & 0 \\ 0 & D^{-1}\end{bmatrix}\)；<br/>
+              • 反分块对角（交叉换位）：\(\begin{bmatrix}0 & B \\ C & 0\end{bmatrix}^{-1} = \begin{bmatrix}0 & C^{-1} \\ B^{-1} & 0\end{bmatrix}\)；<br/>
+              • 单位上三角（仅首行非零，如 \(\begin{bmatrix}1&2&1\\0&1&0\\0&0&1\end{bmatrix}\)）：首行非对角元<strong>直接变负号</strong>即得逆！<br/>
+              ③ <strong>白送 \(\bar{b} / \bar{C}\) + 迹守恒验算：</strong>把 \(b\) 放 \(R_c\) 第 1 列 \(\implies \bar{b}=[1,0,\dots,0]^T\) 白送；把 \(C\) 放 \(R_o^{-1}\) 第 1 行 \(\implies \bar{C}=[1,0,\dots,0]\) 白送！算完 \(\bar{A}\) 必查：<strong>\(\mathrm{tr}(\bar{A}) = \mathrm{tr}(A)\)</strong>，且能控左下/能观右上必全 0！<br/>
+              ④ <strong>算完 \(\bar{A}\) 怎么一眼读子系统？</strong>按秩 \(n_1\) 在第 \(n_1\) 行/列画<strong>「十」字</strong>：<strong>左上角</strong> = 好（能控/能观，前 \(n_1\) 维），<strong>右下角</strong> = 坏（不能控/不能观，后 \(n-n_1\) 维）！（若题只问“能否镇定”不要求分解矩阵，直接用 PBH 3 秒搞定！）`,
             derive: String.raw`
-              <div class="dv-step"><strong>【详细推导（为什么变换后左下块与 \(\bar{B}\) 下半部分必然全为 \(0\)？）】</strong></div>
-              <div class="dv-step"><strong>第 1 步：</strong>当 \(\mathrm{rank}(M) = n_1 < n\) 时，从 \(M\) 选 \(n_1\) 个线性无关列组成 \(R_1\)，再补齐 \(n-n_1\) 列 \(R_2\) 拼成可逆阵 \(R_c = [R_1 \;\; R_2]\)。</div>
-              <div class="dv-step"><strong>第 2 步（\(A\)-不变子空间）：</strong>由凯莱-哈密顿定理，\(M\) 的任意列左乘 \(A\) 仍被 \(R_1\) 线性表出，即 \(AR_1 = R_1 A_c + R_2\cdot 0\)；且 \(B\) 本身在 \(M\) 里，故 \(B = R_1 B_c + R_2\cdot 0\)。</div>
-              <div class="dv-step"><strong>第 3 步（合写左乘 \(R_c^{-1}\)）：</strong>
-                $$A\begin{bmatrix}R_1 & R_2\end{bmatrix} = \begin{bmatrix}R_1 & R_2\end{bmatrix}\begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\quad B = \begin{bmatrix}R_1 & R_2\end{bmatrix}\begin{bmatrix}B_c \\ 0\end{bmatrix} \implies R_c^{-1}AR_c = \begin{bmatrix}A_c & A_{12} \\ 0 & A_{\bar{c}}\end{bmatrix},\quad R_c^{-1}B = \begin{bmatrix}B_c \\ 0\end{bmatrix}$$</div>`,
+              <div class="dv-step"><strong>【1. 为什么能控拼 \(R_c\)（按列）、能观拼 \(R_o^{-1}\)（按行）？】</strong><br/>
+                • 能控阵 \(M\) 是竖条横拼，其列代表“油门推得动的方向”，所以把 \(n_1\) 个无关列放进 \(R_c\) 左边（\(x=R_c\bar{x}\)）；<br/>
+                • 能观阵 \(N\) 是横条竖叠，其行直接是“传感器看得见的量（\(Cx=y,\; CAx=\dot{y}\)）”，直接拿它们当新状态 \(\bar{x} = R_o^{-1}x\) 的前 \(n_1\) 行！</div>
+              <div class="dv-step"><strong>【2. 为什么变换后能控左下块 / 能观右上块必然全为 \(0\)？】</strong>以能控为例，\(R_c = [R_1 \;\; R_2]\)（\(R_1\) 为 \(M\) 的 \(n_1\) 个无关列）。由凯莱-哈密顿定理，\(R_1\) 左乘 \(A\) 仍被 \(R_1\) 线性表出，故 \(AR_1 = R_1 A_c + R_2\cdot 0\)，且 \(B = R_1 B_c + R_2\cdot 0\)。合写后左乘 \(R_c^{-1}\) 立刻得到 \(\bar{A}\) 左下块与 \(\bar{B}\) 下半截全为 \(0\)！</div>
+              <div class="dv-step"><strong>【3. 为什么“反解方程组”能 5 秒秒杀 0/1 矩阵求逆？】</strong><br/>
+                • 分块对角：\(\begin{bmatrix}A & 0 \\ 0 & D\end{bmatrix}\begin{bmatrix}A^{-1} & 0 \\ 0 & D^{-1}\end{bmatrix} = \begin{bmatrix}I_1 & 0 \\ 0 & I_2\end{bmatrix} = I\)；<br/>
+                • 反分块对角：\(\begin{bmatrix}0 & B \\ C & 0\end{bmatrix}\begin{bmatrix}0 & C^{-1} \\ B^{-1} & 0\end{bmatrix} = \begin{bmatrix}BB^{-1} & 0 \\ 0 & CC^{-1}\end{bmatrix} = I\)（左行乘右列时右上 \(B\) 乘左下、左下 \(C\) 乘右上，所以必须交叉换位！）；<br/>
+                • 单位上三角：设 \(y_1+2y_2+y_3=x_1,\; y_2=x_2,\; y_3=x_3\)，移项反解即 \(y_1=x_1-2x_2-x_3\)（仅首行变负号）！</div>`,
             example: String.raw`
-              <div class="ex-step"><strong>【3 阶不能控系统完整分解例题（PPT P13）】</strong>已知 \(A=\begin{bmatrix}1&0&-1\\0&2&1\\0&0&2\end{bmatrix},\; b=\begin{bmatrix}1\\1\\0\end{bmatrix},\; C=\begin{bmatrix}1&0&1\end{bmatrix}\)，进行能控性分解。</div>
-              <div class="ex-step"><strong>第 1 步（求秩 \(n_1\)）：</strong>\(M = \begin{bmatrix}1&1&1\\1&2&4\\0&0&0\end{bmatrix}\)，第 3 行全 0，\(\mathrm{rank}(M) = 2 < 3\)（不完全能控）。</div>
-              <div class="ex-step"><strong>第 2 步（拼 \(R_c\) 并求 \(R_c^{-1}\)）：</strong>取 \(b, Ab\) 补 \(e_3=[0,0,1]^T\)（令 \(x = R_c\bar{x}\)）：
-                $$R_c = \begin{bmatrix}1&1&0\\1&2&0\\0&0&1\end{bmatrix} \implies R_c^{-1} = \begin{bmatrix}2&-1&0\\-1&1&0\\0&0&1\end{bmatrix}$$</div>
-              <div class="ex-step"><strong>第 3 步（算出分解结果）：</strong>
-                $$\bar{A} = R_c^{-1}AR_c = \begin{bmatrix}0 & -2 & -3 \\ 1 & 3 & 2 \\ 0 & 0 & 2\end{bmatrix},\quad \bar{b} = R_c^{-1}b = \begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix},\quad \bar{C} = CR_c = \begin{bmatrix}1 & 1 & 1\end{bmatrix}$$
-                前 2 维 \(\bar{x}_c\) 为能控子系统，第 3 维 \(\dot{\bar{x}}_{\bar{c}} = 2\bar{x}_{\bar{c}}\) 为不能控子系统 ✅！</div>`
+              <div class="ex-step"><strong>【例 1：3 阶能控性分解（PPT P13 · 分块求逆 + 画十字读子系统）】</strong>已知 \(A=\begin{bmatrix}1&0&-1\\0&2&1\\0&0&2\end{bmatrix},\; b=\begin{bmatrix}1\\1\\0\end{bmatrix},\; C=\begin{bmatrix}1&0&1\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>第 1 步（求秩 \(n_1\)）：</strong>\(M = \begin{bmatrix}1&1&1\\1&2&4\\0&0&0\end{bmatrix}\)，第 3 行全 0，\(\mathrm{rank}(M) = n_1 = 2 < 3\)。</div>
+              <div class="ex-step"><strong>第 2 步（补 \(e_3\) 凑分块对角阵，1 秒求逆）：</strong>令 \(x = R_c\bar{x}\)，右下角 \(1\) 不动，只对左上 \(2\times 2\) 求逆：
+                $$R_c = \left[\begin{array}{cc|c}1&1&0\\1&2&0\\\hline 0&0&1\end{array}\right] \implies R_c^{-1} = \left[\begin{array}{cc|c}2&-1&0\\-1&1&0\\\hline 0&0&1\end{array}\right]$$</div>
+              <div class="ex-step"><strong>第 3 步（算出结果 + 按 \(n_1=2\) 画「十」字读子系统）：</strong>
+                $$\bar{A} = R_c^{-1}AR_c = \left[\begin{array}{cc|c}0 & -2 & -3 \\ 1 & 3 & 2 \\ \hline 0 & 0 & 2\end{array}\right],\quad \bar{b} = \left[\begin{array}{c}1 \\ 0 \\ \hline 0\end{array}\right]\;\text{（白送！）},\quad \bar{C} = CR_c = \begin{bmatrix}1 & 1 & 1\end{bmatrix}$$
+                • <strong>左上角（前 2 维 \(\bar{x}_1,\bar{x}_2\)）：</strong>能控子系统 \(A_c=\begin{bmatrix}0&-2\\1&3\end{bmatrix}\)，能控极点 \(1, 2\)；<br/>
+                • <strong>右下角（第 3 维 \(\bar{x}_3\)）：</strong>不能控子系统 \(\dot{\bar{x}}_3 = 2\bar{x}_3\)（迹验算：原 \(\mathrm{tr}=5\)，\(5-3=2\) ✅；因 \(2>0\) 不可镇定！）。</div>
+              <div class="ex-step"><strong>【例 2：2 阶能观性分解（补单位行凑上三角 + 画十字读子系统）】</strong>已知 \(A=\begin{bmatrix}1&2\\2&1\end{bmatrix},\; C=\begin{bmatrix}1&1\end{bmatrix}\)。<br/>
+                ① \(N = \begin{bmatrix}1 & 1 \\ 3 & 3\end{bmatrix}\)，\(\mathrm{rank}(N) = n_1 = 1 < 2\)；<br/>
+                ② 取 \(C=[1,1]\) 放首行，补单位行 \([0,1]\) 凑上三角阵（1 秒求逆）：\(R_o^{-1} = \begin{bmatrix}1 & 1 \\ 0 & 1\end{bmatrix} \implies R_o = \begin{bmatrix}1 & -1 \\ 0 & 1\end{bmatrix}\)；<br/>
+                ③ 算得 \(\bar{A} = R_o^{-1}AR_o = \left[\begin{array}{c|c}3 & 0 \\ \hline 2 & -1\end{array}\right]\)，\(\bar{C} = \begin{bmatrix}1 & 0\end{bmatrix}\)（白送！）。按 \(n_1=1\) 画十字：<strong>左上角</strong> \(A_o=[3]\) 为能观子系统，<strong>右下角</strong> \(A_{\bar{o}}=[-1]\) 为不能观子系统（迹 \(3+(-1)=2=\mathrm{tr}(A)\) ✅）！</div>`
           },
           {
             label: '5. 能控 I/II 型 & 能观 I/II 型四套变换阵（PPT P11–12）',
