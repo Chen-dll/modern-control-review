@@ -325,12 +325,12 @@
       background: var(--surface); border: 1px dashed var(--teal);
     }
 
-    /* 公式条目 */
+    /* 公式条目：顶部标题+按钮占一行，下方公式/表格 100% 满宽展开 */
     .formula-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
     .formula-row:last-child { border-bottom: none; padding-bottom: 4px; }
-    .formula-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .formula-label { font-size: 12.5px; font-weight: 700; color: var(--muted); min-width: 175px; padding-top: 3px; }
-    .formula-body { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.95; }
+    .formula-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .formula-label { font-size: 13.5px; font-weight: 800; color: var(--primary); line-height: 1.45; }
+    .formula-body { width: 100%; font-size: 14.5px; line-height: 1.95; }
     .trick-box {
       margin-top: 8px; padding: 9px 13px; border-radius: 10px;
       background: var(--purple-soft); border: 1px solid var(--border);
@@ -1770,24 +1770,24 @@
             html: String.raw`<div style="line-height:2.0">
               <div style="margin-bottom:6px"><strong>全站统一变换 \(x = T\bar{x}\)（\(\bar{A}=T^{-1}AT,\; \bar{b}=T^{-1}b,\; \bar{C}=CT\)），根本不用背大三角阵，只看下面一张 \(2\times 2\) 镜子表：</strong></div>
               <div style="overflow-x:auto">
-                <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.75;margin:4px 0">
+                <table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.8;margin:4px 0">
                   <thead>
                     <tr style="background:var(--primary-soft)">
-                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left">类型</th>
-                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left"><strong>Ⅰ 型（像横着的“一”：系数横躺底行）</strong></th>
-                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left"><strong>Ⅱ 型（像两根竖杠 ‖：系数竖站右列）</strong></th>
+                      <th style="border:1px solid var(--border);padding:8px 10px;text-align:center;white-space:nowrap;width:72px">类型</th>
+                      <th style="border:1px solid var(--border);padding:8px 12px;text-align:left"><strong>Ⅰ 型（像横着的“一”：系数横躺底行）</strong></th>
+                      <th style="border:1px solid var(--border);padding:8px 12px;text-align:left"><strong>Ⅱ 型（像两根竖杠 ‖：系数竖站右列）</strong></th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><strong>能控</strong></td>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">抽 \(M^{-1}\) <strong>末行</strong> \(q_1^T\) 往下叠得 \(T_{C1}^{-1}\)</span><br/>\(\bar{b}=[0,\dots,0,\mathbf{1}]^T\)（<strong>最常考！配极点配置</strong>）</td>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">\(T_{C2} = M\) <strong>直接白拿！</strong></span><br/>\(\bar{b}=[\mathbf{1},0,\dots,0]^T\)</td>
+                      <td style="border:1px solid var(--border);padding:8px 10px;text-align:center;white-space:nowrap"><strong>能控</strong></td>
+                      <td style="border:1px solid var(--border);padding:8px 12px"><span class="cloze">抽 \(M^{-1}\) <strong>末行</strong> \(q_1^T\) 往下叠得 \(T_{C1}^{-1}\)</span><br/>\(\bar{b}=[0,\dots,0,\mathbf{1}]^T\)（<strong>最常考！配极点配置</strong>）</td>
+                      <td style="border:1px solid var(--border);padding:8px 12px"><span class="cloze">\(T_{C2} = M\) <strong>直接白拿！</strong></span><br/>\(\bar{b}=[\mathbf{1},0,\dots,0]^T\)</td>
                     </tr>
                     <tr>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><strong>能观</strong></td>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">\(T_{o1}^{-1} = N\) <strong>直接白拿！</strong></span><br/>\(\bar{C}=[\mathbf{1},0,\dots,0]\)</td>
-                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">抽 \(N^{-1}\) <strong>末列</strong> \(p_1\) 往右排得 \(T_{o2}\)</span><br/>\(\bar{C}=[0,\dots,0,\mathbf{1}]\)</td>
+                      <td style="border:1px solid var(--border);padding:8px 10px;text-align:center;white-space:nowrap"><strong>能观</strong></td>
+                      <td style="border:1px solid var(--border);padding:8px 12px"><span class="cloze">\(T_{o1}^{-1} = N\) <strong>直接白拿！</strong></span><br/>\(\bar{C}=[\mathbf{1},0,\dots,0]\)</td>
+                      <td style="border:1px solid var(--border);padding:8px 12px"><span class="cloze">抽 \(N^{-1}\) <strong>末列</strong> \(p_1\) 往右排得 \(T_{o2}\)</span><br/>\(\bar{C}=[0,\dots,0,\mathbf{1}]\)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2653,12 +2653,12 @@
               <div class="formula-row">
                 <div class="formula-head">
                   <div class="formula-label">${it.label}</div>
-                  <div class="formula-body scroll-x">${it.html}</div>
                   <div class="btn-group">
                     <button data-dt="${m.id}-${i}" class="btn btn-sm btn-outline-primary dt-btn">详细推导 ▼</button>
                     <button data-ex="${m.id}-${i}" class="btn btn-sm btn-secondary ex-btn">完整例题 ▼</button>
                   </div>
                 </div>
+                <div class="formula-body scroll-x">${it.html}</div>
                 <div class="trick-box ${state.showTricks ? '' : 'hidden'}"><span class="tk-tag">🧠 记忆小技巧：</span>${it.trick}</div>
                 <div id="dt-${m.id}-${i}" class="derive-box scroll-x hidden">${it.derive}</div>
                 <div id="ex-${m.id}-${i}" class="example-box scroll-x hidden">${it.example}</div>
