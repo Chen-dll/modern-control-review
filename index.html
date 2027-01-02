@@ -1766,33 +1766,48 @@
                 ③ 算得 \(\bar{A} = R_o^{-1}AR_o = \left[\begin{array}{c|c}3 & 0 \\ \hline 2 & -1\end{array}\right]\)，\(\bar{C} = \begin{bmatrix}1 & 0\end{bmatrix}\)（白送！）。按 \(n_1=1\) 画十字：<strong>左上角</strong> \(A_o=[3]\) 为能观子系统，<strong>右下角</strong> \(A_{\bar{o}}=[-1]\) 为不能观子系统（迹 \(3+(-1)=2=\mathrm{tr}(A)\) ✅）！</div>`
           },
           {
-            label: '5. 能控 I/II 型 & 能观 I/II 型四套变换阵（PPT P11–12）',
-            html: String.raw`<div style="line-height:2.1">
-              <div><strong>前提：</strong>先求原系统特征多项式 \(\det(sI - A) = s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0\)，全站统一变换 \(x = T\bar{x}\)（\(\bar{A}=T^{-1}AT,\; \bar{b}=T^{-1}b,\; \bar{C}=CT\)）：</div>
-              <div style="margin-top:6px"><strong>① 能控 I 型</strong>（\(\bar{A}\) 底行 \([-a_0,\dots,-a_{n-1}]\)，\(\bar{b}=[0,\dots,0,1]^T\)）：
-                <div class="cloze" style="display:block;margin-top:4px">$$T_{C1} = \begin{bmatrix} A^{n-1}b & A^{n-2}b & \cdots & b \end{bmatrix}\begin{bmatrix} 1 & 0 & \cdots & 0 \\ a_{n-1} & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ a_1 & a_2 & \cdots & 1 \end{bmatrix}$$</div>
+            label: '5. 能控 Ⅰ/Ⅱ 型 & 能观 Ⅰ/Ⅱ 型 · 2×2 镜子表（PPT P11–12，砍掉 90% 记忆量！）',
+            html: String.raw`<div style="line-height:2.0">
+              <div style="margin-bottom:6px"><strong>全站统一变换 \(x = T\bar{x}\)（\(\bar{A}=T^{-1}AT,\; \bar{b}=T^{-1}b,\; \bar{C}=CT\)），根本不用背大三角阵，只看下面一张 \(2\times 2\) 镜子表：</strong></div>
+              <div style="overflow-x:auto">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.75;margin:4px 0">
+                  <thead>
+                    <tr style="background:var(--primary-soft)">
+                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left">类型</th>
+                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left"><strong>Ⅰ 型（像横着的“一”：系数横躺底行）</strong></th>
+                      <th style="border:1px solid var(--border);padding:7px 8px;text-align:left"><strong>Ⅱ 型（像两根竖杠 ‖：系数竖站右列）</strong></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><strong>能控</strong></td>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">抽 \(M^{-1}\) <strong>末行</strong> \(q_1^T\) 往下叠得 \(T_{C1}^{-1}\)</span><br/>\(\bar{b}=[0,\dots,0,\mathbf{1}]^T\)（<strong>最常考！配极点配置</strong>）</td>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">\(T_{C2} = M\) <strong>直接白拿！</strong></span><br/>\(\bar{b}=[\mathbf{1},0,\dots,0]^T\)</td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><strong>能观</strong></td>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">\(T_{o1}^{-1} = N\) <strong>直接白拿！</strong></span><br/>\(\bar{C}=[\mathbf{1},0,\dots,0]\)</td>
+                      <td style="border:1px solid var(--border);padding:7px 8px"><span class="cloze">抽 \(N^{-1}\) <strong>末列</strong> \(p_1\) 往右排得 \(T_{o2}\)</span><br/>\(\bar{C}=[0,\dots,0,\mathbf{1}]\)</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-              <div style="margin-top:6px"><strong>② 能控 II 型</strong>（\(\bar{A}\) 最右列 \([-a_0,\dots,-a_{n-1}]^T\)，\(\bar{b}=[1,0,\dots,0]^T\)）：
-                <span class="cloze">\(T_{C2} = M = \begin{bmatrix} b & Ab & \cdots & A^{n-1}b \end{bmatrix}\)</span>（最偷懒，直接拿能控阵！）
-              </div>
-              <div style="margin-top:6px"><strong>③ 能观 I 型</strong>（\(\bar{A}\) 底行 \([-a_0,\dots,-a_{n-1}]\)，\(\bar{C}=[1,0,\dots,0]\)）：
-                <span class="cloze">\(T_{o1}^{-1} = N = \begin{bmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{bmatrix}\)</span>（最偷懒，直接拿能观阵！）
-              </div>
-              <div style="margin-top:6px"><strong>④ 能观 II 型</strong>（\(\bar{A}\) 最右列 \([-a_0,\dots,-a_{n-1}]^T\)，\(\bar{C}=[0,\dots,0,1]\)）：
-                <div class="cloze" style="display:block;margin-top:4px">$$T_{o2}^{-1} = \begin{bmatrix} 1 & a_{n-1} & \cdots & a_1 \\ 0 & 1 & \cdots & a_2 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \end{bmatrix}\begin{bmatrix} CA^{n-1} \\ \vdots \\ CA \\ C \end{bmatrix}$$</div>
-              </div>
+              <div class="text-xs muted" style="margin-top:4px"><em>注：PPT P11–12 中的下/上三角免求逆公式 \(T_{C1},\; T_{o2}^{-1}\) 已收纳在右侧「详细推导」里作为选修外挂，不用死背！</em></div>
             </div>`,
-            trick: String.raw`<strong>「4 变 2 + 免求逆偷懒绝招」：</strong>① <strong>最省事的 II/I 对子</strong>：能控 II 型直接拿 \(T_{C2} = M\)，能观 I 型直接拿 \(T_{o1}^{-1} = N\)，连特征多项式都不用配三角阵！② <strong>能控 I 型免求逆外挂</strong>：\(T_{C1}\) 其实就是第 3 条里的变换阵，优点是<strong>不用求 \(M^{-1}\) 就能直接乘出 \(T_{C1}\) 和 \(\bar{C} = CT_{C1}\)</strong>！③ <strong>能观 II 型别重背</strong>：把能控 I 型的公式整体<strong>转置翻个身</strong>就是 \(T_{o2}^{-1}\)（若用种子向量法，对偶取 \(N^{-1}\) 的<strong>末列</strong>，绝不是首列！）！`,
+            trick: String.raw`<strong>2 步彻底分清 Ⅰ 型 / Ⅱ 型，再也不混！</strong><br/>
+              ① <strong>看字形分 Ⅰ / Ⅱ：</strong><strong>Ⅰ 型</strong>像汉字<strong>「一」（横着）</strong> \(\implies \bar{A}\) 负特征系数<strong>横躺底行</strong>（右上斜线全 1）；<strong>Ⅱ 型</strong>像<strong>「‖」（两根竖杠）</strong> \(\implies \bar{A}\) 负特征系数<strong>竖站最右列</strong>（左下斜线全 1）！<br/>
+              ② <strong>看“白拿”还是“抽末”分 1 在头还是尾：</strong><br/>
+              • <strong>直接白拿 \(M / N\)</strong>（能控 Ⅱ、能观 Ⅰ）：\(b\) 在第 1 列 / \(C\) 在第 1 行 \(\implies\) <strong>1 在第 1 位</strong>（\([1,0,\dots,0]\)，和前面分解“白送 \(\bar{b}/\bar{C}\)”同一个原理！）；<br/>
+              • <strong>抽末行 / 末列</strong>（能控 Ⅰ、能观 Ⅱ）：完全照镜子对称（\(M^{-1}\) 末行往下叠 vs \(N^{-1}\) 末列往右排）\(\implies\) <strong>1 在最后一位</strong>（\([0,\dots,0,1]\)）！`,
             derive: String.raw`
-              <div class="dv-step"><strong>【1. 为什么 \(T_{C2} = [b,\; Ab,\; \dots,\; A^{n-1}b]\) 立刻化出能控 II 型？】</strong></div>
-              <div class="dv-step">把 \(A\) 左乘 \(T_{C2}\) 的每一列，并在最后一列套用凯莱-哈密顿定理 \(A^n b = -a_0 b - a_1 Ab - \dots - a_{n-1}A^{n-1}b\)：
-                $$A\begin{bmatrix} b & Ab & \cdots & A^{n-1}b \end{bmatrix} = \begin{bmatrix} Ab & A^2 b & \cdots & A^n b \end{bmatrix} = \begin{bmatrix} b & Ab & \cdots & A^{n-1}b \end{bmatrix}\begin{bmatrix} 0 & 0 & \cdots & -a_0 \\ 1 & 0 & \cdots & -a_1 \\ \vdots & \ddots & \ddots & \vdots \\ 0 & \cdots & 1 & -a_{n-1} \end{bmatrix}$$
-                两边左乘 \(T_{C2}^{-1}\)，立刻得到 \(\bar{A} = T_{C2}^{-1}AT_{C2}\) 为能控 II 型，且由 \(T_{C2}\begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix} = b\) 立得 \(\bar{b} = T_{C2}^{-1}b = \begin{bmatrix}1\\0\\\vdots\\0\end{bmatrix}\)！</div>
-              <div class="dv-step"><strong>【2. 为什么 \(T_{C1}\) 乘上下三角阵就能化出能控 I 型？】</strong>（以 2 阶为例，特征多项式 \(A^2 + a_1 A + a_0 I = 0\)）：<br/>
-                记 \(T_{C1} = \begin{bmatrix}e_1 & e_2\end{bmatrix} = \begin{bmatrix}Ab + a_1 b & b\end{bmatrix}\)，分别左乘 \(A\)：
-                $$\begin{cases} A e_1 = A^2 b + a_1 Ab = -a_0 b = -a_0 e_2 \\ A e_2 = Ab = (Ab + a_1 b) - a_1 b = e_1 - a_1 e_2 \end{cases} \implies A T_{C1} = T_{C1}\begin{bmatrix}0 & 1 \\ -a_0 & -a_1\end{bmatrix}$$
-                且 \(T_{C1}\begin{bmatrix}0\\1\end{bmatrix} = b \implies \bar{b} = \begin{bmatrix}0\\1\end{bmatrix}\)！</div>
-              <div class="dv-step"><strong>【3. 能观 I/II 型】：</strong>完全由对偶原理（将 \(A \to A^T,\; b \to C^T,\; T \to (T^{-1})^T\)）一一对应得出！</div>`,
+              <div class="dv-step"><strong>【1. 为什么两个“白拿型”直接用 \(M\) 和 \(N\)，且 1 必在第 1 位？】</strong><br/>
+                以能控 Ⅱ 型 \(T_{C2} = M = [b,\; Ab,\; \dots,\; A^{n-1}b]\) 为例：把 \(A\) 左乘每一列，末列用凯莱-哈密顿定理 \(A^n b = -a_0 b - \dots - a_{n-1}A^{n-1}b\)，立刻得出 \(\bar{A}\) 系数竖站最右列！又因 \(b\) 本身就是 \(T_{C2}\) 的第 1 列，故 \(T_{C2}[1,0,\dots,0]^T = b \implies \bar{b} = T_{C2}^{-1}b = [1,0,\dots,0]^T\)！（能观 Ⅰ 型 \(T_{o1}^{-1}=N\) 完全对偶，\(C\) 在第 1 行故 \(\bar{C}=[1,0,\dots,0]\)！）</div>
+              <div class="dv-step"><strong>【2. 为什么两个“抽末型”完全照镜子？】</strong><br/>
+                • <strong>能控 Ⅰ 型：</strong>\(q_1^T = [0,\dots,0,1]M^{-1}\)（抽末行），\(T_{C1}^{-1} = \begin{bmatrix}q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1}\end{bmatrix}\)；<br/>
+                • <strong>能观 Ⅱ 型（整体转置对偶）：</strong>\(p_1 = N^{-1}\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix}\)（抽末列！绝不是首列），\(T_{o2} = \begin{bmatrix}p_1 & Ap_1 & \cdots & A^{n-1}p_1\end{bmatrix}\)！</div>
+              <div class="dv-step"><strong>【3. 选修免求逆外挂（PPT P11–12 三角阵公式，不用死背！）】</strong>设特征多项式为 \(s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0\)：<br/>
+                • 能控 Ⅰ 型（免求 \(M^{-1}\)）：\(T_{C1} = \begin{bmatrix}A^{n-1}b & \cdots & b\end{bmatrix}\begin{bmatrix}1 & & 0 \\ a_{n-1} & \ddots & \\ \vdots & \ddots & 0 \\ a_1 & \cdots & a_{n-1} & 1\end{bmatrix}\)（2 阶直接记 \([Ab+a_1 b,\; b]\)）；<br/>
+                • 能观 Ⅱ 型（上面整坨转置）：\(T_{o2}^{-1} = \begin{bmatrix}1 & a_{n-1} & \cdots & a_1 \\ & \ddots & \ddots & \vdots \\ & & 1 & a_{n-1} \\ 0 & & & 1\end{bmatrix}\begin{bmatrix}CA^{n-1} \\ \vdots \\ C\end{bmatrix}\)！</div>`,
             example: String.raw`
               <div class="ex-step"><strong>【四兄弟全套实战对比】</strong>已知 \(A = \begin{bmatrix}1 & 2 \\ 0 & -3\end{bmatrix},\; b = \begin{bmatrix}1 \\ 1\end{bmatrix},\; C = \begin{bmatrix}1 & 2\end{bmatrix}\)，求特征多项式并写出全部 4 套变换阵与标准型。</div>
               <div class="ex-step"><strong>准备工作：</strong>\(\det(sI - A) = (s-1)(s+3) = s^2 + 2s - 3 \implies a_1 = 2,\; a_0 = -3\)；算得 \(Ab = \begin{bmatrix}3 \\ -3\end{bmatrix},\; CA = \begin{bmatrix}1 & -4\end{bmatrix}\)。</div>
