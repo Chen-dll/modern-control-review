@@ -1794,31 +1794,35 @@
               </div>
               <div class="text-xs muted" style="margin-top:4px"><em>注：PPT P11–12 中的下/上三角免求逆公式 \(T_{C1},\; T_{o2}^{-1}\) 已收纳在右侧「详细推导」里作为选修外挂，不用死背！</em></div>
             </div>`,
-            trick: String.raw`<strong>2 步彻底分清 Ⅰ 型 / Ⅱ 型，再也不混！</strong><br/>
-              ① <strong>看字形分 Ⅰ / Ⅱ：</strong><strong>Ⅰ 型</strong>像汉字<strong>「一」（横着）</strong> \(\implies \bar{A}\) 负特征系数<strong>横躺底行</strong>（右上斜线全 1）；<strong>Ⅱ 型</strong>像<strong>「‖」（两根竖杠）</strong> \(\implies \bar{A}\) 负特征系数<strong>竖站最右列</strong>（左下斜线全 1）！<br/>
-              ② <strong>看“白拿”还是“抽末”分 1 在头还是尾：</strong><br/>
-              • <strong>直接白拿 \(M / N\)</strong>（能控 Ⅱ、能观 Ⅰ）：\(b\) 在第 1 列 / \(C\) 在第 1 行 \(\implies\) <strong>1 在第 1 位</strong>（\([1,0,\dots,0]\)，和前面分解“白送 \(\bar{b}/\bar{C}\)”同一个原理！）；<br/>
-              • <strong>抽末行 / 末列</strong>（能控 Ⅰ、能观 Ⅱ）：完全照镜子对称（\(M^{-1}\) 末行往下叠 vs \(N^{-1}\) 末列往右排）\(\implies\) <strong>1 在最后一位</strong>（\([0,\dots,0,1]\)）！`,
+            trick: String.raw`<strong>4 条王炸口诀，彻底零死背！</strong><br/>
+              ① <strong>看字形分 Ⅰ / Ⅱ：</strong><strong>Ⅰ 型</strong>像汉字<strong>「一」（横着）</strong> \(\implies \bar{A}\) 负特征系数<strong>横躺底行</strong>（从左到右 \(-a_0,-a_1,\dots\)，右上斜线全 1）；<strong>Ⅱ 型</strong>像<strong>「‖」（两根竖杠）</strong> \(\implies \bar{A}\) 负特征系数<strong>竖站最右列</strong>（从上到下 \(-a_0,-a_1,\dots\)，左下斜线全 1）！<br/>
+              ② <strong>斜对角互为转置（\(M^T = N^*\) 一式串穿前 3 章！）：</strong><strong>能控 Ⅰ \(\leftrightarrow\) 能观 Ⅱ</strong> 互为转置（都是抽末法，<strong>1 在最后一位</strong>）；<strong>能控 Ⅱ \(\leftrightarrow\) 能观 Ⅰ</strong> 互为转置（直接白拿 \(M / N\)，<strong>1 在第 1 位</strong>）！为什么转置后 Ⅰ 会变 Ⅱ？因为横躺翻身就是竖站！<br/>
+              ③ <strong>考场真正动手只乘 1 个矩阵：</strong>\(\bar{A}\) 永远按原特征多项式直接抄负系数，\(\bar{b}\)（或 \(\bar{C}\)）直接套模板，根本不用硬算 \(T^{-1}AT\)——<strong>能控型只需算 \(\bar{C}=CT\)，能观型只需算 \(\bar{b}=T^{-1}b\)</strong>！<br/>
+              ④ <strong>5 秒传函核对 / 偷懒外挂：</strong>算一次 \(G(s)=C(sI-A)^{-1}b\)，分子系数 \([b_0,b_1,\dots]\) 直接就是<strong>能控 Ⅰ 型的 \(\bar{C}\)</strong> 和<strong>能观 Ⅱ 型的 \(\bar{b}\)</strong>（题没要 \(T\) 直接抄，要 \(T\) 就拿来 5 秒验算！）`,
             derive: String.raw`
-              <div class="dv-step"><strong>【1. 为什么两个“白拿型”直接用 \(M\) 和 \(N\)，且 1 必在第 1 位？】</strong><br/>
-                以能控 Ⅱ 型 \(T_{C2} = M = [b,\; Ab,\; \dots,\; A^{n-1}b]\) 为例：把 \(A\) 左乘每一列，末列用凯莱-哈密顿定理 \(A^n b = -a_0 b - \dots - a_{n-1}A^{n-1}b\)，立刻得出 \(\bar{A}\) 系数竖站最右列！又因 \(b\) 本身就是 \(T_{C2}\) 的第 1 列，故 \(T_{C2}[1,0,\dots,0]^T = b \implies \bar{b} = T_{C2}^{-1}b = [1,0,\dots,0]^T\)！（能观 Ⅰ 型 \(T_{o1}^{-1}=N\) 完全对偶，\(C\) 在第 1 行故 \(\bar{C}=[1,0,\dots,0]\)！）</div>
-              <div class="dv-step"><strong>【2. 为什么两个“抽末型”完全照镜子？】</strong><br/>
-                • <strong>能控 Ⅰ 型：</strong>\(q_1^T = [0,\dots,0,1]M^{-1}\)（抽末行），\(T_{C1}^{-1} = \begin{bmatrix}q_1^T \\ q_1^T A \\ \vdots \\ q_1^T A^{n-1}\end{bmatrix}\)；<br/>
-                • <strong>能观 Ⅱ 型（整体转置对偶）：</strong>\(p_1 = N^{-1}\begin{bmatrix}0\\\vdots\\0\\1\end{bmatrix}\)（抽末列！绝不是首列），\(T_{o2} = \begin{bmatrix}p_1 & Ap_1 & \cdots & A^{n-1}p_1\end{bmatrix}\)！</div>
+              <div class="dv-step"><strong>【1. \(M^T = N^*\) 一条公式打通前 3 章】</strong>对能控阵整体转置（牢记乘积倒序 \((AB)^T = B^T A^T\)）：
+                $$M^T = \begin{bmatrix}B & AB & A^2B\end{bmatrix}^T = \begin{bmatrix}B^T \\ B^T A^T \\ B^T (A^T)^2\end{bmatrix} = \begin{bmatrix}C^* \\ C^* A^* \\ C^*(A^*)^2\end{bmatrix} = N^*$$
+                横拼翻竖叠、\(AB\) 翻 \(CA\)、秩不变（对偶原理）、能控 Ⅱ 型 \(M\) 与能观 Ⅰ 型 \(N\) 互为转置，全由这一行给出！</div>
+              <div class="dv-step"><strong>【2. 为什么两个“白拿型” 1 必在第 1 位、两个“抽末型”完全照镜子？】</strong><br/>
+                • <strong>白拿型（能控 Ⅱ \(T_{C2}=M\)、能观 Ⅰ \(T_{o1}^{-1}=N\)）：</strong>\(b\) 本身是 \(M\) 的第 1 列 \(\implies \bar{b}=M^{-1}b=[1,0,\dots,0]^T\)；\(C\) 本身是 \(N\) 的第 1 行 \(\implies \bar{C}=CN^{-1}=[1,0,\dots,0]\)！<br/>
+                • <strong>抽末型（能控 Ⅰ & 能观 Ⅱ）：</strong>能控 Ⅰ 抽 \(M^{-1}\) <strong>末行</strong> \(q_1^T\) 往下叠得 \(T_{C1}^{-1} = [q_1^T;\; q_1^T A;\; \dots]\)；对偶转置即能观 Ⅱ 抽 \(N^{-1}\) <strong>末列</strong> \(p_1\) 往右排得 \(T_{o2} = [p_1,\; Ap_1,\; \dots]\)！</div>
               <div class="dv-step"><strong>【3. 选修免求逆外挂（PPT P11–12 三角阵公式，不用死背！）】</strong>设特征多项式为 \(s^n + a_{n-1}s^{n-1} + \dots + a_1 s + a_0\)：<br/>
                 • 能控 Ⅰ 型（免求 \(M^{-1}\)）：\(T_{C1} = \begin{bmatrix}A^{n-1}b & \cdots & b\end{bmatrix}\begin{bmatrix}1 & & 0 \\ a_{n-1} & \ddots & \\ \vdots & \ddots & 0 \\ a_1 & \cdots & a_{n-1} & 1\end{bmatrix}\)（2 阶直接记 \([Ab+a_1 b,\; b]\)）；<br/>
                 • 能观 Ⅱ 型（上面整坨转置）：\(T_{o2}^{-1} = \begin{bmatrix}1 & a_{n-1} & \cdots & a_1 \\ & \ddots & \ddots & \vdots \\ & & 1 & a_{n-1} \\ 0 & & & 1\end{bmatrix}\begin{bmatrix}CA^{n-1} \\ \vdots \\ C\end{bmatrix}\)！</div>`,
             example: String.raw`
-              <div class="ex-step"><strong>【四兄弟全套实战对比】</strong>已知 \(A = \begin{bmatrix}1 & 2 \\ 0 & -3\end{bmatrix},\; b = \begin{bmatrix}1 \\ 1\end{bmatrix},\; C = \begin{bmatrix}1 & 2\end{bmatrix}\)，求特征多项式并写出全部 4 套变换阵与标准型。</div>
-              <div class="ex-step"><strong>准备工作：</strong>\(\det(sI - A) = (s-1)(s+3) = s^2 + 2s - 3 \implies a_1 = 2,\; a_0 = -3\)；算得 \(Ab = \begin{bmatrix}3 \\ -3\end{bmatrix},\; CA = \begin{bmatrix}1 & -4\end{bmatrix}\)。</div>
-              <div class="ex-step"><strong>① 能控 I 型：</strong>\(T_{C1} = \begin{bmatrix}Ab & b\end{bmatrix}\begin{bmatrix}1 & 0 \\ a_1 & 1\end{bmatrix} = \begin{bmatrix}3 & 1 \\ -3 & 1\end{bmatrix}\begin{bmatrix}1 & 0 \\ 2 & 1\end{bmatrix} = \begin{bmatrix}5 & 1 \\ -1 & 1\end{bmatrix}\)，免求逆立得 \(\bar{C} = CT_{C1} = \begin{bmatrix}3 & 3\end{bmatrix}\)：
-                $$\bar{A} = \begin{bmatrix}0 & 1 \\ 3 & -2\end{bmatrix},\quad \bar{b} = \begin{bmatrix}0 \\ 1\end{bmatrix},\quad \bar{C} = \begin{bmatrix}3 & 3\end{bmatrix}$$</div>
-              <div class="ex-step"><strong>② 能控 II 型：</strong>直接拿 \(T_{C2} = M = \begin{bmatrix}b & Ab\end{bmatrix} = \begin{bmatrix}1 & 3 \\ 1 & -3\end{bmatrix}\)，算 \(\bar{C} = CT_{C2} = \begin{bmatrix}3 & -3\end{bmatrix}\)：
-                $$\bar{A} = \begin{bmatrix}0 & 3 \\ 1 & -2\end{bmatrix},\quad \bar{b} = \begin{bmatrix}1 \\ 0\end{bmatrix},\quad \bar{C} = \begin{bmatrix}3 & -3\end{bmatrix}$$</div>
-              <div class="ex-step"><strong>③ 能观 I 型：</strong>直接拿 \(T_{o1}^{-1} = N = \begin{bmatrix}C \\ CA\end{bmatrix} = \begin{bmatrix}1 & 2 \\ 1 & -4\end{bmatrix}\)，算 \(\bar{b} = T_{o1}^{-1}b = \begin{bmatrix}3 \\ -3\end{bmatrix}\)：
-                $$\bar{A} = \begin{bmatrix}0 & 1 \\ 3 & -2\end{bmatrix},\quad \bar{b} = \begin{bmatrix}3 \\ -3\end{bmatrix},\quad \bar{C} = \begin{bmatrix}1 & 0\end{bmatrix}$$</div>
-              <div class="ex-step"><strong>④ 能观 II 型：</strong>\(T_{o2}^{-1} = \begin{bmatrix}1 & a_1 \\ 0 & 1\end{bmatrix}\begin{bmatrix}CA \\ C\end{bmatrix} = \begin{bmatrix}1 & 2 \\ 0 & 1\end{bmatrix}\begin{bmatrix}1 & -4 \\ 1 & 2\end{bmatrix} = \begin{bmatrix}3 & 0 \\ 1 & 2\end{bmatrix}\)，算 \(\bar{b} = T_{o2}^{-1}b = \begin{bmatrix}3 \\ 3\end{bmatrix}\)：
-                $$\bar{A} = \begin{bmatrix}0 & 3 \\ 1 & -2\end{bmatrix},\quad \bar{b} = \begin{bmatrix}3 \\ 3\end{bmatrix},\quad \bar{C} = \begin{bmatrix}0 & 1\end{bmatrix}$$</div>`
+              <div class="ex-step"><strong>【四兄弟零背诵实战对比（全程不背大三角阵！）】</strong>已知 \(A = \begin{bmatrix}1 & 2 \\ 0 & -3\end{bmatrix},\; b = \begin{bmatrix}1 \\ 1\end{bmatrix},\; C = \begin{bmatrix}1 & 2\end{bmatrix}\)，写出全部 4 套变换阵与标准型。</div>
+              <div class="ex-step"><strong>准备工作（先抄特征系数，后面 \(\bar{A}\) 全部免算！）：</strong>\(A\) 是上三角阵，特征值直接为 \(1, -3\)，故 \(\det(sI - A) = (s-1)(s+3) = s^2 + 2s - 3 \implies\) <strong>负特征系数 \(-a_0 = 3,\; -a_1 = -2\)</strong>！算得 \(Ab = \begin{bmatrix}3 \\ -3\end{bmatrix},\; CA = \begin{bmatrix}1 & -4\end{bmatrix}\)。</div>
+              <div class="ex-step"><strong>① 能控 Ⅰ 型（抽 \(M^{-1}\) 末行，系数横躺底行，末尾 1）：</strong><br/>
+                \(M = \begin{bmatrix}1 & 3 \\ 1 & -3\end{bmatrix} \implies M^{-1} = \dfrac{1}{-6}\begin{bmatrix}-3 & -3 \\ -1 & 1\end{bmatrix}\)，抽末行 \(q_1^T = \begin{bmatrix}\frac{1}{6} & -\frac{1}{6}\end{bmatrix}\)，算 \(q_1^T A = \begin{bmatrix}\frac{1}{6} & \frac{5}{6}\end{bmatrix}\)；叠出 \(T_{C1}^{-1} = \dfrac{1}{6}\begin{bmatrix}1 & -1 \\ 1 & 5\end{bmatrix}\)，求逆得 \(T_{C1} = \begin{bmatrix}5 & 1 \\ -1 & 1\end{bmatrix}\)（只需乘 \(\bar{C}=CT_{C1}=[3,\; 3]\)！）：
+                $$\bar{A} = \begin{bmatrix}0 & 1 \\ \mathbf{3} & \mathbf{-2}\end{bmatrix},\quad \bar{b} = \begin{bmatrix}0 \\ 1\end{bmatrix},\quad \bar{C} = \begin{bmatrix}3 & 3\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>② 能控 Ⅱ 型（白拿 \(T_{C2} = M\)，系数竖站右列，开头 1）：</strong>直接拿 \(T_{C2} = \begin{bmatrix}1 & 3 \\ 1 & -3\end{bmatrix}\)，只需乘 \(\bar{C} = CT_{C2} = \begin{bmatrix}3 & -3\end{bmatrix}\)：
+                $$\bar{A} = \begin{bmatrix}0 & \mathbf{3} \\ 1 & \mathbf{-2}\end{bmatrix},\quad \bar{b} = \begin{bmatrix}1 \\ 0\end{bmatrix},\quad \bar{C} = \begin{bmatrix}3 & -3\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>③ 能观 Ⅰ 型（白拿 \(T_{o1}^{-1} = N\)，系数横躺底行，开头 1）：</strong>直接拿 \(T_{o1}^{-1} = \begin{bmatrix}1 & 2 \\ 1 & -4\end{bmatrix}\)，只需乘 \(\bar{b} = T_{o1}^{-1}b = \begin{bmatrix}3 \\ -3\end{bmatrix}\)：
+                $$\bar{A} = \begin{bmatrix}0 & 1 \\ \mathbf{3} & \mathbf{-2}\end{bmatrix},\quad \bar{b} = \begin{bmatrix}3 \\ -3\end{bmatrix},\quad \bar{C} = \begin{bmatrix}1 & 0\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>④ 能观 Ⅱ 型（抽 \(N^{-1}\) 末列，系数竖站右列，末尾 1）：</strong><br/>
+                \(N^{-1} = \dfrac{1}{-6}\begin{bmatrix}-4 & -2 \\ -1 & 1\end{bmatrix}\)，抽末列 \(p_1 = \begin{bmatrix}\frac{1}{3} \\ -\frac{1}{6}\end{bmatrix}\)，算 \(Ap_1 = \begin{bmatrix}0 \\ \frac{1}{2}\end{bmatrix}\)；排成 \(T_{o2} = \begin{bmatrix}\frac{1}{3} & 0 \\ -\frac{1}{6} & \frac{1}{2}\end{bmatrix}\)，下三角求逆得 \(T_{o2}^{-1} = \begin{bmatrix}3 & 0 \\ 1 & 2\end{bmatrix}\)（只需乘 \(\bar{b} = T_{o2}^{-1}b = \begin{bmatrix}3 \\ 3\end{bmatrix}\)！）：
+                $$\bar{A} = \begin{bmatrix}0 & \mathbf{3} \\ 1 & \mathbf{-2}\end{bmatrix},\quad \bar{b} = \begin{bmatrix}3 \\ 3\end{bmatrix},\quad \bar{C} = \begin{bmatrix}0 & 1\end{bmatrix}$$</div>
+              <div class="ex-step"><strong>（5 秒传函外挂核对）：</strong>算 \(G(s) = C(sI-A)^{-1}b = \dfrac{3s + 3}{s^2 + 2s - 3}\)，分子系数 \([3,\; 3]\) 恰好等于 ① 的 \(\bar{C} = [3, 3]\) 和 ④ 的 \(\bar{b} = [3, 3]^T\) ✅！</div>`
           }
         ],
         pitfall: String.raw`约当判别必写文字依据；化标准型看清题目要求是「能控 I/II 型」还是「能观 I/II 型」，绝不漏算新输出方程 \(\bar{C}\) 或新输入阵 \(\bar{b}\)；分解完必须标出能控/不能控子系统！`
